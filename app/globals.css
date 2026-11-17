@@ -29,8 +29,8 @@
 }
 
 :root {
-  --grad-brand: linear-gradient(135deg, #00e8ff 0%, #7c3aed 60%, #ff4d1c 100%);
-  --grad-cta: linear-gradient(135deg, #7c3aed 0%, #ff4d1c 100%);
+  --grad-brand: linear-gradient(var(--color-acid-cyan), var(--color-acid-cyan));
+  --grad-cta: linear-gradient(var(--color-ember), var(--color-ember));
   --grad-surface: linear-gradient(160deg, #101828 0%, #0c1220 100%);
   --grad-mesh: radial-gradient(ellipse 60% 40% at 15% 60%, rgba(0, 232, 255, 0.06) 0%, transparent 70%),
     radial-gradient(ellipse 50% 60% at 85% 30%, rgba(124, 58, 237, 0.08) 0%, transparent 70%),
@@ -148,22 +148,11 @@ body {
 }
 
 .gradient-text {
-  background: var(--grad-brand);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-size: 200% auto;
-  animation: shimmer 4s linear infinite;
-}
-
-@keyframes shimmer {
-  to {
-    background-position: 200% center;
-  }
+  color: var(--color-acid-cyan);
 }
 
 .glass-nav {
-  background: var(--glass-nav-bg);
-  backdrop-filter: blur(24px) saturate(1.4);
+  background: var(--color-bg-base);
   border-bottom: 1px solid var(--glass-nav-border);
 }
 

@@ -176,12 +176,12 @@ export const DevBot = () => {
             exit={{ opacity: 0, scale: 0.95, y: 20 }}
             transition={{ type: 'spring', damping: 25, stiffness: 300 }}
             style={{ height: `${customHeight}px` }}
-            className="fixed bottom-4 right-4 w-[360px] max-w-[calc(100vw-2rem)] max-h-[80vh] z-50 flex flex-col overflow-hidden bg-bg-page/97 backdrop-blur-3xl border border-acid-cyan/15 rounded-2xl shadow-[0_24px_80px_rgba(0,0,0,0.7),0_0_24px_rgba(0,232,255,0.1)]"
+            className="fixed bottom-4 right-4 w-[360px] max-w-[calc(100vw-2rem)] max-h-[80vh] z-50 flex flex-col overflow-hidden bg-bg-page border border-bg-stroke rounded-2xl shadow-[0_16px_48px_rgba(0,0,0,0.5)]"
           >
             {/* Resize Handle - Top */}
             <div
               onMouseDown={() => setIsResizing(true)}
-              className="shrink-0 h-2 bg-gradient-to-r from-transparent via-acid-cyan/30 to-transparent hover:via-acid-cyan/60 transition-colors cursor-ns-resize flex items-center justify-center group active:via-acid-cyan/80"
+              className="shrink-0 h-2 bg-bg-stroke/60 hover:bg-acid-cyan/40 transition-colors cursor-ns-resize flex items-center justify-center group active:bg-acid-cyan/60"
               title="Drag to resize"
             >
               <GripVertical size={14} className="text-acid-cyan/40 group-hover:text-acid-cyan/70 transition-colors" />
@@ -191,7 +191,7 @@ export const DevBot = () => {
             <div className="shrink-0 p-4 sm:p-5 bg-bg-raised border-b border-bg-stroke flex items-center justify-between gap-4">
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
-                  <div className="w-2 h-2 bg-jade rounded-full animate-pulse flex-shrink-0" />
+                  <div className="w-2 h-2 bg-jade rounded-full flex-shrink-0" />
                   <span className="font-display font-semibold text-text-primary text-sm sm:text-base truncate">DevBot</span>
                 </div>
                 <span className="text-xs sm:text-[11px] text-text-secondary uppercase tracking-wider block">Online now</span>
@@ -374,7 +374,7 @@ export const DevBot = () => {
             setShowPill(false);
             if (!isOpen) trackCTAClick('Open DevBot', 'floating_button');
           }}
-          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-bg-raised border border-acid-cyan flex items-center justify-center text-acid-cyan shadow-[0_0_24px_rgba(0,232,255,0.25)] hover:shadow-[0_0_32px_rgba(0,232,255,0.35)] transition-shadow relative"
+          className="w-14 h-14 sm:w-16 sm:h-16 rounded-full bg-bg-raised border border-acid-cyan flex items-center justify-center text-acid-cyan shadow-[0_8px_20px_rgba(0,0,0,0.35)] hover:shadow-[0_12px_28px_rgba(0,0,0,0.45)] transition-shadow relative"
         >
           <MessageSquare size={24} className="sm:w-7 sm:h-7" />
           <div className="absolute inset-0 border-2 border-acid-cyan rounded-full animate-ping opacity-20" />

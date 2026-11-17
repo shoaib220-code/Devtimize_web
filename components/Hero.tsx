@@ -9,10 +9,6 @@ import { projectCount, clientCount } from '../lib/projects-data';
 export const Hero = () => {
   return (
     <section className="relative min-height-[100vh] flex items-center justify-center pt-20 overflow-hidden bg-bg-base">
-      {/* Mesh Gradients */}
-      <div className="absolute top-[-20%] left-[-10%] w-[60vw] h-[60vw] bg-[radial-gradient(circle,rgba(0,232,255,0.04)_0%,transparent_70%)] pointer-events-none" />
-      <div className="absolute bottom-[-10%] right-[-5%] w-[50vw] h-[50vw] bg-[radial-gradient(circle,rgba(124,58,237,0.06)_0%,transparent_70%)] pointer-events-none" />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 grid lg:grid-cols-2 gap-12 items-center relative z-10">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -21,7 +17,7 @@ export const Hero = () => {
           className="text-center lg:text-left"
         >
           <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-jade/5 border border-jade/20 mb-8">
-            <div className="w-2 h-2 bg-jade rounded-full animate-pulse" />
+            <div className="w-2 h-2 bg-jade rounded-full" />
             <span className="text-xs font-semibold text-jade uppercase tracking-wider">Currently Accepting Projects</span>
           </div>
 
@@ -74,7 +70,7 @@ export const Hero = () => {
           transition={{ duration: 1, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
           className="hidden lg:block relative"
         >
-          <div className="w-[480px] h-[320px] bg-bg-surface/80 backdrop-blur-xl border border-acid-cyan/15 rounded-xl shadow-[0_24px_80px_rgba(0,0,0,0.5),0_0_32px_rgba(0,232,255,0.06)] overflow-hidden">
+          <div className="w-[480px] h-[320px] bg-bg-surface border border-bg-stroke rounded-xl shadow-[0_12px_32px_rgba(0,0,0,0.35)] overflow-hidden">
             <div className="h-10 bg-bg-raised border-b border-bg-stroke px-4 flex items-center justify-between">
               <div className="flex gap-1.5">
                 <div className="w-3 h-3 rounded-full bg-[#FF5F56]" />
@@ -106,9 +102,6 @@ export const Hero = () => {
               </div>
             </div>
           </div>
-          
-          {/* Decorative Glow */}
-          <div className="absolute -inset-4 bg-acid-cyan/5 blur-3xl rounded-full -z-10" />
         </motion.div>
       </div>
 
@@ -119,7 +112,7 @@ export const Hero = () => {
         transition={{ delay: 1.5 }}
         className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
       >
-        <div className="w-[1px] h-12 bg-gradient-to-b from-acid-cyan to-transparent" />
+        <div className="w-[1px] h-12 bg-acid-cyan/40" />
         <motion.div
           animate={{ y: [0, 8, 0] }}
           transition={{ duration: 2, repeat: Infinity }}

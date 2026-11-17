@@ -305,7 +305,7 @@ export const Contact = () => {
               <a href="https://www.facebook.com/p/Devtimize-61579934221770/" className="p-3 rounded-full bg-bg-surface border border-bg-stroke text-text-muted hover:text-acid-cyan hover:border-acid-cyan transition-all"><Facebook size={20} /></a>
               <div className="h-[1px] flex-1 bg-bg-stroke" />
               <div className="flex items-center gap-2">
-                <div className="w-2 h-2 bg-jade rounded-full animate-pulse" />
+                <div className="w-2 h-2 bg-jade rounded-full" />
                 <span className="text-xs font-mono text-jade uppercase tracking-widest">Available Now</span>
               </div>
             </div>

@@ -12,7 +12,7 @@ export function getLandingPage(slug: string): LandingPageData {
 }
 
 export function buildLandingPageMetadata(page: LandingPageData): Metadata {
-  const url = `https://www.devtimize.com/${page.slug}/`;
+  const url = `https://www.devtimize.com/${page.slug}`;
   return {
     title: page.metaTitle,
     description: page.metaDescription,
@@ -64,7 +64,7 @@ export function buildServiceSchema(page: LandingPageData) {
       'United States', 'United Kingdom', 'Canada', 'Germany', 'France',
       'Spain', 'Netherlands', 'Sweden', 'Australia', 'Kuwait',
     ],
-    url: `https://www.devtimize.com/${page.slug}/`,
+    url: `https://www.devtimize.com/${page.slug}`,
     offers: {
       '@type': 'AggregateOffer',
       priceCurrency: PUBLIC_PRICING_RANGE.currency,

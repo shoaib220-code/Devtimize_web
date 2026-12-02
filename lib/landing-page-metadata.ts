@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { ogImage } from '@/lib/og';
 import { landingPages, LandingPageData } from '@/lib/landing-pages-data';
 import { PUBLIC_PRICING_RANGE } from '@/lib/ai-receptionist-data';
+import { canonicalUrl, faqSchema, serviceSchema } from '@/lib/seo';
 
 export function getLandingPage(slug: string): LandingPageData {
   const page = landingPages.find((p) => p.slug === slug);
@@ -12,7 +13,7 @@ export function getLandingPage(slug: string): LandingPageData {
 }
 
 export function buildLandingPageMetadata(page: LandingPageData): Metadata {
-  const url = `https://www.devtimize.com/${page.slug}`;
+  const url = canonicalUrl(`/${page.slug}`);
   return {
     title: page.metaTitle,
     description: page.metaDescription,
@@ -28,48 +29,44 @@ export function buildLandingPageMetadata(page: LandingPageData): Metadata {
       type: 'website',
       images: ogImage(page.ogTitle, page.ogSubtitle),
     },
+    twitter: {
+      card: 'summary_large_image',
+      title: page.metaTitle,
+      description: page.metaDescription,
+      images: ogImage(page.ogTitle, page.ogSubtitle),
+    },
   };
 }
 
 export function buildFaqSchema(page: LandingPageData) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: page.faqs.map((faq) => ({
-      '@type': 'Question',
-      name: faq.q,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: faq.a,
-      },
-    })),
-  };
+  return faqSchema(page.faqs);
 }
 
-// Mirrors the Service schema pattern in app/services/[slug]/page.tsx — adapted for
-// landing pages, which price via PUBLIC_PRICING_RANGE rather than a fixed min/max.
+/** Countries a landing page targets, from explicit data or the slug suffix. */
+export function landingAreaServed(page: LandingPageData): string[] {
+  if (page.areaServed) return page.areaServed;
+  if (page.slug.endsWith('-kuwait')) return ['Kuwait'];
+  if (page.slug.endsWith('-uk')) return ['United Kingdom'];
+  return ['Kuwait', 'United Kingdom', 'United States', 'Canada', 'Australia'];
+}
+
+// Landing pages price via a range, not a fixed price — AggregateOffer is the
+// schema.org-correct pattern. Only the AI-receptionist pages carry an offer;
+// SEO/web pages are quoted after a call, so they publish no price in schema.
 export function buildServiceSchema(page: LandingPageData) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'Service',
-    serviceType: page.ogTitle,
+  const isReceptionist = page.slug.startsWith('ai-receptionist');
+  return serviceSchema({
     name: page.ogTitle,
     description: page.metaDescription,
-    provider: {
-      '@type': 'Organization',
-      name: 'Devtimize',
-      url: 'https://www.devtimize.com',
-    },
-    areaServed: [
-      'United States', 'United Kingdom', 'Canada', 'Germany', 'France',
-      'Spain', 'Netherlands', 'Sweden', 'Australia', 'Kuwait',
-    ],
-    url: `https://www.devtimize.com/${page.slug}`,
-    offers: {
-      '@type': 'AggregateOffer',
-      priceCurrency: PUBLIC_PRICING_RANGE.currency,
-      lowPrice: PUBLIC_PRICING_RANGE.monthlyLow,
-      highPrice: PUBLIC_PRICING_RANGE.monthlyHigh,
-    },
-  };
+    path: `/${page.slug}`,
+    areaServed: landingAreaServed(page),
+    offers: isReceptionist
+      ? { currency: PUBLIC_PRICING_RANGE.currency, low: PUBLIC_PRICING_RANGE.monthlyLow, high: PUBLIC_PRICING_RANGE.monthlyHigh }
+      : undefined,
+  });
+}
+
+/** Service + FAQPage JSON-LD. (BreadcrumbList is emitted by the visible <Breadcrumbs/>.) */
+export function buildLandingSchemas(page: LandingPageData) {
+  return [buildServiceSchema(page), buildFaqSchema(page)];
 }

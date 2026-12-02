@@ -2,12 +2,13 @@
 
 import React from 'react';
 import Link from 'next/link';
+import { FOOTER_LOCATION_LINKS } from '@/lib/related-links';
 
 export const Footer = () => {
   return (
     <footer className="bg-bg-base border-t border-bg-stroke pt-20 pb-10 px-4 sm:px-6 md:px-12">
       <div className="max-w-7xl mx-auto">
-        <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-12 mb-20">
+        <div className="grid md:grid-cols-2 lg:grid-cols-7 gap-12 mb-20">
           <div className="col-span-1 lg:col-span-2 space-y-6">
             <Link href="/" className="font-display text-2xl font-bold tracking-tighter gradient-text">
               DEVTIMIZE
@@ -50,11 +51,19 @@ export const Footer = () => {
           </div>
 
           <div>
+            <h4 className="font-display font-bold text-text-primary mb-6">Locations</h4>
+            <ul className="space-y-3 text-sm text-text-secondary">
+              {FOOTER_LOCATION_LINKS.map((l) => (
+                <li key={l.href}><Link href={l.href} className="hover:text-acid-cyan transition-colors">{l.label}</Link></li>
+              ))}
+            </ul>
+          </div>
+
+          <div>
             <h4 className="font-display font-bold text-text-primary mb-6">Links</h4>
             <ul className="space-y-3 text-sm text-text-secondary">
               <li><Link href="/projects" className="hover:text-acid-cyan transition-colors">Projects</Link></li>
               <li><Link href="/blog" className="hover:text-acid-cyan transition-colors">Blog</Link></li>
-              <li><Link href="/team" className="hover:text-acid-cyan transition-colors">Team</Link></li>
               <li><Link href="/testimonials" className="hover:text-acid-cyan transition-colors">Testimonials</Link></li>
               <li><Link href="/about" className="hover:text-acid-cyan transition-colors">About</Link></li>
               <li><Link href="/contact" className="hover:text-acid-cyan transition-colors">Contact</Link></li>

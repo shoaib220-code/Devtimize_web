@@ -42,7 +42,7 @@ export const Navbar = () => {
     { name: 'Services', href: '/services' },
     { name: 'Projects', href: '/projects' },
     { name: 'Blog', href: '/blog' },
-    { name: 'Team', href: '/team' },
+    { name: 'Team', href: '/about#team' },
     { name: 'Testimonials', href: '/testimonials' },
     { name: 'About', href: '/about' },
     { name: 'Contact', href: '/contact' },

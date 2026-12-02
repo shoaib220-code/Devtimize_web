@@ -9,7 +9,7 @@ const YOUTUBE_VIDEO_ID = 'Cxcse8fAWek';
 
 export const DemoContent = () => {
   return (
-    <div className="pt-32 pb-24">
+    <div className="pt-12 pb-16">
       <div className="max-w-3xl mx-auto px-4 sm:px-6 md:px-12 text-center">
         <span className="font-mono text-[11px] text-acid-cyan tracking-[0.25em] uppercase block mb-4">
           Live Demo

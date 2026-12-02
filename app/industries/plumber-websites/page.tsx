@@ -1,24 +1,47 @@
 import { Metadata } from 'next';
 import { ogImage } from '@/lib/og';
-import { PlumberContent } from '@/components/industries/PlumberContent';
+import { IndustryContent } from '@/components/industries/IndustryContent';
+import { JsonLd } from '@/components/JsonLd';
+import { getIndustryPage } from '@/lib/industry-content';
+import { canonicalUrl, serviceSchema } from '@/lib/seo';
+
+const page = getIndustryPage('plumber-websites');
+const path = `/industries/${page.slug}`;
 
 export const metadata: Metadata = {
-  title: 'Plumber Website Design That Gets Emergency Calls | Devtimize',
-  description: 'We build plumber websites that rank for emergency searches and convert visitors into booked jobs. Fast, mobile-first, and built to generate calls 24/7.',
-  alternates: {
-    canonical: 'https://www.devtimize.com/industries/plumber-websites',
-  },
+  title: { absolute: page.metaTitle },
+  description: page.metaDescription,
+  alternates: { canonical: canonicalUrl(path) },
   openGraph: {
-    title: 'Plumber Website Design That Gets Emergency Calls | Devtimize',
-    description: 'We build plumber websites that rank for emergency searches and convert visitors into booked jobs. Fast, mobile-first, and built to generate calls 24/7.',
-    url: 'https://www.devtimize.com/industries/plumber-websites',
+    title: page.metaTitle,
+    description: page.metaDescription,
+    url: canonicalUrl(path),
     siteName: 'Devtimize',
     locale: 'en_US',
     type: 'website',
-    images: ogImage('Plumber Websites', 'That Get Emergency Calls'),
+    images: ogImage(page.ogTitle, page.ogSubtitle),
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: page.metaTitle,
+    description: page.metaDescription,
+    images: ogImage(page.ogTitle, page.ogSubtitle),
   },
 };
 
-export default function PlumberPage() {
-  return <PlumberContent />;
+export default function Page() {
+  return (
+    <>
+      <JsonLd
+        data={serviceSchema({
+          name: page.h1,
+          serviceType: page.breadcrumbLabel,
+          description: page.metaDescription,
+          path,
+          areaServed: ['United Kingdom', 'Kuwait', 'United States'],
+        })}
+      />
+      <IndustryContent page={page} />
+    </>
+  );
 }

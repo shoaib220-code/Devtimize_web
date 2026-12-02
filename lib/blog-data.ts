@@ -2,13 +2,19 @@ export interface BlogPost {
   id: string;
   slug: string;
   title: string;
+  /** Optional <title> override (<= 60 chars). Defaults to title. */
+  seoTitle?: string;
   excerpt: string;
   metaDescription: string;
   content: string;
   author: string;
   date: string;
+  /** ISO date of the last substantive edit; falls back to date. */
+  updated?: string;
   category: string;
   readTime: string;
+  /** false => noindex,follow and excluded from the sitemap. */
+  indexable?: boolean;
 }
 
 export const blogPosts: BlogPost[] = [
@@ -238,146 +244,126 @@ export const blogPosts: BlogPost[] = [
     readTime: '5 min read',
   },
   {
-    id: '5',
-    slug: 'hire-developer-from-pakistan',
-    title: 'How to Hire a Developer from Pakistan (Without Getting Burned)',
-    excerpt: 'A transparent guide to finding and vetting Pakistani developers — from someone who has been on both sides.',
-    metaDescription: 'How to hire a developer from Pakistan: vetting process, red flags, rates, cultural factors. Real insights from Devtimize.',
-    content: `
-      <p class="text-xl text-text-secondary mb-12 leading-relaxed">
-        Pakistan has incredible engineering talent. But hiring remotely from anywhere comes with risks. We operate from Pakistan and know this market inside-out. Here is a practical guide.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Why Hire from Pakistan?</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        The talent-to-cost ratio is excellent. You can hire strong full-stack developers or AI engineers at 1/3 the cost of U.S. rates. The time zone overlap with Europe is good. And English fluency is high among tech professionals.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Realistic Rates</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Junior Developer:</strong> $5–$12/hour. New graduate, learning-focused.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Mid-Level Developer:</strong> $15–$30/hour. 2–5 years experience, solid fundamentals.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Senior Developer:</strong> $30–$60/hour. 5+ years, leadership capable.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        If someone offers $2/hour or promises to build your entire app for $500, that is a red flag.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">How to Vet</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>1. Review GitHub:</strong> Real code speaks louder than interviews. Ask for contributions to open source projects or personal projects.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>2. Technical Interview:</strong> Ask them to solve a real coding problem live. Time limit: 45 minutes. Watch how they think, not just the answer.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>3. Reference Check:</strong> Actually call their previous clients or employers. Ask about reliability and communication.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>4. Small Test Project:</strong> Before committing for 6 months, hire them for a 1-week trial project. Pay fairly for it.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Red Flags</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        No GitHub account. Cannot explain their own code. Vague about past projects. No portfolio. Unwilling to do a test project. Missing deadlines without communication.
-      </p>
-
-      <div class="bg-acid-cyan/5 border border-acid-cyan/20 p-8 rounded-2xl my-16">
-        <h3 class="font-display text-2xl font-bold text-text-primary mb-4">Why We Built This Way</h3>
-        <p class="text-text-secondary mb-6 leading-relaxed">
-          Devtimize exists because we want to prove Pakistani developers can ship world-class software. We do rigorous work, we communicate clearly, and we deliver. We operate exactly as we recommend above.
-        </p>
-        <a href="/contact" class="inline-flex items-center gap-2 text-acid-cyan font-mono text-sm uppercase tracking-widest hover:gap-4 transition-all">
-          Let's talk about your project →
-        </a>
-      </div>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Conclusion</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        Hire smartly, test thoroughly, and set clear expectations. Pakistani developers can deliver excellent results at a fraction of Western rates.
-      </p>
-    `,
-    author: 'Shoaib Liaqat',
-    date: '2026-02-18',
-    category: 'Hiring',
-    readTime: '6 min read',
-  },
-  {
     id: '6',
     slug: 'best-tech-stack-saas-2026',
     title: 'The Best Tech Stack for a SaaS MVP in 2026',
-    excerpt: 'After building multiple SaaS tools, here is the stack we recommend for fast, scalable MVPs.',
-    metaDescription: 'Best tech stack for SaaS MVP 2026: Frontend, backend, database, hosting. Proven recommendations for speed and scalability.',
+    seoTitle: 'Best SaaS MVP Tech Stack in 2026 (Next.js, Supabase…)',
+    excerpt: 'The SaaS MVP tech stack we recommend in 2026: a layer-by-layer table, stacks by use case, rough costs and the mistakes to avoid.',
+    metaDescription: 'SaaS MVP tech stack for 2026: our recommended stack (Next.js, PostgreSQL, Stripe, Vercel), stacks by use case, costs and common mistakes to avoid.',
     content: `
       <p class="text-xl text-text-secondary mb-12 leading-relaxed">
-        We have shipped 4 different SaaS products and made plenty of mistakes. We also got some things right. Here is the tech stack we now recommend for building an MVP fast and scaling it smart.
+        We have shipped several SaaS products and made plenty of mistakes along the way. This is the SaaS MVP tech stack we now recommend for getting a product in front of paying users quickly — and the stacks we would choose instead for specific kinds of product.
       </p>
 
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Frontend</h2>
+      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">What is a SaaS MVP tech stack?</h2>
+      <p class="text-text-secondary mb-6 leading-relaxed">
+        A SaaS MVP tech stack is the set of tools you build your first version with: the front end users see, the back end that holds your logic, the database, authentication, payments and hosting. For an MVP, the right stack is not the most fashionable one — it is the one that lets a small team ship in weeks, costs almost nothing until you have users, and does not have to be rewritten when the product works.
+      </p>
       <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Use: Next.js 15 with TypeScript.</strong> It is the fastest way to build a high-quality web app. Server components reduce JavaScript bundle size. Incremental rendering improves performance. Type safety catches bugs early.
+        We judge every choice against four questions: how fast can we build with it, how easy is it to hire for, what does it cost at zero users and at 1,000 users, and how painful is it to change later?
       </p>
 
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Backend</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Use: Node.js with Express or a Python FastAPI.</strong> Both are fast to develop in. Both scale well. We prefer Node.js because JavaScript developers are everywhere, but Python FastAPI is equally solid.
+      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Our recommended SaaS MVP tech stack</h2>
+      <p class="text-text-secondary mb-6 leading-relaxed">
+        For most web-based SaaS products — dashboards, workflow tools, client portals — this is the default we start from:
       </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Database</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Use: PostgreSQL with a TypeORM or Prisma ORM.</strong> PostgreSQL is rock-solid, open-source, and scales. TypeORM and Prisma let you write type-safe queries that generate migrations automatically. No more manual SQL.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Hosting</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Use: Vercel for frontend, Railway or Render for backend.</strong> Vercel is built for Next.js and deploys in seconds. Railway and Render handle PostgreSQL databases, background jobs, and environment variables with minimal DevOps.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">The Full Stack</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Frontend:</strong> Next.js 15 + TypeScript + Tailwind CSS
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Backend:</strong> Node.js + Express + Prisma
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Database:</strong> PostgreSQL
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Hosting:</strong> Vercel + Railway
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Total monthly cost to start:</strong> ~$30–$50 until you hit real scale.
-      </p>
-
-      <div class="bg-acid-cyan/5 border border-acid-cyan/20 p-8 rounded-2xl my-16">
-        <h3 class="font-display text-2xl font-bold text-text-primary mb-4">Why This Stack?</h3>
-        <p class="text-text-secondary mb-6 leading-relaxed">
-          We chose this stack because it prioritizes developer speed and reliability over hype. You can ship an MVP in 4–6 weeks. The tech does not get in your way. And when you scale to 10,000 users, the database and backend will still handle it without major refactoring.
-        </p>
-        <a href="/contact" class="inline-flex items-center gap-2 text-acid-cyan font-mono text-sm uppercase tracking-widest hover:gap-4 transition-all">
-          Let's build your SaaS →
-        </a>
+      <div class="overflow-x-auto mb-10">
+        <table class="w-full border-collapse min-w-[640px] text-sm">
+          <thead>
+            <tr>
+              <th class="text-left p-3 border border-bg-stroke bg-bg-surface text-acid-cyan">Layer</th>
+              <th class="text-left p-3 border border-bg-stroke bg-bg-surface text-acid-cyan">Recommendation</th>
+              <th class="text-left p-3 border border-bg-stroke bg-bg-surface text-acid-cyan">Why</th>
+              <th class="text-left p-3 border border-bg-stroke bg-bg-surface text-acid-cyan">Cost to start</th>
+            </tr>
+          </thead>
+          <tbody class="text-text-secondary">
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">Frontend</td><td class="p-3 border border-bg-stroke">Next.js + TypeScript + Tailwind CSS</td><td class="p-3 border border-bg-stroke">Fast to build, strong SEO for marketing pages, type safety catches bugs early</td><td class="p-3 border border-bg-stroke">Free (open source)</td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">Backend</td><td class="p-3 border border-bg-stroke">Next.js route handlers or Node.js; Python FastAPI where AI or data work is heavy</td><td class="p-3 border border-bg-stroke">One language across the stack keeps the team small</td><td class="p-3 border border-bg-stroke">Free (open source)</td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">Database</td><td class="p-3 border border-bg-stroke">PostgreSQL (managed, for example Supabase) with Prisma</td><td class="p-3 border border-bg-stroke">Reliable, relational, scales a long way</td><td class="p-3 border border-bg-stroke">Free tier, then usage-based</td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">Authentication</td><td class="p-3 border border-bg-stroke">Supabase Auth, Auth.js or a hosted provider</td><td class="p-3 border border-bg-stroke">Never write password handling yourself</td><td class="p-3 border border-bg-stroke">Free tier, then per user</td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">Payments</td><td class="p-3 border border-bg-stroke">Stripe (Checkout and Billing)</td><td class="p-3 border border-bg-stroke">Subscriptions, invoices and tax handling out of the box</td><td class="p-3 border border-bg-stroke">Per-transaction fee</td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">Email</td><td class="p-3 border border-bg-stroke">Resend or SendGrid</td><td class="p-3 border border-bg-stroke">Reliable delivery of receipts and notifications</td><td class="p-3 border border-bg-stroke">Free tier</td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">Hosting</td><td class="p-3 border border-bg-stroke">Vercel for the app; Railway or Render for background jobs and workers</td><td class="p-3 border border-bg-stroke">Deploys in seconds with minimal DevOps</td><td class="p-3 border border-bg-stroke">Free to low tens of dollars a month</td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">Monitoring</td><td class="p-3 border border-bg-stroke">Sentry for errors, GA4 or PostHog for product analytics</td><td class="p-3 border border-bg-stroke">You learn about problems before customers do</td><td class="p-3 border border-bg-stroke">Free tier</td></tr>
+          </tbody>
+        </table>
       </div>
+      <p class="text-text-secondary mb-8 leading-relaxed">
+        Total monthly cost to start is typically in the region of $30–$50 until you reach real scale, though free tiers and prices change, so check each provider’s current pricing before committing.
+      </p>
+
+      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Frontend: Next.js with TypeScript</h2>
+      <p class="text-text-secondary mb-8 leading-relaxed">
+        <strong>Use Next.js with TypeScript and Tailwind CSS.</strong> It is the quickest route to a high-quality web app. Server components reduce the JavaScript sent to the browser, rendering options keep pages fast, and the same project can host your marketing site and your app — which matters because search-friendly marketing pages are how many SaaS products get their first users. TypeScript catches a whole class of bugs before they reach production.
+      </p>
+
+      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Backend: keep it boring</h2>
+      <p class="text-text-secondary mb-8 leading-relaxed">
+        <strong>Use Node.js (or Next.js route handlers), with Python FastAPI where you need AI or data processing.</strong> Both are fast to develop in and scale well. We prefer Node.js because JavaScript developers are easy to find and one language across front end and back end keeps a small team productive. Reach for Python when the product leans on machine learning, data pipelines or LLM tooling — see our <a href="/services/ai-automation" class="text-acid-cyan hover:underline">AI and automation development</a> work.
+      </p>
+
+      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Database: PostgreSQL</h2>
+      <p class="text-text-secondary mb-8 leading-relaxed">
+        <strong>Use PostgreSQL with Prisma or TypeORM.</strong> It is reliable, open source and handles far more load than an MVP will ever generate. An ORM gives you type-safe queries and automatic migrations, so schema changes do not mean hand-written SQL. A managed provider handles backups so you do not have to.
+      </p>
+
+      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Hosting and deployment</h2>
+      <p class="text-text-secondary mb-8 leading-relaxed">
+        <strong>Use Vercel for the Next.js app and Railway or Render for the back end.</strong> Vercel is built for Next.js and deploys on every push. Railway and Render run databases, background jobs and environment variables with very little DevOps. When you outgrow them, moving to AWS is straightforward — and our <a href="/services/cloud-devops" class="text-acid-cyan hover:underline">cloud and DevOps service</a> covers that step.
+      </p>
+
+      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">SaaS tech stacks by use case</h2>
+      <p class="text-text-secondary mb-6 leading-relaxed">The default above fits most products. These are the variations we would reach for:</p>
+      <div class="overflow-x-auto mb-10">
+        <table class="w-full border-collapse min-w-[640px] text-sm">
+          <thead>
+            <tr>
+              <th class="text-left p-3 border border-bg-stroke bg-bg-surface text-acid-cyan">If you are building…</th>
+              <th class="text-left p-3 border border-bg-stroke bg-bg-surface text-acid-cyan">Consider</th>
+              <th class="text-left p-3 border border-bg-stroke bg-bg-surface text-acid-cyan">Why</th>
+            </tr>
+          </thead>
+          <tbody class="text-text-secondary">
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">A B2B dashboard or client portal</td><td class="p-3 border border-bg-stroke">Next.js + PostgreSQL + role-based auth</td><td class="p-3 border border-bg-stroke">Most of the work is forms, tables and permissions — the default stack is ideal</td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">An AI-powered product</td><td class="p-3 border border-bg-stroke">Next.js front end + Python FastAPI service + a vector database</td><td class="p-3 border border-bg-stroke">Python has the best AI libraries; keep it as a separate service. See <a href="/blog/rag-vs-fine-tuning-chatbots" class="text-acid-cyan hover:underline">RAG vs fine-tuning</a></td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">A mobile-first product</td><td class="p-3 border border-bg-stroke">Flutter app + the same API and database</td><td class="p-3 border border-bg-stroke">One codebase for iOS and Android. See <a href="/blog/flutter-vs-react-native-2026" class="text-acid-cyan hover:underline">Flutter vs React Native</a></td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">A marketplace with payments</td><td class="p-3 border border-bg-stroke">Next.js + PostgreSQL + Stripe Connect</td><td class="p-3 border border-bg-stroke">Split payments and payouts are hard to build yourself</td></tr>
+            <tr><td class="p-3 border border-bg-stroke font-bold text-text-primary">An internal or enterprise tool</td><td class="p-3 border border-bg-stroke">ASP.NET Core or Laravel + SQL Server or PostgreSQL</td><td class="p-3 border border-bg-stroke">Strong tooling for forms, reports and Active Directory-style integration</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Mistakes to avoid when choosing a SaaS MVP stack</h2>
+      <ul class="list-disc pl-6 space-y-3 text-text-secondary mb-8 leading-relaxed">
+        <li><strong>Building for scale you do not have.</strong> Microservices, Kubernetes and event buses are for problems you will not have for a long time. A single app and a single database will carry you further than you expect.</li>
+        <li><strong>Choosing a stack nobody on your team knows.</strong> A familiar stack beats a theoretically better one when you are trying to ship in weeks.</li>
+        <li><strong>Writing authentication and billing yourself.</strong> Use a proven provider and Stripe. These are security-critical and slow to build.</li>
+        <li><strong>Ignoring SEO until after launch.</strong> If you need organic traffic, choose a framework that renders pages for search engines and set up the sitemap, canonical URLs and structured data from day one.</li>
+        <li><strong>Locking into a platform you cannot leave.</strong> Prefer open standards — PostgreSQL, standard APIs — so you can move hosting later without a rewrite.</li>
+        <li><strong>Skipping monitoring.</strong> Error tracking costs nothing to start and saves days of guesswork.</li>
+      </ul>
+
+      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">How long does a SaaS MVP take to build?</h2>
+      <p class="text-text-secondary mb-8 leading-relaxed">
+        With a focused scope — one core workflow, authentication, billing and a simple dashboard — a small team can ship a first version in weeks, not months. The biggest delays come from scope creep, not technology. Cut features until the first version does one thing well, then let real users tell you what to build next. Project costs depend heavily on scope; see our <a href="/services/web-development" class="text-acid-cyan hover:underline">web development services</a> for typical ranges.
+      </p>
 
       <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Conclusion</h2>
       <p class="text-text-secondary mb-8 leading-relaxed">
-        There is no perfect tech stack. But this one works for startups that need speed and reliability. We use it. It delivers.
+        For most founders the best SaaS MVP tech stack in 2026 is the unglamorous one: Next.js, TypeScript, PostgreSQL, Stripe and Vercel. It is quick to build, cheap to run and easy to hire for — and it leaves room to grow. If you would like help choosing a stack or building the MVP, <a href="/contact" class="text-acid-cyan hover:underline">get in touch</a>; we will give you an honest recommendation and a written quote.
       </p>
     `,
     author: 'Shoaib Liaqat',
     date: '2026-02-25',
+    updated: '2026-12-02',
     category: 'Web Development',
-    readTime: '7 min read',
+    readTime: '8 min read',
   },
   {
     id: '7',
     slug: 'restaurant-website-that-books-reservations',
-    title: 'We Built a Restaurant Website That Started Getting Online Reservations — Here\'s What We Did',
+    title: 'Restaurant Website That Gets Online Reservations: Case Study',
     excerpt: 'A restaurant owner came to us with zero online presence. Within 3 weeks they had a mobile-first website with online reservations and started appearing on Google Maps. Here\'s exactly what we built.',
     metaDescription: 'Case study: How Devtimize built a restaurant website with online reservations and local SEO that started generating bookings within weeks.',
     content: `
@@ -458,7 +444,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: '8',
     slug: 'why-restaurants-need-professional-website-2026',
-    title: 'Why Every Restaurant in the US and UK Needs a Professional Website in 2026',
+    title: 'Why Restaurants Need a Professional Website in 2026',
     excerpt: 'Still relying on Instagram and a Google Maps listing? Here\'s what you\'re losing every week without a proper restaurant website — and how easy it is to fix.',
     metaDescription: 'Why US and UK restaurants need a professional website in 2026. Online menus, reservations, local SEO — what you\'re missing and how to get it.',
     content: `
@@ -550,7 +536,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: '9',
     slug: 'ai-receptionist-for-hvac-companies',
-    title: 'How HVAC Companies Are Using AI Receptionists to Stop Missing Emergency Calls',
+    title: 'AI Receptionist for HVAC: Stop Missing Emergency Calls',
     excerpt: 'An HVAC company missing after-hours calls is leaving hundreds of dollars per job on the table. Here\'s how AI receptionists are changing that.',
     metaDescription: 'How AI receptionists help HVAC companies capture emergency calls 24/7, book jobs automatically, and stop losing revenue to voicemail.',
     content: `
@@ -633,7 +619,7 @@ export const blogPosts: BlogPost[] = [
   {
     id: '10',
     slug: 'how-much-does-dentist-website-cost-uk-us',
-    title: 'How Much Does a Dentist Website Cost in the US and UK in 2026?',
+    title: 'Dentist Website Cost in the US and UK (2026 Guide)',
     excerpt: 'UK dental websites range from £500 to £15,000. US dental websites from $1,000 to $20,000. Here\'s what you actually need, what drives the cost, and how to get more for less.',
     metaDescription: 'Dental website cost guide for US and UK practices in 2026. What drives the price, what features you actually need, and how Devtimize compares.',
     content: `
@@ -869,7 +855,7 @@ An AI receptionist is not a luxury. For any small business that relies on calls 
   {
     id: '12',
     slug: 'ai-receptionist-for-clinics-medical-practices',
-    title: 'AI Receptionist for Clinics: How Medical Practices Are Capturing Every Patient Call',
+    title: 'AI Receptionist for Clinics: Capture Every Patient Call',
     excerpt: 'Clinics lose patients every day to missed calls and slow responses. Here is how an AI receptionist fixes that — and what it costs.',
     metaDescription: 'How AI receptionists help clinics and medical practices capture every patient call, book appointments 24/7, and reduce front desk workload.',
     content: `
@@ -941,7 +927,7 @@ Every missed call in a clinic is a missed patient. At £80 — £150 per appoint
   {
     id: '13',
     slug: 'hire-developer-pakistan-complete-vetting-guide',
-    title: 'How to Hire a Developer from Pakistan in 2026: Complete Vetting Guide',
+    title: 'Hire a Developer from Pakistan: 2026 Vetting Guide',
     excerpt: 'Pakistan produces world-class developers at a fraction of Western rates. Here is how to find them, vet them properly, and avoid the common mistakes.',
     metaDescription: 'How to hire a developer from Pakistan in 2026: real rates, vetting process, red flags, platforms to use, and how to structure the engagement.',
     content: `
@@ -1036,9 +1022,9 @@ The best Pakistani developers are genuinely world-class. The vetting process abo
   {
     id: '13',
     slug: 'canvas-lms-security-incident',
-    title: "Canvas LMS Security Incident: What's Confirmed and What Businesses Should Learn",
+    title: 'Canvas LMS Security Incident: What Businesses Should Learn',
     excerpt: 'A factual breakdown of the Canvas LMS security incident, what has been confirmed, what is still developing, and what businesses can learn about reducing third-party software risk.',
-    metaDescription: 'A factual breakdown of the Canvas LMS security incident, what has been confirmed, what is still developing, and what businesses can learn about reducing third-party software risk.',
+    metaDescription: 'A factual breakdown of the Canvas LMS security incident: what is confirmed, what is still developing, and how businesses can reduce third-party software risk.',
     content: `
       <p class="text-xl text-text-secondary mb-12 leading-relaxed">
         In recent days, significant online discussion and search activity has emerged around serious security incidents involving Canvas LMS, a platform used globally by schools and universities to manage courses, assignments, and student communication.
@@ -1284,9 +1270,9 @@ The best Pakistani developers are genuinely world-class. The vetting process abo
   {
     id: '15',
     slug: 'parker-electrical-solutions-seo-case-study',
-    title: 'From Invisible to Page 1: An SEO Case Study for Parker Electrical Solutions',
+    title: 'SEO Case Study: Parker Electrical Solutions to Page 1',
     excerpt: 'Parker Electrical Solutions had a website with very little visibility in search. Between May and July 2026, technical SEO, GEO, and AEO/LLM-based optimization took them to page 1 for several of their core local search terms.',
-    metaDescription: 'Real case study: how Devtimize took Parker Electrical Solutions from low search visibility to page 1 rankings for core local Essex electrician searches between May and July 2026.',
+    metaDescription: 'Case study: how Devtimize took Parker Electrical Solutions from low visibility to page 1 for core local Essex electrician searches between May and July 2026.',
     content: `
       <p class="text-xl text-text-secondary mb-12 leading-relaxed">
         Parker Electrical Solutions, a NICEIC-approved electrician serving Essex and London, came to us with a website that had very little visibility for its target local searches. Between May and July 2026, technical SEO, GEO, and AEO/LLM-based optimization took them to page 1 for several of their core local search terms. Here's exactly what was broken and what we did.

@@ -6,6 +6,11 @@ import Link from 'next/link';
 import { services, Service } from '@/lib/services-data';
 import { ArrowLeft, CheckCircle2, ArrowRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import { serviceContent } from '@/lib/service-content';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { RichText } from '@/components/seo/RichText';
+import { Section } from '@/components/seo/Sections';
+import { FaqSection } from '@/components/seo/FaqSection';
 
 interface ServiceDetailContentProps {
   slug: string;
@@ -31,15 +36,23 @@ export const ServiceDetailContent = ({ slug }: ServiceDetailContentProps) => {
   }
 
   const relatedLandingPages = RELATED_LANDING_PAGES[slug];
+  const content = serviceContent[slug];
 
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="pt-32 pb-24"
+      className="pt-28 pb-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <Breadcrumbs
+          trail={[
+            { name: 'Services', path: '/services' },
+            { name: service.title, path: `/services/${service.slug}` },
+          ]}
+          className="mb-8"
+        />
         <Link href="/services" className="inline-flex items-center gap-2 text-text-secondary hover:text-acid-cyan transition-colors mb-12 group">
           <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" /> Back to Services
         </Link>
@@ -99,6 +112,27 @@ export const ServiceDetailContent = ({ slug }: ServiceDetailContentProps) => {
             ))}
           </div>
         </div>
+
+        {content && (
+          <div className="mb-24">
+            <div className="max-w-4xl mb-16 space-y-4 text-text-secondary text-lg leading-relaxed">
+              {content.intro.map((p, i) => (
+                <p key={i}><RichText text={p} /></p>
+              ))}
+            </div>
+            {content.sections.map((sec) => (
+              <Section key={sec.heading} section={sec} />
+            ))}
+            <FaqSection faqs={content.faqs} heading={`${service.title} FAQ`} className="px-0 sm:px-0 md:px-0 mx-0 mt-8" />
+            <div className="mt-12 flex flex-wrap gap-3">
+              {content.related.map((l) => (
+                <Link key={l.href} href={l.href} className="px-5 py-3 bg-bg-surface border border-bg-stroke rounded-xl text-text-secondary hover:text-acid-cyan hover:border-acid-cyan/50 transition-colors text-sm">
+                  {l.label}
+                </Link>
+              ))}
+            </div>
+          </div>
+        )}
 
         {relatedLandingPages && (
           <div className="mb-24">

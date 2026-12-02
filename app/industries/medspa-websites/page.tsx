@@ -1,24 +1,47 @@
 import { Metadata } from 'next';
 import { ogImage } from '@/lib/og';
-import { MedspaContent } from '@/components/industries/MedspaContent';
+import { IndustryContent } from '@/components/industries/IndustryContent';
+import { JsonLd } from '@/components/JsonLd';
+import { getIndustryPage } from '@/lib/industry-content';
+import { canonicalUrl, serviceSchema } from '@/lib/seo';
+
+const page = getIndustryPage('medspa-websites');
+const path = `/industries/${page.slug}`;
 
 export const metadata: Metadata = {
-  title: 'Medspa Website Design That Books Treatments | Devtimize',
-  description: 'Luxury medspa websites with online booking, treatment galleries, and local SEO. Built to attract high-value clients in USA, UK and Canada.',
-  alternates: {
-    canonical: 'https://www.devtimize.com/industries/medspa-websites',
-  },
+  title: { absolute: page.metaTitle },
+  description: page.metaDescription,
+  alternates: { canonical: canonicalUrl(path) },
   openGraph: {
-    title: 'Medspa Website Design That Books Treatments | Devtimize',
-    description: 'Luxury medspa websites with online booking, treatment galleries, and local SEO. Built to attract high-value clients in USA, UK and Canada.',
-    url: 'https://www.devtimize.com/industries/medspa-websites',
+    title: page.metaTitle,
+    description: page.metaDescription,
+    url: canonicalUrl(path),
     siteName: 'Devtimize',
     locale: 'en_US',
     type: 'website',
-    images: ogImage('Medspa Website Design', 'That Books Treatments'),
+    images: ogImage(page.ogTitle, page.ogSubtitle),
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: page.metaTitle,
+    description: page.metaDescription,
+    images: ogImage(page.ogTitle, page.ogSubtitle),
   },
 };
 
-export default function MedspaPage() {
-  return <MedspaContent />;
+export default function Page() {
+  return (
+    <>
+      <JsonLd
+        data={serviceSchema({
+          name: page.h1,
+          serviceType: page.breadcrumbLabel,
+          description: page.metaDescription,
+          path,
+          areaServed: ['United Kingdom', 'Kuwait', 'United States'],
+        })}
+      />
+      <IndustryContent page={page} />
+    </>
+  );
 }

@@ -1,19 +1,20 @@
 import { Metadata } from 'next';
 import { ogImage } from '@/lib/og';
 import { ProjectsPageContent } from '@/components/ProjectsPageContent';
+import { canonicalUrl } from '@/lib/seo';
 
 export const metadata: Metadata = {
-  title: 'Our Projects | Portfolio of Digital Excellence',
+  title: { absolute: 'Our Projects — Websites, Apps & AI Case Studies | Devtimize' },
   description:
-    'Explore our portfolio of successful projects across web development, mobile apps, AI solutions, and enterprise portals. See how we deliver value.',
+    'Browse Devtimize case studies: websites for trades, restaurants and clinics, mobile and desktop apps, AI chatbots and trading bots. See what we build and how.',
   alternates: {
-    canonical: 'https://www.devtimize.com/projects',
+    canonical: canonicalUrl('/projects'),
   },
   openGraph: {
-    title: 'Our Projects | Portfolio of Digital Excellence',
+    title: { absolute: 'Our Projects — Websites, Apps & AI Case Studies | Devtimize' },
     description:
-      'Explore our portfolio of successful projects across web development, mobile apps, AI solutions, and enterprise portals. See how we deliver value.',
-    url: 'https://www.devtimize.com/projects',
+      'Browse Devtimize case studies: websites for trades, restaurants and clinics, mobile and desktop apps, AI chatbots and trading bots. See what we build and how.',
+    url: canonicalUrl('/projects'),
     siteName: 'Devtimize',
     locale: 'en_US',
     type: 'website',

@@ -1,7 +1,10 @@
 import { Metadata } from 'next';
 import { ogImage } from '@/lib/og';
 import { ServiceDetailContent } from '@/components/ServiceDetailContent';
+import { JsonLd } from '@/components/JsonLd';
 import { services } from '@/lib/services-data';
+import { serviceContent } from '@/lib/service-content';
+import { canonicalUrl, serviceSchema } from '@/lib/seo';
 
 export const dynamicParams = false;
 
@@ -13,7 +16,7 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
-  const service = services.find(s => s.slug === slug);
+  const service = services.find((s) => s.slug === slug);
 
   if (!service) {
     return {
@@ -22,19 +25,26 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     };
   }
 
+  const title = serviceContent[slug]?.metaTitle ?? `${service.title} | Devtimize`;
+  const url = canonicalUrl(`/services/${service.slug}`);
+
   return {
-    title: `${service.title} | Devtimize`,
+    title: { absolute: title },
     description: service.metaDescription,
-    alternates: {
-      canonical: `https://www.devtimize.com/services/${service.slug}`,
-    },
+    alternates: { canonical: url },
     openGraph: {
-      title: `${service.title} | Devtimize`,
+      title,
       description: service.metaDescription,
-      url: `https://www.devtimize.com/services/${slug}`,
+      url,
       siteName: 'Devtimize',
       locale: 'en_US',
       type: 'website',
+      images: ogImage(service.title, `$${service.minPrice}–$${service.maxPrice}`),
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title,
+      description: service.metaDescription,
       images: ogImage(service.title, `$${service.minPrice}–$${service.maxPrice}`),
     },
   };
@@ -44,36 +54,17 @@ export default async function ServiceDetailPage({ params }: { params: Promise<{ 
   const { slug } = await params;
   const service = services.find((s) => s.slug === slug);
 
-  const serviceSchema = service && {
-    "@context": "https://schema.org",
-    "@type": "Service",
-    "serviceType": service.title,
-    "name": service.title,
-    "description": service.metaDescription,
-    "provider": {
-      "@type": "Organization",
-      "name": "Devtimize",
-      "url": "https://www.devtimize.com",
-    },
-    "areaServed": [
-      "United States", "United Kingdom", "Canada", "Germany", "France",
-      "Spain", "Netherlands", "Sweden", "Australia", "Kuwait",
-    ],
-    "url": `https://www.devtimize.com/services/${service.slug}`,
-    "offers": {
-      "@type": "AggregateOffer",
-      "priceCurrency": "USD",
-      "lowPrice": service.minPrice,
-      "highPrice": service.maxPrice,
-    },
-  };
-
   return (
     <>
-      {serviceSchema && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceSchema) }}
+      {service && (
+        <JsonLd
+          data={serviceSchema({
+            name: service.title,
+            description: service.metaDescription,
+            path: `/services/${service.slug}`,
+            areaServed: ['United States', 'United Kingdom', 'Canada', 'Germany', 'France', 'Spain', 'Netherlands', 'Sweden', 'Australia', 'Kuwait'],
+            offers: { currency: 'USD', low: Number(service.minPrice), high: Number(service.maxPrice) },
+          })}
         />
       )}
       <ServiceDetailContent slug={slug} />

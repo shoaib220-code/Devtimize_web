@@ -8,6 +8,8 @@ import { projects } from '@/lib/projects-data';
 import { ArrowLeft, ExternalLink, CheckCircle2, ArrowRight } from 'lucide-react';
 import { notFound } from 'next/navigation';
 import { trackProjectView, trackCTAClick } from '@/utils/analytics';
+import { getProjectContent } from '@/lib/project-content';
+import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 
 interface ProjectDetailContentProps {
   slug: string;
@@ -16,6 +18,7 @@ interface ProjectDetailContentProps {
 export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
   const [showPreviewMessage, setShowPreviewMessage] = useState(false);
   const project = projects.find(p => p.slug === slug);
+  const content = project ? getProjectContent(project.slug) : undefined;
 
   React.useEffect(() => {
     if (project) {
@@ -32,14 +35,25 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
     notFound();
   }
 
+  const idx = projects.findIndex((p) => p.slug === project.slug);
+  const prevProject = projects[(idx - 1 + projects.length) % projects.length];
+  const nextProject = projects[(idx + 1) % projects.length];
+
   return (
     <motion.div
       initial={{ opacity: 0 }}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
-      className="pt-32 pb-24"
+      className="pt-28 pb-24"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <Breadcrumbs
+          trail={[
+            { name: 'Projects', path: '/projects' },
+            { name: project.name, path: '/projects/' + project.slug },
+          ]}
+          className="mb-8"
+        />
         <Link href="/projects" className="inline-flex items-center gap-2 text-text-secondary hover:text-acid-cyan transition-colors mb-12 group">
           <ArrowLeft size={18} className="group-hover:-translate-x-1 transition-transform" /> Back to Projects
         </Link>
@@ -61,11 +75,44 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
         </div>
 
         <div className="relative aspect-video rounded-3xl overflow-hidden border border-bg-stroke mb-24 shadow-2xl">
-          <Image src={project.image} alt={project.name} fill sizes="100vw" className="object-cover" priority />
+          <Image src={project.image} alt={`Screenshot of the ${project.name} project built by Devtimize: ${project.desc}`} fill sizes="100vw" className="object-cover" priority />
         </div>
 
         <div className="grid lg:grid-cols-3 gap-16 mb-24">
           <div className="lg:col-span-2 space-y-12">
+            {content && (
+              <div className="grid sm:grid-cols-3 gap-4 text-sm">
+                <div className="p-5 bg-bg-surface border border-bg-stroke rounded-2xl">
+                  <p className="text-[10px] text-text-muted uppercase tracking-widest mb-1">Client type</p>
+                  <p className="text-text-primary font-bold">{content.clientType}</p>
+                </div>
+                {content.location && (
+                  <div className="p-5 bg-bg-surface border border-bg-stroke rounded-2xl">
+                    <p className="text-[10px] text-text-muted uppercase tracking-widest mb-1">Location</p>
+                    <p className="text-text-primary font-bold">{content.location}</p>
+                  </div>
+                )}
+                <div className="p-5 bg-bg-surface border border-bg-stroke rounded-2xl">
+                  <p className="text-[10px] text-text-muted uppercase tracking-widest mb-1">Delivered by</p>
+                  <p className="text-text-primary font-bold">Devtimize</p>
+                </div>
+              </div>
+            )}
+
+            {content && (
+              <div>
+                <h2 className="font-display text-3xl font-bold text-text-primary mb-6">The problem</h2>
+                <p className="text-xl text-text-secondary leading-relaxed">{content.problem}</p>
+              </div>
+            )}
+
+            {content && (
+              <div>
+                <h2 className="font-display text-3xl font-bold text-text-primary mb-6">What we built</h2>
+                <p className="text-xl text-text-secondary leading-relaxed">{content.approach}</p>
+              </div>
+            )}
+
             <div>
               <h2 className="font-display text-3xl font-bold text-text-primary mb-6">Overview</h2>
               <p className="text-xl text-text-secondary leading-relaxed">
@@ -86,11 +133,35 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
             </div>
 
             <div className="p-10 bg-bg-surface border border-bg-stroke rounded-3xl">
-              <h2 className="font-display text-3xl font-bold text-text-primary mb-6">The Outcome</h2>
-              <p className="text-lg text-text-secondary leading-relaxed italic">
-                "{project.outcome}"
-              </p>
+              <h2 className="font-display text-3xl font-bold text-text-primary mb-6">Results</h2>
+              {content?.results && content.results.length > 0 ? (
+                <ul className="space-y-3 text-lg text-text-secondary leading-relaxed list-disc pl-6">
+                  {content.results.map((r) => (
+                    <li key={r}>{r}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p className="text-lg text-text-secondary leading-relaxed">{project.outcome}</p>
+              )}
+              {/* TODO(Shoaib): add verified results (traffic, enquiries, time saved) to lib/project-content.ts */}
             </div>
+
+            {content && content.related.length > 0 && (
+              <div>
+                <h2 className="font-display text-2xl font-bold text-text-primary mb-6">Related services and guides</h2>
+                <div className="flex flex-wrap gap-3">
+                  {content.related.map((l) => (
+                    <Link
+                      key={l.href}
+                      href={l.href}
+                      className="px-5 py-3 bg-bg-surface border border-bg-stroke rounded-xl text-text-secondary hover:text-acid-cyan hover:border-acid-cyan/50 transition-colors text-sm"
+                    >
+                      {l.label}
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
 
           <div className="space-y-8">
@@ -153,11 +224,11 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
         </div>
 
         <div className="flex justify-between items-center pt-12 border-t border-bg-stroke">
-          <Link href="/projects" className="text-text-secondary hover:text-acid-cyan transition-colors flex items-center gap-2">
-            <ArrowLeft size={18} /> Previous Project
+          <Link href={'/projects/' + prevProject.slug} className="text-text-secondary hover:text-acid-cyan transition-colors flex items-center gap-2">
+            <ArrowLeft size={18} /> {prevProject.name}
           </Link>
-          <Link href="/projects" className="text-text-secondary hover:text-acid-cyan transition-colors flex items-center gap-2">
-            Next Project <ArrowRight size={18} />
+          <Link href={'/projects/' + nextProject.slug} className="text-text-secondary hover:text-acid-cyan transition-colors flex items-center gap-2">
+            {nextProject.name} <ArrowRight size={18} />
           </Link>
         </div>
       </div>

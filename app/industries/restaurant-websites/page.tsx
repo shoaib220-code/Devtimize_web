@@ -1,24 +1,47 @@
 import { Metadata } from 'next';
 import { ogImage } from '@/lib/og';
-import { RestaurantContent } from '@/components/industries/RestaurantContent';
+import { IndustryContent } from '@/components/industries/IndustryContent';
+import { JsonLd } from '@/components/JsonLd';
+import { getIndustryPage } from '@/lib/industry-content';
+import { canonicalUrl, serviceSchema } from '@/lib/seo';
+
+const page = getIndustryPage('restaurant-websites');
+const path = `/industries/${page.slug}`;
 
 export const metadata: Metadata = {
-  title: 'Restaurant Website Design With Online Reservations | Devtimize',
-  description: 'We build restaurant websites with online menus, reservation booking, and Google Maps integration. We\'ve done it. We know what converts.',
-  alternates: {
-    canonical: 'https://www.devtimize.com/industries/restaurant-websites',
-  },
+  title: { absolute: page.metaTitle },
+  description: page.metaDescription,
+  alternates: { canonical: canonicalUrl(path) },
   openGraph: {
-    title: 'Restaurant Website Design With Online Reservations | Devtimize',
-    description: 'We build restaurant websites with online menus, reservation booking, and Google Maps integration. We\'ve done it. We know what converts.',
-    url: 'https://www.devtimize.com/industries/restaurant-websites',
+    title: page.metaTitle,
+    description: page.metaDescription,
+    url: canonicalUrl(path),
     siteName: 'Devtimize',
     locale: 'en_US',
     type: 'website',
-    images: ogImage('Restaurant Websites', 'With Online Reservations'),
+    images: ogImage(page.ogTitle, page.ogSubtitle),
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: page.metaTitle,
+    description: page.metaDescription,
+    images: ogImage(page.ogTitle, page.ogSubtitle),
   },
 };
 
-export default function RestaurantPage() {
-  return <RestaurantContent />;
+export default function Page() {
+  return (
+    <>
+      <JsonLd
+        data={serviceSchema({
+          name: page.h1,
+          serviceType: page.breadcrumbLabel,
+          description: page.metaDescription,
+          path,
+          areaServed: ['United Kingdom', 'Kuwait', 'United States'],
+        })}
+      />
+      <IndustryContent page={page} />
+    </>
+  );
 }

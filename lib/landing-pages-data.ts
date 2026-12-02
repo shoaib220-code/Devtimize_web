@@ -1,5 +1,16 @@
 import { PUBLIC_PRICING_RANGE } from '@/lib/ai-receptionist-data';
 import { services } from '@/lib/services-data';
+import type { ContentSection } from '@/lib/content-types';
+import { seoKuwait, webKuwait } from '@/lib/landing-content/kuwait';
+import { seoUk, webUk, lawFirmsUk } from '@/lib/landing-content/uk';
+import {
+  seoTroubleshooting,
+  dentalUk,
+  dentalKuwait,
+  lawKuwait,
+  realEstateKuwait,
+  aiAutomation as aiAutomationContent,
+} from '@/lib/landing-content/other';
 
 const webDev = services.find((s) => s.slug === 'web-development')!;
 const aiAutomation = services.find((s) => s.slug === 'ai-automation')!;
@@ -13,6 +24,8 @@ export interface LandingPageLink {
   label: string;
   href: string;
 }
+
+export type LandingSection = ContentSection;
 
 export interface LandingPageData {
   slug: string;
@@ -36,6 +49,18 @@ export interface LandingPageData {
   ctaLabel: string;
   faqs: LandingPageFaq[];
   internalLinks: LandingPageLink[];
+  /** Short label for breadcrumbs. Defaults to ogTitle. */
+  breadcrumbLabel?: string;
+  /** Countries the service is offered in (Service schema). Defaults from the slug. */
+  areaServed?: string[];
+  /** Subheading shown under the H1 (the emotional hook lives here, the keyword lives in the H1). */
+  subheading?: string;
+  /** Intro paragraph(s) naming the market/cities, rendered right under the hero. */
+  intro?: string[];
+  /** Long-form sections rendered after the intro. */
+  sections?: LandingSection[];
+  /** Pre-filled WhatsApp message for the CTA. */
+  whatsappText?: string;
 }
 
 const PARKER_CASE_STUDY =
@@ -75,10 +100,10 @@ const WEB_DEV_TABLE = {
   ],
 };
 
-export const landingPages: LandingPageData[] = [
+const baseLandingPages: LandingPageData[] = [
   {
     slug: 'ai-receptionist-dental-clinics-kuwait',
-    metaTitle: 'Answering Service for Dental Clinics in Kuwait (AI-Powered) | Devtimize',
+    metaTitle: 'AI Answering Service for Kuwait Dental Clinics | Devtimize',
     metaDescription: 'Stop losing patients to missed calls. AI-powered answering service and virtual receptionist for Kuwait dental clinics — answers 24/7, books appointments.',
     ogTitle: 'Answering Service for Dental Clinics',
     ogSubtitle: 'Kuwait — AI-Powered, Never Miss a Patient Call',
@@ -117,7 +142,7 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: 'ai-receptionist-law-firms-kuwait',
-    metaTitle: 'Virtual Receptionist for Law Firms in Kuwait (AI-Powered) | Devtimize',
+    metaTitle: 'AI Virtual Receptionist for Kuwait Law Firms | Devtimize',
     metaDescription: 'A missed call from a potential client often means they call the next firm. AI-powered virtual receptionist for Kuwait law firms — 24/7 intake answering.',
     ogTitle: 'Virtual Receptionist for Law Firms',
     ogSubtitle: 'Kuwait — AI-Powered, Never Miss a New Client Call',
@@ -156,7 +181,7 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: 'ai-receptionist-real-estate-kuwait',
-    metaTitle: 'Answering Service for Real Estate Agencies in Kuwait (AI-Powered) | Devtimize',
+    metaTitle: 'AI Answering Service for Kuwait Real Estate | Devtimize',
     metaDescription: 'Serious buyers call at all hours. AI-powered answering service for Kuwait real estate agencies — answers inquiries and books viewings 24/7.',
     ogTitle: 'Answering Service for Real Estate',
     ogSubtitle: 'Kuwait — AI-Powered, Never Miss a Buyer Inquiry',
@@ -194,7 +219,7 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: 'ai-receptionist-dental-clinics-uk',
-    metaTitle: 'Answering Service for Dental Clinics in the UK (AI-Powered) | Devtimize',
+    metaTitle: 'AI Answering Service for UK Dental Clinics | Devtimize',
     metaDescription: 'Missed calls mean lost patients. AI-powered answering service and virtual receptionist for UK dental clinics — 24/7 answering, appointment booking.',
     ogTitle: 'Answering Service for Dental Clinics',
     ogSubtitle: 'UK — AI-Powered, Never Miss a Patient Call',
@@ -420,8 +445,8 @@ export const landingPages: LandingPageData[] = [
   },
   {
     slug: 'ai-automation-services',
-    metaTitle: 'AI & Automation Services | Devtimize',
-    metaDescription: `Custom AI chatbots, RAG assistants, and automation from $${aiAutomation.minPrice}. Real AI expertise, not hype. Book a call for your quote.`,
+    metaTitle: 'AI Automation Services: Chatbots & Workflows | Devtimize',
+    metaDescription: `Custom AI chatbots, RAG assistants and workflow automation from $${aiAutomation.minPrice}. Practical AI built around your business, not hype. Book a call for a quote.`,
     ogTitle: 'AI & Automation Services',
     ogSubtitle: 'Custom Chatbots, RAG & Automation',
     kicker: 'AI & Automation',
@@ -464,4 +489,26 @@ export const landingPages: LandingPageData[] = [
       { label: 'RAG vs Fine-Tuning for Chatbots', href: '/blog/rag-vs-fine-tuning-chatbots' },
     ],
   },
+];
+
+/**
+ * Long-form content (intro, sections, rewritten titles/H1s/FAQs) lives in
+ * lib/landing-content/* and is merged over the base entries above.
+ */
+const CONTENT_OVERRIDES: Record<string, Partial<LandingPageData>> = {
+  'seo-services-kuwait': seoKuwait,
+  'web-development-kuwait': webKuwait,
+  'seo-services-uk': seoUk,
+  'web-development-uk': webUk,
+  'ai-receptionist-law-firms-uk': lawFirmsUk,
+  'ai-receptionist-law-firms-kuwait': lawKuwait,
+  'ai-receptionist-dental-clinics-uk': dentalUk,
+  'ai-receptionist-dental-clinics-kuwait': dentalKuwait,
+  'ai-receptionist-real-estate-kuwait': realEstateKuwait,
+  'ai-automation-services': aiAutomationContent,
+};
+
+export const landingPages: LandingPageData[] = [
+  ...baseLandingPages.map((p) => ({ ...p, ...(CONTENT_OVERRIDES[p.slug] ?? {}) })),
+  seoTroubleshooting,
 ];

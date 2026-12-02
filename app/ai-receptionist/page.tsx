@@ -2,6 +2,7 @@ import { Metadata } from 'next';
 import { ogImage } from '@/lib/og';
 import { AiReceptionistContent } from '@/components/industries/AiReceptionistContent';
 import { faqs, PUBLIC_PRICING_RANGE } from '@/lib/ai-receptionist-data';
+import { canonicalUrl } from '@/lib/seo';
 
 const SERVICE_SCHEMA = {
   "@context": "https://schema.org",
@@ -46,15 +47,15 @@ const FAQ_SCHEMA = {
 };
 
 export const metadata: Metadata = {
-  title: 'AI Receptionist for Local Businesses | Never Miss a Call | Devtimize',
+  title: { absolute: 'AI Receptionist for Local Businesses — Never Miss a Call' },
   description: 'Our AI receptionist handles missed calls 24/7, books appointments, and answers questions. Your clients wake up to booked calls, not voicemails.',
   alternates: {
-    canonical: 'https://www.devtimize.com/ai-receptionist',
+    canonical: canonicalUrl('/ai-receptionist'),
   },
   openGraph: {
-    title: 'AI Receptionist for Local Businesses | Never Miss a Call | Devtimize',
+    title: 'AI Receptionist for Local Businesses — Never Miss a Call',
     description: 'Our AI receptionist handles missed calls 24/7, books appointments, and answers questions. Your clients wake up to booked calls, not voicemails.',
-    url: 'https://www.devtimize.com/ai-receptionist',
+    url: canonicalUrl('/ai-receptionist'),
     siteName: 'Devtimize',
     locale: 'en_US',
     type: 'website',

@@ -1,20 +1,16 @@
 import { Metadata } from 'next';
 import { LandingPageContent } from '@/components/LandingPageContent';
-import { getLandingPage, buildLandingPageMetadata, buildFaqSchema } from '@/lib/landing-page-metadata';
+import { JsonLd } from '@/components/JsonLd';
+import { getLandingPage, buildLandingPageMetadata, buildLandingSchemas } from '@/lib/landing-page-metadata';
 
 const page = getLandingPage('seo-services-uk');
 
 export const metadata: Metadata = buildLandingPageMetadata(page);
 
-const FAQ_SCHEMA = buildFaqSchema(page);
-
 export default function Page() {
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(FAQ_SCHEMA) }}
-      />
+      <JsonLd data={buildLandingSchemas(page)} />
       <LandingPageContent data={page} />
     </>
   );

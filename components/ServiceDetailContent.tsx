@@ -11,6 +11,8 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RichText } from '@/components/seo/RichText';
 import { Section } from '@/components/seo/Sections';
 import { FaqSection } from '@/components/seo/FaqSection';
+import { RecentWork } from '@/components/seo/RecentWork';
+import { serviceWork } from '@/lib/related-work';
 
 interface ServiceDetailContentProps {
   slug: string;
@@ -124,6 +126,7 @@ export const ServiceDetailContent = ({ slug }: ServiceDetailContentProps) => {
               <Section key={sec.heading} section={sec} />
             ))}
             <FaqSection faqs={content.faqs} heading={`${service.title} FAQ`} className="px-0 sm:px-0 md:px-0 mx-0 mt-8" />
+            <RecentWork heading="Recent work" projects={serviceWork(service.slug)} className="mt-16" bare />
             <div className="mt-12 flex flex-wrap gap-3">
               {content.related.map((l) => (
                 <Link key={l.href} href={l.href} className="px-5 py-3 bg-bg-surface border border-bg-stroke rounded-xl text-text-secondary hover:text-acid-cyan hover:border-acid-cyan/50 transition-colors text-sm">

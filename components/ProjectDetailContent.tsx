@@ -10,6 +10,8 @@ import { notFound } from 'next/navigation';
 import { trackProjectView, trackCTAClick } from '@/utils/analytics';
 import { getProjectContent } from '@/lib/project-content';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
+import { RecentWork } from '@/components/seo/RecentWork';
+import { getGroupForProject, relatedProjects } from '@/lib/related-work';
 
 interface ProjectDetailContentProps {
   slug: string;
@@ -19,6 +21,7 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
   const [showPreviewMessage, setShowPreviewMessage] = useState(false);
   const project = projects.find(p => p.slug === slug);
   const content = project ? getProjectContent(project.slug) : undefined;
+  const group = project ? getGroupForProject(project.slug) : undefined;
 
   React.useEffect(() => {
     if (project) {
@@ -146,11 +149,25 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
               {/* TODO(Shoaib): add verified results (traffic, enquiries, time saved) to lib/project-content.ts */}
             </div>
 
-            {content && content.related.length > 0 && (
+            <div>
+              <h2 className="font-display text-3xl font-bold text-text-primary mb-6">Tech stack</h2>
+              <p className="text-lg text-text-secondary leading-relaxed">
+                {project.name} was built with {project.stack.join(', ')}.
+              </p>
+              {/* TODO(Shoaib): add 1-2 more screenshots per project (with descriptive alt text) and a short note on why this stack was chosen. */}
+            </div>
+
+            {(content || group) && (
               <div>
                 <h2 className="font-display text-2xl font-bold text-text-primary mb-6">Related services and guides</h2>
                 <div className="flex flex-wrap gap-3">
-                  {content.related.map((l) => (
+                  {[
+                    ...(group?.industry ? [group.industry] : []),
+                    ...(group ? [group.service] : []),
+                    ...(content?.related ?? []),
+                  ]
+                    .filter((l, i, all) => all.findIndex((x) => x.href === l.href) === i)
+                    .map((l) => (
                     <Link
                       key={l.href}
                       href={l.href}
@@ -222,6 +239,13 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
             </div>
           </div>
         </div>
+
+        <RecentWork
+          heading="Related projects"
+          projects={relatedProjects(project.slug, 4)}
+          className="mb-16"
+          bare
+        />
 
         <div className="flex justify-between items-center pt-12 border-t border-bg-stroke">
           <Link href={'/projects/' + prevProject.slug} className="text-text-secondary hover:text-acid-cyan transition-colors flex items-center gap-2">

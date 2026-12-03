@@ -25,6 +25,11 @@ const LEGACY_REDIRECTS: { source: string; destination: string; permanent: true }
   { source: '/team', destination: '/about', permanent: true },
   // Duplicate topic merged into the stronger guide (cannibalisation fix).
   { source: '/blog/hire-developer-from-pakistan', destination: '/blog/hire-developer-pakistan-complete-vetting-guide', permanent: true },
+  { source: '/blog/hire-developer-from-pakistan/', destination: '/blog/hire-developer-pakistan-complete-vetting-guide', permanent: true },
+  // The 2025 edition was replaced by the 2026 guide. (The trailing-slash form is covered by
+  // trailingSlash:false, but is listed explicitly so it resolves in a single hop.)
+  { source: '/blog/best-tech-stack-saas-2025', destination: '/blog/best-tech-stack-saas-2026', permanent: true },
+  { source: '/blog/best-tech-stack-saas-2025/', destination: '/blog/best-tech-stack-saas-2026', permanent: true },
   // GSC 404 #1: TODO(Shoaib)
   // GSC 404 #2: TODO(Shoaib)
   // GSC 404 #3: TODO(Shoaib)
@@ -34,6 +39,16 @@ const nextConfig: NextConfig = {
   serverExternalPackages: ['better-sqlite3'],
   // Explicit: the site is served WITHOUT trailing slashes. Never set this to true.
   trailingSlash: false,
+  // API responses must never be indexed. /api/og is intentionally NOT blocked in robots.txt
+  // so crawlers can still fetch social preview images; noindex is applied per response instead.
+  async headers() {
+    return [
+      {
+        source: '/api/:path*',
+        headers: [{ key: 'X-Robots-Tag', value: 'noindex' }],
+      },
+    ];
+  },
   async redirects() {
     return [
       // apex -> www in one permanent hop, path preserved, trailing slash stripped.

@@ -4,10 +4,10 @@ import type { SiteLink } from '@/lib/related-links';
  * Case-study copy layered over lib/projects-data.ts. Everything here is derived from
  * what the project data already states — no invented clients, numbers or reviews.
  *
- * `indexable: false` pages stay reachable (and linked) but carry noindex,follow and are
- * left out of the sitemap, so thin pages cannot drag down site quality.
+ * Every project page is indexable. An entry may set `indexable: false` to give a page
+ * noindex,follow and drop it from the sitemap if it ever turns out too thin.
  * TODO(Shoaib): for any project where you have real results (traffic, enquiries,
- * time saved, revenue), add them to `results` below and flip indexable back to true.
+ * time saved, revenue), add them to `results` below.
  */
 export interface ProjectContent {
   clientType: string;
@@ -38,7 +38,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We built a Python system that processes market data, runs strategies through a backtesting engine against historical prices, and then executes the same logic live through a broker API with stop-loss and risk rules. A dashboard reports performance.',
     metaDescription: 'Python trading bot with backtesting on historical data, live API execution, stop-loss risk rules and a performance dashboard, built by Devtimize.',
     related: [AI, { label: 'How to build a trading bot in Python', href: '/blog/how-to-build-trading-bot-python' }],
-    indexable: false,
   },
   'chatbot-rag': {
     clientType: 'Technology company',
@@ -46,7 +45,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We built a retrieval-augmented (RAG) assistant: documents are ingested into a vector database, the assistant retrieves the relevant passages for each question and answers from them, and it embeds on a website.',
     metaDescription: 'RAG chatbot built with Python, LangChain and OpenAI that answers from a company’s private documents using vector search, embedded on its website.',
     related: [AI, { label: 'RAG vs fine-tuning for chatbots', href: '/blog/rag-vs-fine-tuning-chatbots' }, { label: 'AI automation services', href: '/ai-automation-services' }],
-    indexable: false,
   },
   'restaurant-site': {
     clientType: 'Restaurant',
@@ -54,7 +52,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We built a Laravel site with a dynamic menu managed from an admin dashboard, online table reservations and a takeout ordering flow, all responsive on mobile.',
     metaDescription: 'Restaurant website built with Laravel: dynamic menu management, online table reservations, takeout ordering and an admin dashboard for orders.',
     related: [REST, WEB],
-    indexable: false,
   },
   'ecommerce-platform': {
     clientType: 'Fashion retailer',
@@ -62,7 +59,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We built a MERN-stack store with advanced product filtering, a secure multi-step checkout, order history for customers and an admin panel for inventory and sales analytics.',
     metaDescription: 'E-commerce platform built on the MERN stack with product filtering, secure checkout, customer order history and an admin panel for inventory and sales.',
     related: [WEB, { label: 'Website development in Kuwait', href: '/web-development-kuwait' }],
-    indexable: false,
   },
   'event-push-app': {
     clientType: 'University event team',
@@ -70,7 +66,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We built a Flutter app for iOS and Android that lets organisers send targeted push notifications through OneSignal, with real-time schedule updates and offline access.',
     metaDescription: 'Flutter event app for iOS and Android with targeted OneSignal push notifications, real-time schedule updates and offline access for attendees.',
     related: [MOBILE, APIS, { label: 'Flutter vs React Native in 2026', href: '/blog/flutter-vs-react-native-2026' }],
-    indexable: false,
   },
   'emotion-detector': {
     clientType: 'Research lab',
@@ -78,7 +73,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We trained a convolutional neural network with TensorFlow and wrapped it in a Tkinter desktop app that detects faces and classifies seven emotional states in real time, processing everything locally.',
     metaDescription: 'Desktop emotion detection app using a TensorFlow CNN to detect faces and classify seven emotions in real time, with all processing kept local.',
     related: [AI, MOBILE],
-    indexable: false,
   },
   'vendor-portal': {
     clientType: 'Logistics company',
@@ -86,7 +80,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We built a .NET MVC portal on SQL Server and Azure where vendors onboard, log shipments and track delivery status, with role-based access and automated PDF reports.',
     metaDescription: 'B2B vendor shipment portal built with .NET MVC, SQL Server and Azure: vendor onboarding, shipment tracking, role-based access and PDF reports.',
     related: [WEB, APIS],
-    indexable: false,
   },
   'inventory-billing': {
     clientType: 'Retail business',
@@ -94,7 +87,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We built a WPF and C# desktop application with a local SQLite database: quick inventory search, automated invoicing, low-stock alerts and sales and tax reports.',
     metaDescription: 'Offline-first inventory and billing desktop app built with WPF, C# and SQLite: fast stock search, invoicing, low-stock alerts and tax reporting.',
     related: [MOBILE],
-    indexable: false,
   },
   'skardu-treks-tours': {
     clientType: 'Tour operator',
@@ -257,7 +249,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We built a lightweight single-page site with a bold hero, services and trainer sections, member reviews, location details and a free-session call to action.',
     metaDescription: 'Lightweight single-page gym website with a free-session booking call to action, trainers, services, member reviews and location details.',
     related: [WEB],
-    indexable: false,
   },
   'rising-star-of-islam': {
     clientType: 'Islamic education institute',
@@ -265,7 +256,6 @@ export const projectContent: Record<string, ProjectContent> = {
     approach: 'We built a responsive site with programme and admission information, mission, values and facilities sections, an animated preloader and clear Apply Now and Contact calls to action.',
     metaDescription: 'Admissions website for an Islamic school: programme and admission information, mission and facilities, Apply Now and Contact calls to action.',
     related: [WEB],
-    indexable: false,
   },
   'aneel-dental-clinic': {
     clientType: 'Dental clinic',

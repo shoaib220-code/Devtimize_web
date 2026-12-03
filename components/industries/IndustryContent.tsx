@@ -5,6 +5,8 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RichText } from '@/components/seo/RichText';
 import { Section } from '@/components/seo/Sections';
 import { FaqSection } from '@/components/seo/FaqSection';
+import { RecentWork } from '@/components/seo/RecentWork';
+import { industryWork } from '@/lib/related-work';
 
 /** Server-rendered, data-driven industry page. Content lives in lib/industry-content.ts. */
 export function IndustryContent({ page }: { page: IndustryPage }) {
@@ -73,6 +75,11 @@ export function IndustryContent({ page }: { page: IndustryPage }) {
         ))}
 
         <FaqSection faqs={page.faqs} heading={`${page.breadcrumbLabel} FAQ`} className="px-0 sm:px-0 md:px-0 mx-0 mt-20 mb-20" />
+
+        {(() => {
+          const w = industryWork(page.slug);
+          return <RecentWork heading="Recent work" projects={w.projects} note={w.note} className="mb-20" bare />;
+        })()}
 
         {/* Related */}
         <div className="mb-20">

@@ -25,6 +25,7 @@ const LEGACY_REDIRECTS: { source: string; destination: string; permanent: true }
   { source: '/team', destination: '/about', permanent: true },
   // Duplicate topic merged into the stronger guide (cannibalisation fix).
   { source: '/blog/hire-developer-from-pakistan', destination: '/blog/hire-developer-pakistan-complete-vetting-guide', permanent: true },
+  { source: '/blog/hire-developer-from-pakistan/', destination: '/blog/hire-developer-pakistan-complete-vetting-guide', permanent: true },
   // The 2025 edition was replaced by the 2026 guide. (The trailing-slash form is covered by
   // trailingSlash:false, but is listed explicitly so it resolves in a single hop.)
   { source: '/blog/best-tech-stack-saas-2025', destination: '/blog/best-tech-stack-saas-2026', permanent: true },

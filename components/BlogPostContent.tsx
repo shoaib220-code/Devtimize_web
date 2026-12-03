@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { blogPosts } from '@/lib/blog-data';
 import { Calendar, Clock, User, ArrowLeft, RefreshCw } from 'lucide-react';
 import { notFound } from 'next/navigation';
+import { relatedPosts } from '@/lib/related-work';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { addHeadingIds, wordCount } from '@/lib/blog-utils';
 import { blogRelated } from '@/lib/related-links';
@@ -121,6 +122,18 @@ export const BlogPostContent = ({ slug }: BlogPostContentProps) => {
             </li>
           </ul>
         </aside>
+
+        {/* Related posts */}
+        <section className="mt-8" aria-label="Related posts">
+          <h2 className="font-display text-xl font-bold text-text-primary mb-4">Related posts</h2>
+          <ul className="space-y-3">
+            {relatedPosts(post.slug, 3).map((p) => (
+              <li key={p.slug}>
+                <Link href={`/blog/${p.slug}`} className="text-acid-cyan hover:underline">{p.title}</Link>
+              </li>
+            ))}
+          </ul>
+        </section>
 
         {/* Author box */}
         <aside className="mt-8 p-8 bg-bg-surface border border-bg-stroke rounded-3xl flex gap-6 items-start" aria-label="About the author">

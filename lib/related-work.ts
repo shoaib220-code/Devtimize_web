@@ -158,7 +158,7 @@ export function serviceWork(slug: string): Project[] {
   return pick(SERVICE_WORK[slug] ?? ['parker-electrical-solutions', 'defence-cooling-centre', 'restaurant-site']);
 }
 
-const OFF_TOPIC_POSTS = new Set(['canvas-lms-security-incident']);
+const OFF_TOPIC_POSTS = new Set<string>();
 const words = (t: string) => new Set(t.toLowerCase().split(/[^a-z0-9]+/).filter((w) => w.length > 3));
 
 /** 3 related posts: same category first, then title-word overlap, then newest. Never itself or off-topic posts. */

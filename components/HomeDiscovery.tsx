@@ -7,7 +7,7 @@ import { KUWAIT_LINKS, UK_LINKS, EXTRA_SERVICE_LINKS } from '@/lib/related-links
 const FEATURED_POST_SLUGS = [
   'parker-electrical-solutions-seo-case-study',
   'ai-receptionist-for-small-business-2026-guide',
-  'best-tech-stack-saas-2026',
+  'how-much-does-an-ai-receptionist-cost',
 ];
 
 /** Server-rendered "Where we work" + "Latest articles" blocks: crawlable internal links from the homepage. */

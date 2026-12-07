@@ -23,13 +23,18 @@ import type { NextConfig } from 'next';
 const LEGACY_REDIRECTS: { source: string; destination: string; permanent: true }[] = [
   // /team had a single person after the co-founder left; the founder section lives on /about.
   { source: '/team', destination: '/about', permanent: true },
-  // Duplicate topic merged into the stronger guide (cannibalisation fix).
-  { source: '/blog/hire-developer-from-pakistan', destination: '/blog/hire-developer-pakistan-complete-vetting-guide', permanent: true },
-  { source: '/blog/hire-developer-from-pakistan/', destination: '/blog/hire-developer-pakistan-complete-vetting-guide', permanent: true },
-  // The 2025 edition was replaced by the 2026 guide. (The trailing-slash form is covered by
-  // trailingSlash:false, but is listed explicitly so it resolves in a single hop.)
-  { source: '/blog/best-tech-stack-saas-2025', destination: '/blog/best-tech-stack-saas-2026', permanent: true },
-  { source: '/blog/best-tech-stack-saas-2025/', destination: '/blog/best-tech-stack-saas-2026', permanent: true },
+  // Off-topic posts retired in the Dec 2026 blog clean-up -> the closest live page (single 308 hop each).
+  ...[
+    ['hire-developer-from-pakistan', '/services/web-development'],
+    ['hire-developer-pakistan-complete-vetting-guide', '/services/web-development'],
+    ['best-tech-stack-saas-2025', '/services/web-development'],
+    ['best-tech-stack-saas-2026', '/services/web-development'],
+    ['flutter-vs-react-native-2026', '/services/mobile-desktop'],
+    ['how-to-build-trading-bot-python', '/services/ai-automation'],
+    ['rag-vs-fine-tuning-chatbots', '/services/ai-automation'],
+    ['how-much-does-chatbot-cost', '/blog/how-much-does-an-ai-receptionist-cost'],
+    ['canvas-lms-security-incident', '/blog'],
+  ].map(([slug, destination]) => ({ source: `/blog/${slug}`, destination, permanent: true as const })),
   // GSC 404 #1: TODO(Shoaib)
   // GSC 404 #2: TODO(Shoaib)
   // GSC 404 #3: TODO(Shoaib)

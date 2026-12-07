@@ -257,9 +257,9 @@ export const aiAutomation: Override = {
     {
       heading: 'What we build',
       bullets: [
-        '**AI chatbots and assistants** for websites and customer support, grounded in your own content. See [how much a custom chatbot costs](/blog/how-much-does-chatbot-cost).',
-        '**RAG knowledge assistants** that answer from your documents. See [RAG vs fine-tuning](/blog/rag-vs-fine-tuning-chatbots) and our [Chatbot & RAG assistant project](/projects/chatbot-rag).',
-        '**Trading and data bots** — see our [trading bot project](/projects/trading-bot) and the [Python trading bot guide](/blog/how-to-build-trading-bot-python).',
+        '**AI chatbots and assistants** for websites and customer support, grounded in your own content. For phone calls, see [what an AI receptionist costs](/blog/how-much-does-an-ai-receptionist-cost).',
+        '**RAG knowledge assistants** that answer from your documents. See our [Chatbot & RAG assistant project](/projects/chatbot-rag).',
+        '**Trading and data bots** — see our [trading bot project](/projects/trading-bot).',
         '**Workflow automation** that connects your tools and removes manual data entry.',
         '**AI receptionist** — answers calls and books appointments. See the [AI receptionist](/ai-receptionist).',
       ],

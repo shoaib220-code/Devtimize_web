@@ -63,7 +63,7 @@ const AI_SERVICE: SiteLink = { label: 'AI & Automation services', href: '/servic
 
 const PARKER_POST: SiteLink = { label: 'SEO case study: Parker Electrical Solutions on page 1', href: '/blog/parker-electrical-solutions-seo-case-study' };
 const AI_GUIDE_POST: SiteLink = { label: 'AI receptionist for small business: the 2026 guide', href: '/blog/ai-receptionist-for-small-business-2026-guide' };
-const SAAS_POST: SiteLink = { label: 'The best tech stack for a SaaS MVP in 2026', href: '/blog/best-tech-stack-saas-2026' };
+const COST_POST: SiteLink = { label: 'How much does a small business website cost in 2026?', href: '/blog/how-much-does-a-small-business-website-cost' };
 
 /** Related links per landing-page slug. Used by LandingPageContent. */
 export const PAGE_RELATED: Record<string, PageRelated> = {
@@ -93,7 +93,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'Restaurant website build', href: '/projects/restaurant-site' },
       { label: 'E-commerce platform', href: '/projects/ecommerce-platform' },
     ],
-    posts: [SAAS_POST],
+    posts: [COST_POST],
     siblings: [
       { label: 'SEO services in Kuwait', href: '/seo-services-kuwait' },
       { label: 'AI receptionist for Kuwait businesses', href: '/ai-receptionist' },
@@ -125,7 +125,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'Fix UK Electricians', href: '/projects/fix-uk-electricians' },
       { label: 'Starlit Electrical Birmingham', href: '/projects/starlit-electrical-birmingham' },
     ],
-    posts: [SAAS_POST],
+    posts: [COST_POST],
     siblings: [
       { label: 'SEO services for UK small businesses', href: '/seo-services-uk' },
       { label: 'Virtual receptionist for UK law firms', href: '/ai-receptionist-law-firms-uk' },
@@ -204,8 +204,8 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'Chatbot & RAG assistant', href: '/projects/chatbot-rag' },
     ],
     posts: [
-      { label: 'How much does a custom chatbot cost?', href: '/blog/how-much-does-chatbot-cost' },
-      { label: 'RAG vs fine-tuning for chatbots', href: '/blog/rag-vs-fine-tuning-chatbots' },
+      { label: 'How much does an AI receptionist cost?', href: '/blog/how-much-does-an-ai-receptionist-cost' },
+      { label: 'AI receptionist vs answering service vs hiring', href: '/blog/ai-receptionist-vs-answering-service-vs-hiring' },
     ],
     siblings: [
       { label: 'AI receptionist for small business', href: '/ai-receptionist' },
@@ -226,29 +226,41 @@ const DEFAULT_BLOG_RELATED: BlogRelated = {
 
 /** Per-post location + service links (every post links to 1 of each). */
 export const BLOG_RELATED: Record<string, BlogRelated> = {
-  'how-to-build-trading-bot-python': {
-    location: { label: 'AI automation services', href: '/ai-automation-services' },
-    service: { label: 'AI and automation development', href: '/services/ai-automation' },
+  'how-much-does-an-ai-receptionist-cost': {
+    location: { label: 'AI receptionist for UK dental clinics', href: '/ai-receptionist-dental-clinics-uk' },
+    service: { label: 'AI receptionist for local businesses', href: '/ai-receptionist' },
   },
-  'rag-vs-fine-tuning-chatbots': {
-    location: { label: 'AI automation services', href: '/ai-automation-services' },
-    service: { label: 'AI chatbot development', href: '/services/ai-automation' },
+  'ai-receptionist-vs-answering-service-vs-hiring': {
+    location: { label: 'virtual receptionist for UK law firms and local businesses', href: '/ai-receptionist-law-firms-uk' },
+    service: { label: 'AI receptionist for local businesses', href: '/ai-receptionist' },
   },
-  'flutter-vs-react-native-2026': {
+  'how-much-revenue-does-a-missed-call-cost': {
+    location: { label: 'AI receptionist for dental clinics in Kuwait', href: '/ai-receptionist-dental-clinics-kuwait' },
+    service: { label: 'AI receptionist for local businesses', href: '/ai-receptionist' },
+  },
+  'local-seo-for-electricians': {
+    location: { label: 'SEO services for UK small businesses', href: '/seo-services-uk' },
+    service: { label: 'web development and technical SEO', href: '/services/web-development' },
+  },
+  'google-business-profile-checklist-local-business': {
+    location: { label: 'SEO services in Kuwait', href: '/seo-services-kuwait' },
+    service: { label: 'web development and technical SEO', href: '/services/web-development' },
+  },
+  'how-much-does-a-small-business-website-cost': {
     location: { label: 'web development for UK small businesses', href: '/web-development-uk' },
-    service: { label: 'mobile and desktop app development', href: '/services/mobile-desktop' },
+    service: { label: 'custom web development services', href: '/services/web-development' },
   },
-  'how-much-does-chatbot-cost': {
-    location: { label: 'AI automation services', href: '/ai-automation-services' },
-    service: { label: 'AI chatbot development', href: '/services/ai-automation' },
+  'ai-receptionist-privacy-hipaa-gdpr-questions': {
+    location: { label: 'virtual receptionist for UK law firms and local businesses', href: '/ai-receptionist-law-firms-uk' },
+    service: { label: 'AI receptionist for local businesses', href: '/ai-receptionist' },
   },
-  'hire-developer-pakistan-complete-vetting-guide': {
+  'do-you-need-a-website-if-you-have-instagram': {
     location: { label: 'website development in Kuwait', href: '/web-development-kuwait' },
-    service: { label: 'custom web development services', href: '/services/web-development' },
+    service: { label: 'restaurant website design', href: '/industries/restaurant-websites' },
   },
-  'best-tech-stack-saas-2026': {
-    location: { label: 'web development for UK small businesses', href: '/web-development-uk' },
-    service: { label: 'custom web development services', href: '/services/web-development' },
+  'ai-search-local-business-visibility': {
+    location: { label: 'SEO services for UK small businesses', href: '/seo-services-uk' },
+    service: { label: 'web development and technical SEO', href: '/services/web-development' },
   },
   'restaurant-website-that-books-reservations': {
     location: { label: 'website development in Kuwait', href: '/web-development-kuwait' },
@@ -273,10 +285,6 @@ export const BLOG_RELATED: Record<string, BlogRelated> = {
   'ai-receptionist-for-clinics-medical-practices': {
     location: { label: 'AI receptionist for dental clinics in Kuwait', href: '/ai-receptionist-dental-clinics-kuwait' },
     service: { label: 'AI receptionist for clinics', href: '/ai-receptionist' },
-  },
-  'canvas-lms-security-incident': {
-    location: { label: 'SEO troubleshooting and site health checks', href: '/seo-troubleshooting' },
-    service: { label: 'cloud and DevOps services', href: '/services/cloud-devops' },
   },
   'parker-electrical-solutions-seo-case-study': {
     location: { label: 'SEO services for UK small businesses', href: '/seo-services-uk' },

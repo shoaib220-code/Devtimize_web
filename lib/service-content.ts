@@ -33,7 +33,7 @@ export const serviceContent: Record<string, ServiceContent> = {
           'Local-service businesses — trades, clinics, law firms, restaurants — that need more enquiries from Google. See our industry pages for [dental practices](/industries/dentist-websites), [law firms](/industries/lawyer-websites) and [restaurants](/industries/restaurant-websites).',
           'Companies that need a customer or vendor portal, such as our [vendor shipment portal](/projects/vendor-portal).',
           'Retailers who want an online store, such as our [e-commerce platform](/projects/ecommerce-platform).',
-          'Startups that need an MVP built properly. Read our guide to the [best tech stack for a SaaS MVP](/blog/best-tech-stack-saas-2026).',
+          'Startups that need an MVP built properly, with a clear scope and a fixed price. See [what a small business website costs](/blog/how-much-does-a-small-business-website-cost).',
         ],
       },
       {
@@ -108,7 +108,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         heading: 'Flutter or native?',
         paragraphs: [
-          'For most business apps, one Flutter codebase delivers an iOS and Android app with native-feeling performance at a fraction of the cost of two separate builds. We recommend fully native only where a project needs platform-specific features Flutter cannot reach. Our comparison [Flutter vs React Native in 2026](/blog/flutter-vs-react-native-2026) explains the trade-offs.',
+          'For most business apps, one Flutter codebase delivers an iOS and Android app with native-feeling performance at a fraction of the cost of two separate builds. We recommend fully native only where a project needs platform-specific features Flutter cannot reach.',
         ],
       },
       {
@@ -145,7 +145,6 @@ export const serviceContent: Record<string, ServiceContent> = {
     related: [
       { label: 'AI & automation services', href: '/services/ai-automation' },
       { label: 'APIs & integrations', href: '/services/apis-integrations' },
-      { label: 'Flutter vs React Native in 2026', href: '/blog/flutter-vs-react-native-2026' },
     ],
   },
 
@@ -158,9 +157,9 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         heading: 'What we build',
         bullets: [
-          '**AI chatbots** for websites and support, grounded in your own information so they answer accurately. See [how much a custom chatbot costs](/blog/how-much-does-chatbot-cost).',
-          '**RAG assistants** that search your documents and answer with sources. Our [Chatbot & RAG Assistant project](/projects/chatbot-rag) is an example; [RAG vs fine-tuning](/blog/rag-vs-fine-tuning-chatbots) explains when to use which.',
-          '**Trading and data bots** with backtesting and live execution — see the [trading bot project](/projects/trading-bot) and the [Python trading bot guide](/blog/how-to-build-trading-bot-python).',
+          '**AI chatbots** for websites and support, grounded in your own information so they answer accurately. See [what an AI receptionist costs](/blog/how-much-does-an-ai-receptionist-cost).',
+          '**RAG assistants** that search your documents and answer with sources. Our [Chatbot & RAG Assistant project](/projects/chatbot-rag) is an example.',
+          '**Trading and data bots** with backtesting and live execution — see the [trading bot project](/projects/trading-bot).',
           '**AI receptionist** that answers calls, qualifies callers and books appointments. See the [AI receptionist](/ai-receptionist), the [demo](/demo), and market pages for [UK law firms](/ai-receptionist-law-firms-uk) and [Kuwait dental clinics](/ai-receptionist-dental-clinics-kuwait).',
           '**Computer vision and NLP** — for example the [Emotion Detector](/projects/emotion-detector), a CNN-based real-time application.',
           '**Workflow automation** connecting your tools and removing manual data entry.',
@@ -206,7 +205,7 @@ export const serviceContent: Record<string, ServiceContent> = {
     related: [
       { label: 'AI receptionist', href: '/ai-receptionist' },
       { label: 'AI automation services', href: '/ai-automation-services' },
-      { label: 'Chatbot cost guide', href: '/blog/how-much-does-chatbot-cost' },
+      { label: 'AI receptionist cost guide', href: '/blog/how-much-does-an-ai-receptionist-cost' },
     ],
   },
 

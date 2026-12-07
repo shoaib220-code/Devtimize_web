@@ -37,14 +37,14 @@ export const projectContent: Record<string, ProjectContent> = {
     problem: 'Manually watching markets and executing trades was slow and error-prone, and there was no reliable way to test a strategy on historical data before risking money.',
     approach: 'We built a Python system that processes market data, runs strategies through a backtesting engine against historical prices, and then executes the same logic live through a broker API with stop-loss and risk rules. A dashboard reports performance.',
     metaDescription: 'Python trading bot with backtesting on historical data, live API execution, stop-loss risk rules and a performance dashboard, built by Devtimize.',
-    related: [AI, { label: 'How to build a trading bot in Python', href: '/blog/how-to-build-trading-bot-python' }],
+    related: [AI],
   },
   'chatbot-rag': {
     clientType: 'Technology company',
     problem: 'Customers and staff could not quickly find answers buried in private documentation, and a generic chatbot would have guessed instead of citing the company’s own material.',
     approach: 'We built a retrieval-augmented (RAG) assistant: documents are ingested into a vector database, the assistant retrieves the relevant passages for each question and answers from them, and it embeds on a website.',
     metaDescription: 'RAG chatbot built with Python, LangChain and OpenAI that answers from a company’s private documents using vector search, embedded on its website.',
-    related: [AI, { label: 'RAG vs fine-tuning for chatbots', href: '/blog/rag-vs-fine-tuning-chatbots' }, { label: 'AI automation services', href: '/ai-automation-services' }],
+    related: [AI, { label: 'AI automation services', href: '/ai-automation-services' }],
   },
   'restaurant-site': {
     clientType: 'Restaurant',
@@ -65,7 +65,7 @@ export const projectContent: Record<string, ProjectContent> = {
     problem: 'Event organisers needed a reliable way to reach attendees with timely updates and to let them view schedules without a connection.',
     approach: 'We built a Flutter app for iOS and Android that lets organisers send targeted push notifications through OneSignal, with real-time schedule updates and offline access.',
     metaDescription: 'Flutter event app for iOS and Android with targeted OneSignal push notifications, real-time schedule updates and offline access for attendees.',
-    related: [MOBILE, APIS, { label: 'Flutter vs React Native in 2026', href: '/blog/flutter-vs-react-native-2026' }],
+    related: [MOBILE, APIS],
   },
   'emotion-detector': {
     clientType: 'Research lab',

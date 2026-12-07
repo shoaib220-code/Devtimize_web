@@ -329,7 +329,7 @@ const baseLandingPages: LandingPageData[] = [
     internalLinks: [
       { label: 'Web Development', href: '/services/web-development' },
       { label: 'SEO Services (UK)', href: '/seo-services-uk' },
-      { label: 'Best Tech Stack for a SaaS MVP', href: '/blog/best-tech-stack-saas-2026' },
+      { label: 'What a Small Business Website Costs', href: '/blog/how-much-does-a-small-business-website-cost' },
     ],
   },
   {
@@ -366,7 +366,7 @@ const baseLandingPages: LandingPageData[] = [
     internalLinks: [
       { label: 'Web Development', href: '/services/web-development' },
       { label: 'SEO Services (Kuwait)', href: '/seo-services-kuwait' },
-      { label: 'Best Tech Stack for a SaaS MVP', href: '/blog/best-tech-stack-saas-2026' },
+      { label: 'What a Small Business Website Costs', href: '/blog/how-much-does-a-small-business-website-cost' },
     ],
   },
   {
@@ -486,7 +486,7 @@ const baseLandingPages: LandingPageData[] = [
     internalLinks: [
       { label: 'AI & Automation Service', href: '/services/ai-automation' },
       { label: 'AI Receptionist', href: '/ai-receptionist' },
-      { label: 'RAG vs Fine-Tuning for Chatbots', href: '/blog/rag-vs-fine-tuning-chatbots' },
+      { label: 'What an AI Receptionist Costs', href: '/blog/how-much-does-an-ai-receptionist-cost' },
     ],
   },
 ];

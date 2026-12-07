@@ -241,8 +241,9 @@ const RETRYABLE_STATUSES = new Set([500, 502, 503, 504]);
 async function callGemini(
   apiKey: string,
   body: any
-): Promise<{ ok: true; data: any } | { ok: false; status: number }> {
+): Promise<{ ok: true; data: any } | { ok: false; status: number; tried: string[] }> {
   let status = 0;
+  const tried: string[] = []; // 'model:status:reason' per failed model; safe to expose (no secrets)
   const started = Date.now(); // the route has a 30s budget; stop trying new models well before it
   for (const model of GEMINI_MODELS) {
     if (Date.now() - started > 15000) break;
@@ -261,6 +262,7 @@ async function callGemini(
         status = res.status;
         const errorData = await res.json().catch(() => ({}));
         console.error(`Gemini API error (model ${model}, attempt ${attempt}):`, status, JSON.stringify(errorData).slice(0, 500));
+        if (attempt === 1 || status !== 400) tried.push(`${model}:${status}:${errorData?.error?.status ?? errorData?.error?.errors?.[0]?.reason ?? 'unknown'}`);
         // If the model rejects the reduced-thinking setting, retry once without it rather than failing the chat.
         if (status === 400 && payload.generationConfig?.thinkingConfig) {
           const { thinkingConfig, ...rest } = payload.generationConfig;
@@ -270,6 +272,7 @@ async function callGemini(
         if (!RETRYABLE_STATUSES.has(status)) break;
       } catch (err) {
         status = 0;
+        tried.push(`${model}:network:${err instanceof Error ? err.name : 'error'}`);
         console.error(`Gemini request failed (model ${model}, attempt ${attempt}):`, err);
         break;
       }
@@ -277,7 +280,7 @@ async function callGemini(
     // A bad key or exhausted quota will not be fixed by another model; anything else (404 retired model, 400, 5xx) is worth trying the next one.
     if (status === 401 || status === 403 || status === 429) break;
   }
-  return { ok: false, status };
+  return { ok: false, status, tried };
 }
 
 // Track API calls per IP (simple in-memory rate limiting)
@@ -385,7 +388,9 @@ export async function POST(req: Request) {
         {
           reply: isQuota
             ? "Hey! I'm currently experiencing high demand. For immediate assistance, please reach out to us directly:\n\nEmail: devtimize@gmail.com\nShoaib: +923104745649\n\nWe typically respond within 24 hours."
-            : "I'm having a little trouble answering right now. Please try again in a moment, or reach the team directly at devtimize@gmail.com or WhatsApp +923104745649."
+            : "I'm having a little trouble answering right now. Please try again in a moment, or reach the team directly at devtimize@gmail.com or WhatsApp +923104745649.",
+          // Failure reason per model (status + Google's error code, never the key). Lets us see why the AI is down without server logs.
+          diag: result.tried,
         },
         { status: 200 }
       );

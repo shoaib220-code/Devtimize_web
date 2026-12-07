@@ -20,8 +20,8 @@ const PANELS = [
 ];
 
 /**
- * Image accordion driven by scroll: on desktop the section pins and scrolling opens the panels one after
- * another (progress rail underneath). Hover or tap still works; on phones it is tap only and nothing is pinned.
+ * Image accordion driven by scroll: the section pins (desktop and phones) and scrolling opens the panels one after
+ * another (progress rail underneath). Hover or tap still works too.
  */
 export function Accordion() {
   const root = useRef<HTMLElement>(null);
@@ -31,12 +31,13 @@ export function Accordion() {
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
-      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
         ScrollTrigger.create({
           trigger: root.current,
           start: 'top top',
           end: `+=${PANELS.length * 520}`,
           pin: true,
+          anticipatePin: 1,
           onUpdate: (self) => {
             setProgress(self.progress);
             setActive(Math.min(PANELS.length - 1, Math.floor(self.progress * PANELS.length)));
@@ -49,12 +50,12 @@ export function Accordion() {
   );
 
   return (
-    <section ref={root} className="bg-paper-2 py-24 md:flex md:h-screen md:items-center md:py-0">
+    <section ref={root} className="flex h-svh items-center bg-paper-2 py-0">
       <div className="container-x w-full">
-        <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-signal-deep">Who we build for</p>
-        <h2 className="font-display max-w-3xl text-4xl font-bold md:text-6xl">Local businesses that live on the phone and the search results.</h2>
+        <p className="mb-2 text-sm font-semibold uppercase tracking-widest text-signal-deep md:mb-3">Who we build for</p>
+        <h2 className="font-display max-w-3xl text-[1.7rem] font-bold leading-tight md:text-6xl">Local businesses that live on the phone and the search results.</h2>
 
-        <div className="mt-10 flex h-[34rem] flex-col gap-3 md:h-[min(30rem,50vh)] md:flex-row">
+        <div className="mt-5 flex h-[min(24rem,48svh)] flex-col gap-2 md:mt-10 md:h-[min(30rem,50svh)] md:flex-row md:gap-3">
           {PANELS.map((p, i) => {
             const on = i === active;
             return (
@@ -71,8 +72,8 @@ export function Accordion() {
                 <Image src={p.img} alt={`${p.label} website example`} fill sizes="(min-width: 768px) 40vw, 100vw" className={`object-cover transition-all duration-700 ${on ? 'scale-100 opacity-100' : 'scale-110 opacity-60 grayscale'}`} />
                 <div className="absolute inset-0 bg-gradient-to-t from-ink/90 via-ink/20 to-transparent" />
                 <span className={`absolute left-5 top-5 hidden font-display text-xl font-bold text-paper transition-opacity md:block ${on ? 'opacity-0' : 'opacity-100'}`} style={{ writingMode: 'vertical-rl' }}>{p.label}</span>
-                <div className={`absolute inset-x-0 bottom-0 p-6 text-paper transition-all duration-700 ${on ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 md:opacity-0'}`}>
-                  <p className="font-display text-3xl font-bold">{p.label}</p>
+                <div className={`absolute inset-x-0 bottom-0 p-4 text-paper transition-all md:p-6 duration-700 ${on ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0 '}`}>
+                  <p className="font-display text-2xl font-bold md:text-3xl">{p.label}</p>
                   <p className="mt-2 max-w-sm text-paper/80">{p.text}</p>
                   <span className="mt-4 inline-flex items-center gap-1.5 font-semibold text-signal">See more <ArrowUpRight size={18} /></span>
                 </div>
@@ -80,7 +81,7 @@ export function Accordion() {
             );
           })}
         </div>
-        <div className="mt-6 hidden items-center gap-4 md:flex" aria-hidden="true">
+        <div className="mt-4 flex items-center gap-4 md:mt-6" aria-hidden="true">
           <span className="font-mono text-xs text-muted">{String(active + 1).padStart(2, '0')} / {String(PANELS.length).padStart(2, '0')}</span>
           <div className="relative h-px flex-1 bg-line"><div className="absolute inset-y-0 left-0 bg-signal" style={{ width: `${Math.max(4, progress * 100)}%`, height: 2, top: -0.5 }} /></div>
           <span className="text-xs text-muted">scroll</span>

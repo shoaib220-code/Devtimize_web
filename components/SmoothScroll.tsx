@@ -6,6 +6,9 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 
 gsap.registerPlugin(ScrollTrigger);
+// Phone toolbars show/hide while scrolling and resize the viewport; without this every pin recalculates and the page jumps.
+ScrollTrigger.config({ ignoreMobileResize: true });
+ScrollTrigger.normalizeScroll(false);
 
 /**
  * Lenis (inertial smooth scrolling) wired into GSAP ScrollTrigger, so every scrubbed

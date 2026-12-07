@@ -99,8 +99,8 @@ export function Work() {
   }
 
   return (
-    <section ref={section} className="bg-paper-2" style={{ height: `calc(100vh + ${dist}px)` }}>
-      <div className="sticky top-0 flex h-screen flex-col justify-center gap-12 overflow-hidden pt-16">
+    <section ref={section} className="bg-paper-2" style={{ height: `calc(100svh + ${dist}px)` }}>
+      <div className="sticky top-0 flex h-svh flex-col justify-center gap-12 overflow-hidden pt-16">
         {header}
         <motion.div ref={track} style={{ x }} className="flex gap-8 pl-[max(2.5rem,calc((100vw-80rem)/2+2.5rem))] pr-24 will-change-transform">
           {items.map((p, i) => <Card key={p.slug} p={p} i={i} />)}

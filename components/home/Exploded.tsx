@@ -46,7 +46,7 @@ export function Exploded() {
         const notes = gsap.utils.toArray<HTMLElement>('[data-note]');
         const tl = gsap.timeline({
           defaults: { ease: 'none' },
-          scrollTrigger: { trigger: root.current, start: 'top top', end: '+=2200', pin: true, scrub: 1 },
+          scrollTrigger: { trigger: root.current, start: 'top top', end: '+=2200', pin: true, anticipatePin: 1, scrub: 1 },
         });
         tl.fromTo(stage.current, { rotationX: 30, rotationZ: -14, scale: 0.9, y: 40 }, { rotationX: 56, rotationZ: -34, scale: 1, y: 150 }, 0);
         layers.forEach((l, i) => tl.fromTo(l, { z: 0 }, { z: i * 78 }, 0));
@@ -58,7 +58,7 @@ export function Exploded() {
   );
 
   return (
-    <section ref={root} className="grain rules relative h-screen overflow-hidden bg-ink text-paper">
+    <section ref={root} className="grain rules relative h-svh overflow-hidden bg-ink text-paper">
       <div className="container-x relative z-10 pt-24">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-signal">How a site is built</p>
         <h2 className="font-display max-w-2xl text-4xl font-bold md:text-6xl">Every layer, built on purpose.</h2>

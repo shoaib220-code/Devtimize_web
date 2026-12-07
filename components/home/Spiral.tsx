@@ -54,7 +54,7 @@ export function Spiral() {
             gsap.set(helix.current, { rotationY: -STEP * state.pos, y: ((LAST / 2) - state.pos) * RISE });
             paint(state.pos);
           },
-          scrollTrigger: { trigger: root.current, start: 'top top', end: '+=3200', pin: true, scrub: 0.8 },
+          scrollTrigger: { trigger: root.current, start: 'top top', end: '+=3200', pin: true, anticipatePin: 1, scrub: 0.8 },
         });
         gsap.set(helix.current, { rotationY: 0, y: (LAST / 2) * RISE });
       });
@@ -64,7 +64,7 @@ export function Spiral() {
   );
 
   return (
-    <section ref={root} className="grain rules relative h-screen overflow-hidden bg-ink-2 text-paper">
+    <section ref={root} className="grain rules relative h-svh overflow-hidden bg-ink-2 text-paper">
       <div className="container-x relative z-30 bg-gradient-to-b from-ink-2 via-ink-2/85 to-transparent pb-10 pt-24">
         <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-signal">Our work</p>
         <h2 className="font-display max-w-xl text-4xl font-bold md:text-6xl">A spiral of things we shipped.</h2>

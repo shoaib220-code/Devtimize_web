@@ -93,7 +93,7 @@ export function DitherExplosion() {
 
   return (
     <section ref={wrap} className="relative h-[260vh] bg-ink text-paper">
-      <div className="sticky top-0 h-screen overflow-hidden">
+      <div className="sticky top-0 h-svh overflow-hidden">
         <div className="container-x absolute inset-x-0 top-24 z-10">
           <p className="mb-3 text-sm font-semibold uppercase tracking-widest text-signal">Ship it</p>
           <h2 className="font-display max-w-xl text-4xl font-bold md:text-6xl">Ideas don’t count until they’re live.</h2>

@@ -27,6 +27,7 @@ export function Navbar() {
   }, [open]);
 
   return (
+    <>
     <header
       className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
         solid || scrolled || open ? 'bg-ink/90 backdrop-blur-md border-b border-line-dark' : 'bg-transparent'
@@ -55,14 +56,16 @@ export function Navbar() {
           {open ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
+    </header>
 
+      {/* Rendered outside <header>: its backdrop-blur would otherwise become the containing block of this fixed panel and collapse it. */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="fixed inset-x-0 top-16 bottom-0 overflow-y-auto bg-ink px-5 pb-10 pt-6 md:hidden"
+            className="fixed inset-x-0 top-16 bottom-0 z-[49] overflow-y-auto bg-ink px-5 pb-10 pt-6 md:hidden"
           >
             <ul className="space-y-1">
               {NAV.map((l) => (
@@ -84,6 +87,6 @@ export function Navbar() {
           </motion.div>
         )}
       </AnimatePresence>
-    </header>
+    </>
   );
 }

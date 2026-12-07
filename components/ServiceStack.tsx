@@ -1,7 +1,7 @@
 'use client';
 
 import Link from 'next/link';
-import { useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { motion, useScroll, useTransform } from 'motion/react';
 import { ArrowUpRight, CheckCircle2, Globe, Smartphone, Bot, Plug, Cloud, Wrench } from 'lucide-react';
 
@@ -29,13 +29,24 @@ function StackCard({ s, i, n }: { s: Service; i: number; n: number }) {
   const ref = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end start'] });
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1 - (n - i) * 0.03]);
+  // The shrink-on-scroll only suits the desktop layout; on phones the wrapper has no box (display: contents).
+  const [wide, setWide] = useState(false);
+  useEffect(() => {
+    const mq = window.matchMedia('(min-width: 768px)');
+    const on = () => setWide(mq.matches);
+    on();
+    mq.addEventListener('change', on);
+    return () => mq.removeEventListener('change', on);
+  }, []);
   const t = THEMES[i % THEMES.length];
   const Icon = ICONS[s.slug] ?? Globe;
 
+  // Desktop: each card sits in its own viewport-tall slot. Phones: the wrapper disappears (display: contents) so all
+  // cards share one parent; each stays pinned and the next slides over it, with a spacer providing the scroll distance.
   return (
-    <div ref={ref} className="h-[92svh] md:h-[100svh]">
+    <div ref={ref} className="max-md:contents md:h-[100svh]">
       <div className="sticky" style={{ top: `calc(5.5rem + ${i * 0.9}rem)` }}>
-        <motion.article style={{ scale }} className={`origin-top overflow-hidden rounded-[2rem] p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] md:p-12 ${t.card}`}>
+        <motion.article style={wide ? { scale } : undefined} className={`origin-top overflow-hidden rounded-[2rem] p-6 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.55)] md:p-12 ${t.card}`}>
           <div className="grid gap-8 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
             <div>
               <div className="flex items-center justify-between gap-4">
@@ -60,6 +71,8 @@ function StackCard({ s, i, n }: { s: Service; i: number; n: number }) {
           </div>
         </motion.article>
       </div>
+      {/* Scroll distance between cards on phones, so each is pinned for a while before the next one covers it. */}
+      {i < n - 1 && <div aria-hidden="true" className="h-[34svh] md:hidden" />}
     </div>
   );
 }

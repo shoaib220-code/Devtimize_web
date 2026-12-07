@@ -21,6 +21,9 @@ export function Navbar() {
     return () => window.removeEventListener('scroll', on);
   }, []);
 
+  // PageTransition intercepts link clicks before React's onClick runs, so close the menu once the new route is in place.
+  useEffect(() => { setOpen(false); }, [path]);
+
   useEffect(() => {
     document.body.style.overflow = open ? 'hidden' : '';
     return () => { document.body.style.overflow = ''; };

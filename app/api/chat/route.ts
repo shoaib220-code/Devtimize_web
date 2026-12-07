@@ -228,7 +228,12 @@ function buildSessionContext(lang: unknown, mode: unknown): string {
 
 export const maxDuration = 30;
 
-const GEMINI_URL = 'https://generativelanguage.googleapis.com/v1beta/models/gemini-3.6-flash:generateContent';
+// Models are retired over time, so try the configured one first and then known-good fallbacks.
+// Set GEMINI_MODEL in the environment to pin a specific model without a redeploy of code.
+const GEMINI_MODELS = [process.env.GEMINI_MODEL, 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-2.5-flash'].filter(
+  (m, i, a): m is string => Boolean(m) && a.indexOf(m) === i,
+);
+const geminiUrl = (model: string) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const RETRYABLE_STATUSES = new Set([500, 502, 503, 504]);
 
 // Google's API returns occasional temporary 5xx errors ("model overloaded"); one quick retry hides most of them.
@@ -238,33 +243,39 @@ async function callGemini(
   body: any
 ): Promise<{ ok: true; data: any } | { ok: false; status: number }> {
   let status = 0;
-  let payload = body;
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    if (attempt > 1) await new Promise((r) => setTimeout(r, 300));
-    try {
-      const res = await fetch(GEMINI_URL, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-        body: JSON.stringify(payload),
-        signal: AbortSignal.timeout(10000),
-      });
-      if (res.ok) return { ok: true, data: await res.json() };
+  const started = Date.now(); // the route has a 30s budget; stop trying new models well before it
+  for (const model of GEMINI_MODELS) {
+    if (Date.now() - started > 15000) break;
+    let payload = body;
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      if (attempt > 1) await new Promise((r) => setTimeout(r, 300));
+      try {
+        const res = await fetch(geminiUrl(model), {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+          body: JSON.stringify(payload),
+          signal: AbortSignal.timeout(8000),
+        });
+        if (res.ok) return { ok: true, data: await res.json() };
 
-      status = res.status;
-      const errorData = await res.json().catch(() => ({}));
-      console.error(`Gemini API error (attempt ${attempt}):`, status, JSON.stringify(errorData).slice(0, 500));
-      // If the model rejects the reduced-thinking setting, retry once without it rather than failing the chat.
-      if (status === 400 && payload.generationConfig?.thinkingConfig) {
-        const { thinkingConfig, ...rest } = payload.generationConfig;
-        payload = { ...payload, generationConfig: rest };
-        continue;
+        status = res.status;
+        const errorData = await res.json().catch(() => ({}));
+        console.error(`Gemini API error (model ${model}, attempt ${attempt}):`, status, JSON.stringify(errorData).slice(0, 500));
+        // If the model rejects the reduced-thinking setting, retry once without it rather than failing the chat.
+        if (status === 400 && payload.generationConfig?.thinkingConfig) {
+          const { thinkingConfig, ...rest } = payload.generationConfig;
+          payload = { ...payload, generationConfig: rest };
+          continue;
+        }
+        if (!RETRYABLE_STATUSES.has(status)) break;
+      } catch (err) {
+        status = 0;
+        console.error(`Gemini request failed (model ${model}, attempt ${attempt}):`, err);
+        break;
       }
-      if (!RETRYABLE_STATUSES.has(status)) break;
-    } catch (err) {
-      status = 0;
-      console.error(`Gemini request failed (attempt ${attempt}):`, err);
-      break;
     }
+    // A bad key or exhausted quota will not be fixed by another model; anything else (404 retired model, 400, 5xx) is worth trying the next one.
+    if (status === 401 || status === 403 || status === 429) break;
   }
   return { ok: false, status };
 }

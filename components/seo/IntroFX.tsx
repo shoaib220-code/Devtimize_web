@@ -12,7 +12,7 @@ export function IntroFX({ tone = 'dark', className = 'inset-0 h-full w-full' }: 
     const ctx = c.getContext('2d')!;
     let w = 0, h = 0, raf = 0, visible = true;
     const mouse = { x: -999, y: -999 };
-    const dpr = Math.min(2, window.devicePixelRatio || 1);
+    const dpr = Math.min(1.5, window.devicePixelRatio || 1);
     type P = { x: number; y: number; vx: number; vy: number };
     let pts: P[] = [];
 
@@ -21,9 +21,10 @@ export function IntroFX({ tone = 'dark', className = 'inset-0 h-full w-full' }: 
       w = r.width; h = r.height;
       c.width = w * dpr; c.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      const n = Math.round(Math.min(70, (w * h) / 14000));
+      const n = Math.round(Math.min(w < 640 ? 28 : 60, (w * h) / 14000));
       pts = Array.from({ length: n }, () => ({ x: Math.random() * w, y: Math.random() * h, vx: (Math.random() - 0.5) * 0.35, vy: (Math.random() - 0.5) * 0.35 }));
     };
+    // Start after the page is interactive so the effect never competes with the first paint.
     size();
     const ro = new ResizeObserver(size);
     ro.observe(c);
@@ -53,8 +54,8 @@ export function IntroFX({ tone = 'dark', className = 'inset-0 h-full w-full' }: 
         ctx.beginPath(); ctx.arc(pts[i].x, pts[i].y, 1.6, 0, 6.283); ctx.fill();
       }
     };
-    frame();
-    return () => { cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); };
+    const starter = window.setTimeout(frame, 400);
+    return () => { clearTimeout(starter); cancelAnimationFrame(raf); ro.disconnect(); io.disconnect(); window.removeEventListener('pointermove', move); };
   }, [tone]);
 
   return <canvas ref={ref} className={`pointer-events-none absolute ${className}`} aria-hidden="true" />;

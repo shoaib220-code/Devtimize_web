@@ -12,7 +12,7 @@ const a = (href: string, t: string) => `<a href="${href}" class="text-acid-cyan 
 
 const AUTHOR = 'Shoaib Liaqat';
 
-export const icpPosts: BlogPost[] = [
+const posts: BlogPost[] = [
   {
     id: '15',
     slug: 'how-much-does-an-ai-receptionist-cost',
@@ -151,7 +151,7 @@ export const icpPosts: BlogPost[] = [
     title: 'Local SEO for Electricians: What Actually Moves You Up the Map',
     seoTitle: 'Local SEO for Electricians: 9 Steps That Work (2026)',
     excerpt: 'A practical local SEO plan for electricians and other trades, based on the work behind our Parker Electrical Solutions page-1 results.',
-    metaDescription: 'Local SEO for electricians in 2026: Google Business Profile, service and town pages, reviews, citations and tracking. Practical steps from a real trade-business project.',
+    metaDescription: 'Local SEO for electricians in 2026: Google Business Profile, service and town pages, reviews and tracking. Practical steps from a real trade project.',
     content: [
       lead('Electricians win work when they appear for “electrician near me” and “emergency electrician [town]”. Google decides that with three ideas: relevance, distance and prominence. Here is how to influence each of them.'),
       h2('1. Fix the Google Business Profile first'),
@@ -367,7 +367,7 @@ export const icpPosts: BlogPost[] = [
     title: 'AI Search and Local Business Visibility: What to Do in 2026',
     seoTitle: 'AI Search & Local Business: How to Get Recommended',
     excerpt: 'Google AI Overviews, ChatGPT and other assistants now recommend local businesses. Here is what helps you get named and what is just noise.',
-    metaDescription: 'How AI search and assistants choose local businesses in 2026, and the practical steps clinics, trades and restaurants can take to be recommended: facts, reviews and clear pages.',
+    metaDescription: 'How AI search and assistants pick local businesses in 2026, and the steps clinics, trades and restaurants can take to be recommended.',
     content: [
       lead('More people now ask an assistant, “who is a good emergency electrician near me?”, instead of scrolling results. Nobody outside the platforms knows the exact rules, so be wary of anyone selling a secret formula. Several fundamentals are clear, though.'),
       h2('What is really changing'),
@@ -407,3 +407,134 @@ export const icpPosts: BlogPost[] = [
     readTime: '5 min read',
   },
 ];
+
+const FAQS: Record<string, { q: string; a: string }[]> = {
+  "how-much-does-an-ai-receptionist-cost": [
+    {
+      "q": "How much does an AI receptionist cost for a small business?",
+      "a": "A properly configured AI receptionist typically costs $1,000–$3,000 to set up and $250–$1,200 a month, depending on call volume, languages and integrations. Very cheap self-serve tools exist but are usually generic and do not book into your calendar reliably."
+    },
+    {
+      "q": "Is there a per-minute fee on top of the monthly price?",
+      "a": "It depends on the provider. Ask whether usage beyond a set volume is billed per minute or per call, so a busy month does not surprise you."
+    },
+    {
+      "q": "Can an AI receptionist transfer urgent calls to a person?",
+      "a": "Yes, a good setup can flag urgent calls and transfer to a human or take a priority callback. Agree the rules for urgent situations before going live."
+    }
+  ],
+  "ai-receptionist-vs-answering-service-vs-hiring": [
+    {
+      "q": "Is an AI receptionist better than an answering service?",
+      "a": "They suit different needs. An answering service takes messages with a human voice; an AI receptionist can also answer questions about your services and book straight into your calendar, at any hour, without per-call charges that rise with volume."
+    },
+    {
+      "q": "Should an AI receptionist replace my front desk?",
+      "a": "For most small businesses it works best alongside staff: AI covers after-hours and overflow calls while people focus on customers in front of them."
+    },
+    {
+      "q": "Which businesses benefit most from an AI receptionist?",
+      "a": "Businesses where the owner or staff are often busy when the phone rings, such as clinics, trades, salons and restaurants, benefit most."
+    }
+  ],
+  "how-much-revenue-does-a-missed-call-cost": [
+    {
+      "q": "How do I calculate the cost of missed calls?",
+      "a": "Multiply the number of calls you miss each month by the share that would have booked, then by what a customer is worth to you. Use your own booking rate and average job value rather than industry averages."
+    },
+    {
+      "q": "Do people leave voicemails when you miss their call?",
+      "a": "Often they do not. Many callers simply ring the next business in the search results, which is why missed calls are hard to see in your records."
+    },
+    {
+      "q": "What is the quickest way to stop missing calls?",
+      "a": "Check that calls from your Google profile and website reach someone, send an instant text reply to missed calls, and cover after-hours and overflow with an AI receptionist."
+    }
+  ],
+  "local-seo-for-electricians": [
+    {
+      "q": "How do electricians rank in Google Maps?",
+      "a": "Google weighs relevance, distance and prominence. Complete your Google Business Profile, choose the right categories, earn and answer reviews, keep your details consistent and have a clear page for each service you offer."
+    },
+    {
+      "q": "Do electricians need a page for every town?",
+      "a": "Only for towns you genuinely serve, and only with useful, specific content. Many near-identical pages with the town name swapped do more harm than good."
+    },
+    {
+      "q": "How long does local SEO take to work?",
+      "a": "Fixing a Google profile can help within weeks; service pages and technical fixes usually take a few months to show clear ranking changes."
+    }
+  ],
+  "google-business-profile-checklist-local-business": [
+    {
+      "q": "What is the most important part of a Google Business Profile?",
+      "a": "The primary category and an accurate, complete profile: services, hours, service area, photos and a steady flow of reviews that you reply to."
+    },
+    {
+      "q": "Can I add keywords to my business name on Google?",
+      "a": "No. The name should match your real-world business name. Adding keywords breaks Google’s guidelines and can get the profile suspended."
+    },
+    {
+      "q": "How often should I update my Google Business Profile?",
+      "a": "Add photos and a post regularly, and review hours and services whenever something changes, including holiday hours."
+    }
+  ],
+  "how-much-does-a-small-business-website-cost": [
+    {
+      "q": "How much does a small business website cost?",
+      "a": "Simple brochure sites typically run $150–$1,000, service business sites with local SEO and booking $1,000–$3,000, and custom portals or e-commerce $1,500–$5,000 or more."
+    },
+    {
+      "q": "Why do website quotes vary so much?",
+      "a": "Quotes differ in the number of pages, who writes the content, booking and integrations, languages and SEO foundations. Compare what is included, not only the total."
+    },
+    {
+      "q": "Do I pay ongoing costs for a website?",
+      "a": "Expect domain and hosting, plus optional maintenance, security updates and SEO work if you do not want to handle them yourself."
+    }
+  ],
+  "ai-receptionist-privacy-hipaa-gdpr-questions": [
+    {
+      "q": "Do I need a data processing agreement with an AI receptionist vendor?",
+      "a": "Under UK GDPR and EU rules you generally need one with any vendor that processes personal data for you. Confirm the requirement with your own adviser."
+    },
+    {
+      "q": "Does HIPAA apply to an AI receptionist?",
+      "a": "If you are a covered healthcare provider in the US and the vendor handles patient information, you typically need a business associate agreement. Ask the vendor and your compliance lead."
+    },
+    {
+      "q": "Should callers be told they are speaking to an AI?",
+      "a": "It is good practice and in many places expected. Also tell callers if calls are recorded, and always offer a way to reach a person."
+    }
+  ],
+  "do-you-need-a-website-if-you-have-instagram": [
+    {
+      "q": "Do I need a website if I have Instagram?",
+      "a": "Yes. Most local searches show websites and map listings rather than social posts, a website takes structured bookings, and you own it, unlike a social account."
+    },
+    {
+      "q": "What should I put in my Instagram bio link?",
+      "a": "A link to your booking or enquiry page rather than the home page, so interested followers can book in one or two taps."
+    },
+    {
+      "q": "Can a website work in Arabic and English?",
+      "a": "Yes. A bilingual site can include right-to-left layouts for Arabic and a WhatsApp click-to-chat button on every page."
+    }
+  ],
+  "ai-search-local-business-visibility": [
+    {
+      "q": "How do AI assistants choose which local business to recommend?",
+      "a": "The exact rules are not public. Clear factual pages, a complete Google Business Profile, consistent details across the web and genuine reviews all raise your chances of being named."
+    },
+    {
+      "q": "Is there a guaranteed way to rank in AI answers?",
+      "a": "No. Be wary of anyone promising guaranteed AI rankings; focus on accurate, specific content and a technically sound, fast site."
+    },
+    {
+      "q": "Does traditional local SEO still matter?",
+      "a": "Yes. The same foundations (Google Business Profile, reviews, service pages, consistent details) support both map results and AI answers."
+    }
+  ]
+};
+
+export const icpPosts: BlogPost[] = posts.map((p) => ({ ...p, faqs: FAQS[p.slug] }));

@@ -15,6 +15,8 @@ export interface BlogPost {
   readTime: string;
   /** false => noindex,follow and excluded from the sitemap. */
   indexable?: boolean;
+  /** Visible FAQ at the end of the post; also emitted as FAQPage JSON-LD. */
+  faqs?: { q: string; a: string }[];
 }
 
 import { icpPosts } from './blog-posts-icp';

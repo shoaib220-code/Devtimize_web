@@ -63,6 +63,14 @@ const AI_SERVICE: SiteLink = { label: 'AI & Automation services', href: '/servic
 
 const PARKER_POST: SiteLink = { label: 'SEO case study: Parker Electrical Solutions on page 1', href: '/blog/parker-electrical-solutions-seo-case-study' };
 const AI_GUIDE_POST: SiteLink = { label: 'AI receptionist for small business: the 2026 guide', href: '/blog/ai-receptionist-for-small-business-2026-guide' };
+const post = (slug: string, label: string): SiteLink => ({ label, href: `/blog/${slug}` });
+const GBP_POST = post('google-business-profile-checklist-local-business', 'Google Business Profile checklist for local businesses');
+const ELEC_SEO_POST = post('local-seo-for-electricians', 'Local SEO for electricians and trades');
+const AI_SEARCH_POST = post('ai-search-local-business-visibility', 'AI search and local business visibility');
+const AI_COST_POST = post('how-much-does-an-ai-receptionist-cost', 'How much does an AI receptionist cost?');
+const MISSED_POST = post('how-much-revenue-does-a-missed-call-cost', 'What a missed call costs your business');
+const PRIVACY_POST = post('ai-receptionist-privacy-hipaa-gdpr-questions', 'AI receptionist privacy: HIPAA and GDPR questions');
+const INSTA_POST = post('do-you-need-a-website-if-you-have-instagram', 'Do you need a website if you have Instagram?');
 const COST_POST: SiteLink = { label: 'How much does a small business website cost in 2026?', href: '/blog/how-much-does-a-small-business-website-cost' };
 
 /** Related links per landing-page slug. Used by LandingPageContent. */
@@ -77,7 +85,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'Parker Electrical Solutions', href: '/projects/parker-electrical-solutions' },
       { label: 'Electrical Instincts Harlow', href: '/projects/electrical-instincts-harlow' },
     ],
-    posts: [PARKER_POST],
+    posts: [PARKER_POST, GBP_POST, AI_SEARCH_POST],
     siblings: [
       { label: 'Website development in Kuwait', href: '/web-development-kuwait' },
       { label: 'SEO troubleshooting service', href: '/seo-troubleshooting' },
@@ -93,7 +101,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'Restaurant website build', href: '/projects/restaurant-site' },
       { label: 'E-commerce platform', href: '/projects/ecommerce-platform' },
     ],
-    posts: [COST_POST],
+    posts: [COST_POST, INSTA_POST],
     siblings: [
       { label: 'SEO services in Kuwait', href: '/seo-services-kuwait' },
       { label: 'AI receptionist for Kuwait businesses', href: '/ai-receptionist' },
@@ -109,7 +117,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'Parker Electrical Solutions', href: '/projects/parker-electrical-solutions' },
       { label: 'Starlit Electrical Birmingham', href: '/projects/starlit-electrical-birmingham' },
     ],
-    posts: [PARKER_POST],
+    posts: [PARKER_POST, ELEC_SEO_POST, GBP_POST, AI_SEARCH_POST],
     siblings: [
       { label: 'Web development for UK small businesses', href: '/web-development-uk' },
       { label: 'SEO troubleshooting service', href: '/seo-troubleshooting' },
@@ -125,7 +133,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'Fix UK Electricians', href: '/projects/fix-uk-electricians' },
       { label: 'Starlit Electrical Birmingham', href: '/projects/starlit-electrical-birmingham' },
     ],
-    posts: [COST_POST],
+    posts: [COST_POST, GBP_POST],
     siblings: [
       { label: 'SEO services for UK small businesses', href: '/seo-services-uk' },
       { label: 'Virtual receptionist for UK law firms', href: '/ai-receptionist-law-firms-uk' },
@@ -138,7 +146,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'AI receptionist overview', href: '/ai-receptionist' },
     ],
     projects: [{ label: 'Chatbot & RAG assistant', href: '/projects/chatbot-rag' }],
-    posts: [AI_GUIDE_POST],
+    posts: [AI_GUIDE_POST, PRIVACY_POST, AI_COST_POST],
     siblings: [
       { label: 'Virtual receptionist for law firms in Kuwait', href: '/ai-receptionist-law-firms-kuwait' },
       { label: 'Watch the AI receptionist demo', href: '/demo' },
@@ -151,7 +159,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'AI receptionist overview', href: '/ai-receptionist' },
     ],
     projects: [{ label: 'Chatbot & RAG assistant', href: '/projects/chatbot-rag' }],
-    posts: [AI_GUIDE_POST],
+    posts: [AI_GUIDE_POST, PRIVACY_POST, AI_COST_POST],
     siblings: [
       { label: 'Virtual receptionist for UK law firms', href: '/ai-receptionist-law-firms-uk' },
       { label: 'Watch the AI receptionist demo', href: '/demo' },
@@ -164,7 +172,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'AI receptionist overview', href: '/ai-receptionist' },
     ],
     projects: [{ label: 'Aneel Dental Clinic', href: '/projects/aneel-dental-clinic' }],
-    posts: [{ label: 'AI receptionist for clinics and medical practices', href: '/blog/ai-receptionist-for-clinics-medical-practices' }],
+    posts: [{ label: 'AI receptionist for clinics and medical practices', href: '/blog/ai-receptionist-for-clinics-medical-practices' }, MISSED_POST, PRIVACY_POST],
     siblings: [
       { label: 'AI receptionist for dental clinics in the UK', href: '/ai-receptionist-dental-clinics-uk' },
       { label: 'Website development in Kuwait', href: '/web-development-kuwait' },
@@ -177,7 +185,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'AI receptionist overview', href: '/ai-receptionist' },
     ],
     projects: [{ label: 'Aneel Dental Clinic', href: '/projects/aneel-dental-clinic' }],
-    posts: [{ label: 'How much does a dentist website cost?', href: '/blog/how-much-does-dentist-website-cost-uk-us' }],
+    posts: [{ label: 'How much does a dentist website cost?', href: '/blog/how-much-does-dentist-website-cost-uk-us' }, MISSED_POST, PRIVACY_POST],
     siblings: [
       { label: 'AI receptionist for dental clinics in Kuwait', href: '/ai-receptionist-dental-clinics-kuwait' },
       { label: 'Web development for UK small businesses', href: '/web-development-uk' },
@@ -190,7 +198,7 @@ export const PAGE_RELATED: Record<string, PageRelated> = {
       { label: 'AI receptionist overview', href: '/ai-receptionist' },
     ],
     projects: [{ label: 'Chatbot & RAG assistant', href: '/projects/chatbot-rag' }],
-    posts: [AI_GUIDE_POST],
+    posts: [AI_GUIDE_POST, AI_COST_POST, MISSED_POST],
     siblings: [
       { label: 'Website development in Kuwait', href: '/web-development-kuwait' },
       { label: 'SEO services in Kuwait', href: '/seo-services-kuwait' },
@@ -291,6 +299,17 @@ export const BLOG_RELATED: Record<string, BlogRelated> = {
     service: { label: 'web development and technical SEO', href: '/services/web-development' },
   },
 };
+
+/** Extra guides shown on industry pages, matched by keywords in the industry slug. */
+export function industryGuides(slug: string): SiteLink[] {
+  const out: SiteLink[] = [];
+  if (/dent|clinic|medspa|health/.test(slug)) out.push(MISSED_POST, PRIVACY_POST);
+  else if (/electric|plumb|hvac|roof|contract|trade/.test(slug)) out.push(ELEC_SEO_POST, MISSED_POST);
+  else if (/restaurant|salon|barber|beauty/.test(slug)) out.push(INSTA_POST, MISSED_POST);
+  else out.push(AI_COST_POST);
+  out.push(GBP_POST, COST_POST);
+  return out;
+}
 
 export function blogRelated(slug: string): BlogRelated {
   return BLOG_RELATED[slug] ?? DEFAULT_BLOG_RELATED;

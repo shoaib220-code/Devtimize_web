@@ -274,6 +274,21 @@ export const AiReceptionistContent = () => {
           </div>
         </div>
 
+        {/* Guides: internal links to the supporting articles */}
+        <div className="mb-20">
+          <h2 className="font-display text-2xl font-bold text-text-primary mb-6">Guides before you decide</h2>
+          <div className="flex flex-wrap gap-4">
+            {[
+              { label: 'How much does an AI receptionist cost?', href: '/blog/how-much-does-an-ai-receptionist-cost' },
+              { label: 'AI receptionist vs answering service vs hiring', href: '/blog/ai-receptionist-vs-answering-service-vs-hiring' },
+              { label: 'What a missed call costs your business', href: '/blog/how-much-revenue-does-a-missed-call-cost' },
+              { label: 'Privacy: HIPAA and GDPR questions to ask', href: '/blog/ai-receptionist-privacy-hipaa-gdpr-questions' },
+            ].map((l) => (
+              <a key={l.href} href={l.href} className="px-5 py-3 bg-bg-surface border border-bg-stroke rounded-xl text-text-secondary hover:text-acid-cyan hover:border-acid-cyan/50 transition-colors text-sm">{l.label}</a>
+            ))}
+          </div>
+        </div>
+
         {/* SECTION 10 - CTA */}
         <div className="bg-grad-brand rounded-3xl p-12 text-center">
           <h2 className="font-display text-4xl font-bold text-white mb-6">

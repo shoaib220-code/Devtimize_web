@@ -7,6 +7,7 @@ import { Section } from '@/components/seo/Sections';
 import { FaqSection } from '@/components/seo/FaqSection';
 import { RecentWork } from '@/components/seo/RecentWork';
 import { industryWork } from '@/lib/related-work';
+import { industryGuides } from '@/lib/related-links';
 
 /** Server-rendered, data-driven industry page. Content lives in lib/industry-content.ts. */
 export function IndustryContent({ page }: { page: IndustryPage }) {
@@ -85,7 +86,7 @@ export function IndustryContent({ page }: { page: IndustryPage }) {
         <div className="mb-20">
           <h2 className="font-display text-2xl font-bold text-text-primary mb-6">Related services and guides</h2>
           <div className="flex flex-wrap gap-4">
-            {page.related.map((l) => (
+            {[...page.related, ...industryGuides(page.slug).filter((g) => !page.related.some((r) => r.href === g.href))].map((l) => (
               <Link
                 key={l.href}
                 href={l.href}

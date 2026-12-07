@@ -10,6 +10,7 @@ import { relatedPosts } from '@/lib/related-work';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { addHeadingIds, wordCount } from '@/lib/blog-utils';
 import { blogRelated } from '@/lib/related-links';
+import { FaqSection } from '@/components/seo/FaqSection';
 
 interface BlogPostContentProps {
   slug: string;
@@ -101,6 +102,8 @@ export const BlogPostContent = ({ slug }: BlogPostContentProps) => {
         )}
 
         <div className="prose prose-invert prose-acid max-w-none text-text-secondary" dangerouslySetInnerHTML={{ __html: html }} />
+
+        {post.faqs && post.faqs.length > 0 && <FaqSection faqs={post.faqs} heading="Quick answers" className="!px-0 mt-16" />}
 
         {/* Contextual internal links: one location/market page, one service page, one related article */}
         <aside className="mt-16 p-8 bg-bg-surface border border-bg-stroke rounded-3xl">

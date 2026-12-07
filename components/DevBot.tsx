@@ -257,7 +257,7 @@ export const DevBot = () => {
                       "max-w-xs sm:max-w-sm md:max-w-md px-3 py-2 sm:px-4 sm:py-3 rounded-2xl text-xs sm:text-sm leading-relaxed break-words",
                       m.role === 'bot' 
                         ? "bg-bg-raised border border-bg-stroke text-text-primary rounded-tl-none" 
-                        : "bg-[image:var(--grad-cta)] text-white rounded-tr-none"
+                        : "bg-[image:var(--grad-cta)] text-ink font-medium rounded-tr-none [&_*]:text-ink"
                     )}
                   >
                     <ReactMarkdown>{m.content}</ReactMarkdown>

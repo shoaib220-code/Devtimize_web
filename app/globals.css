@@ -47,8 +47,9 @@
 
 /* Flat replacements for the old gradient/glow variables (no glow, by design). */
 :root {
-  --grad-brand: none;
-  --grad-cta: none;
+  /* Solid fills (not gradients) so panels that use these tokens with white text stay readable. */
+  --grad-brand: linear-gradient(var(--color-ink), var(--color-ink));
+  --grad-cta: linear-gradient(var(--color-signal), var(--color-signal));
   --grad-surface: none;
   --grad-mesh: none;
   --glow-cyan: none;
@@ -164,6 +165,8 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 /* Scroll-in motion for inner pages (see AutoReveal) */
 .rv { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
 .rv.rv-in { opacity: 1; transform: none; }
+.bg-grad-brand { background-image: var(--grad-brand); background-color: var(--color-ink); }
+
 /* Page-header entrance: headline words rise out of a mask, the rest fades up */
 .wrd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
 .wrd > span { display: inline-block; transform: translateY(110%); animation: word-up .9s cubic-bezier(.22,1,.36,1) forwards; }

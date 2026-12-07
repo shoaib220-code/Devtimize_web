@@ -242,45 +242,67 @@ async function callGemini(
   apiKey: string,
   body: any
 ): Promise<{ ok: true; data: any } | { ok: false; status: number; tried: string[] }> {
-  let status = 0;
-  const tried: string[] = []; // 'model:status:reason' per failed model; safe to expose (no secrets)
-  const started = Date.now(); // the route has a 30s budget; stop trying new models well before it
-  for (const model of GEMINI_MODELS) {
-    if (Date.now() - started > 15000) break;
-    let payload = body;
-    for (let attempt = 1; attempt <= 2; attempt++) {
-      if (attempt > 1) await new Promise((r) => setTimeout(r, 300));
-      try {
-        const res = await fetch(geminiUrl(model), {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
-          body: JSON.stringify(payload),
-          signal: AbortSignal.timeout(8000),
-        });
-        if (res.ok) return { ok: true, data: await res.json() };
+  const tried: string[] = []; // 'model:status:reason' per failure; safe to expose (no secrets)
+  const statuses: number[] = [];
+  const controllers: AbortController[] = [];
 
-        status = res.status;
+  // Ask every model at once and use the first good answer: one slow or retired model can no longer take the chat down.
+  const ask = async (model: string) => {
+    const ctrl = new AbortController();
+    controllers.push(ctrl);
+    const timer = setTimeout(() => ctrl.abort(), 22000);
+    try {
+      // thinkingLevel is a Gemini 3 setting; other models reject it.
+      let payload = body;
+      if (!/gemini-3/.test(model) && payload.generationConfig?.thinkingConfig) {
+        const { thinkingConfig, ...rest } = payload.generationConfig;
+        payload = { ...payload, generationConfig: rest };
+      }
+      for (let attempt = 1; attempt <= 2; attempt++) {
+        let res: Response;
+        try {
+          res = await fetch(geminiUrl(model), {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-goog-api-key': apiKey },
+            body: JSON.stringify(payload),
+            signal: ctrl.signal,
+          });
+        } catch (err) {
+          tried.push(`${model}:network:${err instanceof Error ? err.name : 'error'}`);
+          console.error(`Gemini request failed (model ${model}):`, err);
+          throw err;
+        }
+        if (res.ok) return res.json();
+
         const errorData = await res.json().catch(() => ({}));
-        console.error(`Gemini API error (model ${model}, attempt ${attempt}):`, status, JSON.stringify(errorData).slice(0, 500));
-        if (attempt === 1 || status !== 400) tried.push(`${model}:${status}:${errorData?.error?.status ?? errorData?.error?.errors?.[0]?.reason ?? 'unknown'}`);
-        // If the model rejects the reduced-thinking setting, retry once without it rather than failing the chat.
-        if (status === 400 && payload.generationConfig?.thinkingConfig) {
+        console.error(`Gemini API error (model ${model}, attempt ${attempt}):`, res.status, JSON.stringify(errorData).slice(0, 500));
+        // Reject the reduced-thinking setting? retry once without it.
+        if (res.status === 400 && payload.generationConfig?.thinkingConfig) {
           const { thinkingConfig, ...rest } = payload.generationConfig;
           payload = { ...payload, generationConfig: rest };
           continue;
         }
-        if (!RETRYABLE_STATUSES.has(status)) break;
-      } catch (err) {
-        status = 0;
-        tried.push(`${model}:network:${err instanceof Error ? err.name : 'error'}`);
-        console.error(`Gemini request failed (model ${model}, attempt ${attempt}):`, err);
-        break;
+        if (RETRYABLE_STATUSES.has(res.status) && attempt === 1) {
+          await new Promise((r) => setTimeout(r, 300));
+          continue;
+        }
+        statuses.push(res.status);
+        tried.push(`${model}:${res.status}:${errorData?.error?.status ?? errorData?.error?.errors?.[0]?.reason ?? 'unknown'}`);
+        throw new Error(`${model} ${res.status}`);
       }
+      throw new Error(`${model} failed`);
+    } finally {
+      clearTimeout(timer);
     }
-    // A bad key or exhausted quota will not be fixed by another model; anything else (404 retired model, 400, 5xx) is worth trying the next one.
-    if (status === 401 || status === 403 || status === 429) break;
+  };
+
+  try {
+    const data = await Promise.any(GEMINI_MODELS.map(ask));
+    controllers.forEach((c) => c.abort()); // cancel the slower ones
+    return { ok: true, data };
+  } catch {
+    return { ok: false, status: statuses.includes(429) ? 429 : (statuses[0] ?? 0), tried };
   }
-  return { ok: false, status, tried };
 }
 
 // Track API calls per IP (simple in-memory rate limiting)

@@ -2,6 +2,7 @@
 
 import React, { useState } from 'react';
 import { motion } from 'motion/react';
+import { IntroFX } from '@/components/seo/IntroFX';
 import Link from 'next/link';
 import Image from 'next/image';
 import { projects } from '@/lib/projects-data';
@@ -49,7 +50,8 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
       exit={{ opacity: 0 }}
       className="pt-28 pb-24"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <IntroFX tone="light" className="left-1/2 top-0 h-[34rem] w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
         <Breadcrumbs
           trail={[
             { name: 'Projects', path: '/projects' },

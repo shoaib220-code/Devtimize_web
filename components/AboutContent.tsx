@@ -1,6 +1,7 @@
 'use client';
 
 import { motion } from 'motion/react';
+import { IntroFX } from '@/components/seo/IntroFX';
 import Image from 'next/image';
 import { projectCount } from '../lib/projects-data';
 import { Linkedin, Mail, Award, Rocket, Users } from 'lucide-react';
@@ -13,7 +14,8 @@ export const AboutContent = () => {
       exit={{ opacity: 0 }}
       className="pt-32 pb-24"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <IntroFX tone="light" className="left-1/2 top-0 h-[34rem] w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
         {/* Hero Section */}
         <div className="grid lg:grid-cols-2 gap-16 items-center mb-32">
           <div>

@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { motion } from 'motion/react';
+import { IntroFX } from '@/components/seo/IntroFX';
 import Link from 'next/link';
 import { services, Service } from '@/lib/services-data';
 import { ArrowLeft, CheckCircle2, ArrowRight } from 'lucide-react';
@@ -47,7 +48,8 @@ export const ServiceDetailContent = ({ slug }: ServiceDetailContentProps) => {
       exit={{ opacity: 0 }}
       className="pt-28 pb-24"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <IntroFX tone="light" className="left-1/2 top-0 h-[34rem] w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
         <Breadcrumbs
           trail={[
             { name: 'Services', path: '/services' },

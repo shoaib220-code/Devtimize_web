@@ -164,5 +164,20 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 /* Scroll-in motion for inner pages (see AutoReveal) */
 .rv { opacity: 0; transform: translateY(28px); transition: opacity .7s cubic-bezier(.22,1,.36,1), transform .7s cubic-bezier(.22,1,.36,1); }
 .rv.rv-in { opacity: 1; transform: none; }
+/* Page-header entrance: headline words rise out of a mask, the rest fades up */
+.wrd { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.wrd > span { display: inline-block; transform: translateY(110%); animation: word-up .9s cubic-bezier(.22,1,.36,1) forwards; }
+@keyframes word-up { to { transform: none; } }
+.intro-in { opacity: 0; transform: translateY(14px); animation: intro-in .8s cubic-bezier(.22,1,.36,1) .1s forwards; }
+.intro-late { animation-delay: .55s; }
+@keyframes intro-in { to { opacity: 1; transform: none; } }
+@keyframes h1-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+/* Headline entrance on pages that do not use PageIntro's word reveal */
+main h1:not(:has(.wrd)) { animation: h1-in .9s cubic-bezier(.22,1,.36,1) .1s both; }
+@media (prefers-reduced-motion: reduce) { main h1:not(:has(.wrd)) { animation: none; } }
+.rv-h { clip-path: inset(0 0 100% 0); transform: translateY(18px); transition: clip-path .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+.rv-h.rv-in { clip-path: inset(0 0 -20% 0); transform: none; }
+.px-img { will-change: transform; transform: translate3d(0, var(--py, 0px), 0) scale(1.14); }
+@media (prefers-reduced-motion: reduce) { .wrd > span, .intro-in { animation: none; opacity: 1; transform: none; } .rv-h { clip-path: none; transform: none; } .px-img { transform: none; } }
 .gradient-text { color: var(--color-signal-deep); }
 @media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }

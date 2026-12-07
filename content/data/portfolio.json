@@ -1,0 +1,474 @@
+[
+  {
+    "slug": "trading-bot",
+    "name": "Trading Bot (Backtest + Live)",
+    "category": "AI & Bots",
+    "client": "Private Investor",
+    "desc": "A sophisticated algorithmic trading system.",
+    "image": "/images/projects/trading-bot.jpg",
+    "livePreview": null,
+    "stack": [
+      "Python",
+      "Backtrader",
+      "Pandas",
+      "Flask"
+    ],
+    "url": "https://www.devtimize.com/projects/trading-bot"
+  },
+  {
+    "slug": "chatbot-rag",
+    "name": "Chatbot & RAG Assistant",
+    "category": "AI & Bots",
+    "client": "Tech Solutions Inc.",
+    "desc": "An intelligent assistant using Retrieval-Augmented Generation.",
+    "image": "/images/projects/rag-chatbot.jpg",
+    "livePreview": null,
+    "stack": [
+      "Python",
+      "LangChain",
+      "OpenAI",
+      "Vector DB"
+    ],
+    "url": "https://www.devtimize.com/projects/chatbot-rag"
+  },
+  {
+    "slug": "restaurant-site",
+    "name": "Restaurant Website",
+    "category": "Web",
+    "client": "The Gourmet Kitchen",
+    "desc": "A complete digital presence for a restaurant.",
+    "image": "/images/projects/resturent-website.jpg",
+    "livePreview": "https://shah-jee-restaurant.vercel.app/",
+    "stack": [
+      "PHP",
+      "Laravel",
+      "MySQL",
+      "Tailwind"
+    ],
+    "url": "https://www.devtimize.com/projects/restaurant-site"
+  },
+  {
+    "slug": "ecommerce-platform",
+    "name": "E-Commerce Platform",
+    "category": "Web",
+    "client": "Urban Wear",
+    "desc": "A scalable e-commerce solution.",
+    "image": "/images/projects/ecom-website.jpg",
+    "livePreview": null,
+    "stack": [
+      "MERN",
+      "React",
+      "Node.js",
+      "MongoDB"
+    ],
+    "url": "https://www.devtimize.com/projects/ecommerce-platform"
+  },
+  {
+    "slug": "event-push-app",
+    "name": "Event Push App",
+    "category": "Mobile",
+    "client": "Abdullah & Team (BGNU)",
+    "desc": "A cross-platform mobile app for event notifications.",
+    "image": "/images/projects/event-push-app.png",
+    "livePreview": null,
+    "stack": [
+      "Flutter",
+      "OneSignal",
+      "Firebase"
+    ],
+    "url": "https://www.devtimize.com/projects/event-push-app"
+  },
+  {
+    "slug": "emotion-detector",
+    "name": "Emotion Detector",
+    "category": "Desktop/AI",
+    "client": "Research Lab",
+    "desc": "A desktop application for real-time emotion detection.",
+    "image": "/images/projects/emotion-detection.jpg",
+    "livePreview": null,
+    "stack": [
+      "Tkinter",
+      "CNN",
+      "TensorFlow"
+    ],
+    "url": "https://www.devtimize.com/projects/emotion-detector"
+  },
+  {
+    "slug": "vendor-portal",
+    "name": "Vendor Shipment Portal",
+    "category": "Portals",
+    "client": "Global Logistics Corp",
+    "desc": "A B2B portal for managing shipments.",
+    "image": "/images/projects/vendor-shipment-3pl.jpg",
+    "livePreview": null,
+    "stack": [
+      ".NET MVC",
+      "SQL Server",
+      "Azure"
+    ],
+    "url": "https://www.devtimize.com/projects/vendor-portal"
+  },
+  {
+    "slug": "inventory-billing",
+    "name": "Inventory & Billing System",
+    "category": "Desktop",
+    "client": "Retail Solutions",
+    "desc": "A robust desktop solution for small businesses.",
+    "image": "/images/projects/inventory-billing.jpg",
+    "livePreview": null,
+    "stack": [
+      "WPF",
+      "C#",
+      "SQLite"
+    ],
+    "url": "https://www.devtimize.com/projects/inventory-billing"
+  },
+  {
+    "slug": "skardu-treks-tours",
+    "name": "Skardu Treks & Tours",
+    "category": "Web",
+    "client": "Skardu Treks & Tours",
+    "desc": "A premium travel booking site for a Skardu-based tour operator.",
+    "image": "/images/projects/skardu-treks-tours.jpg",
+    "livePreview": "https://skardu-treks-and-tours.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "url": "https://www.devtimize.com/projects/skardu-treks-tours"
+  },
+  {
+    "slug": "rodriguez-hvac-remodeling",
+    "name": "Rodriguez HVAC & Remodeling",
+    "category": "Web",
+    "client": "Rodriguez HVAC Services",
+    "desc": "A trade contractor site for an LA-based HVAC and remodeling business.",
+    "image": "/images/projects/rodriguez-hvac-remodeling.jpg",
+    "livePreview": "https://rodriguez-hvac-services.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/rodriguez-hvac-remodeling"
+  },
+  {
+    "slug": "gym-membership-portal",
+    "name": "Iron Ops Gym Membership Portal",
+    "category": "Portals",
+    "client": "Iron Ops Gym",
+    "desc": "A secure member login portal for gym membership and attendance management.",
+    "image": "/images/projects/gym-membership-portal.jpg",
+    "livePreview": "https://gym-app-devtimize.vercel.app/members",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Auth & Session Management",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/gym-membership-portal"
+  },
+  {
+    "slug": "electrical-instincts-harlow",
+    "name": "Electrical Instincts",
+    "category": "Web",
+    "client": "Electrical Instincts",
+    "desc": "A local-trust marketing site for a Harlow-based electrician.",
+    "image": "/images/projects/electrical-instincts-harlow.jpg",
+    "livePreview": "https://electrical-instincts.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/electrical-instincts-harlow"
+  },
+  {
+    "slug": "farm-house-restaurant",
+    "name": "The Farm House Restaurant",
+    "category": "Web",
+    "client": "The Farm House Restaurant",
+    "desc": "A dining destination site for a BBQ and Shinwari restaurant on GT Road.",
+    "image": "/images/projects/farm-house-restaurant.jpg",
+    "livePreview": "https://the-farm-house-web.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/farm-house-restaurant"
+  },
+  {
+    "slug": "shawarma-channel-lahore",
+    "name": "Shawarma Channel",
+    "category": "Web",
+    "client": "Shawarma Channel",
+    "desc": "A fast-food ordering site for a Lahore shawarma and rolls brand.",
+    "image": "/images/projects/shawarma-channel-lahore.jpg",
+    "livePreview": "https://shawarma-channel.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/shawarma-channel-lahore"
+  },
+  {
+    "slug": "craving-corner-cafe",
+    "name": "Craving Corner Café",
+    "category": "Web",
+    "client": "Craving Corner",
+    "desc": "A café website for a Faisalabad dine-in and delivery spot.",
+    "image": "/images/projects/craving-corner-cafe.jpg",
+    "livePreview": "https://craving-corner-website.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/craving-corner-cafe"
+  },
+  {
+    "slug": "starlit-electrical-birmingham",
+    "name": "Starlit Electrical",
+    "category": "Web",
+    "client": "Starlit Electrical",
+    "desc": "A 5-star reputation site for a Birmingham electrician.",
+    "image": "/images/projects/starlit-electrical-birmingham.jpg",
+    "livePreview": "https://starlit-electrical-web.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/starlit-electrical-birmingham"
+  },
+  {
+    "slug": "fix-uk-electricians",
+    "name": "Fix UK Electricians",
+    "category": "Web",
+    "client": "Fix UK Electricians",
+    "desc": "A 24-hour emergency electrician site for a Birmingham trade business.",
+    "image": "/images/projects/fix-uk-electricians.jpg",
+    "livePreview": "https://fix-uk.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/fix-uk-electricians"
+  },
+  {
+    "slug": "dream-beauty-saloon",
+    "name": "Dream Beauty Saloon",
+    "category": "Web",
+    "client": "Dream Beauty Saloon",
+    "desc": "An editorial-style booking site for a Pretoria beauty studio.",
+    "image": "/images/projects/dream-beauty-saloon.jpg",
+    "livePreview": "https://dream-beauty-saloon.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "url": "https://www.devtimize.com/projects/dream-beauty-saloon"
+  },
+  {
+    "slug": "hector-the-barber",
+    "name": "Hector The Barber",
+    "category": "Web",
+    "client": "Hector The Barber",
+    "desc": "A brand storytelling site for a mobile barbershop-on-wheels near USC.",
+    "image": "/images/projects/hector-the-barber.jpg",
+    "livePreview": "https://hector-barber-web-ifcg.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/hector-the-barber"
+  },
+  {
+    "slug": "pizza-mahal",
+    "name": "Pizza Mahal",
+    "category": "Web",
+    "client": "Pizza Mahal",
+    "desc": "A royal-themed pizza ordering site for a Pakistani fast-food brand.",
+    "image": "/images/projects/pizza-mahal.jpg",
+    "livePreview": "https://pizza-mahal.vercel.app/",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS"
+    ],
+    "url": "https://www.devtimize.com/projects/pizza-mahal"
+  },
+  {
+    "slug": "adil-art-studio",
+    "name": "Aadil Bhai Fine Art Studio",
+    "category": "Web",
+    "client": "Aadil Bhai Fine Art Studio",
+    "desc": "A fine-art storefront and academy site with certificate verification and an AI art advisor.",
+    "image": "/images/projects/adil-art-studio.jpg",
+    "livePreview": "https://adil-art-studio.vercel.app/",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Express",
+      "Gemini AI"
+    ],
+    "url": "https://www.devtimize.com/projects/adil-art-studio"
+  },
+  {
+    "slug": "apna-laptop",
+    "name": "Apna Laptop Store",
+    "category": "Web",
+    "client": "Apna Laptop",
+    "desc": "A verified laptop store with order tracking, loyalty points and an admin panel.",
+    "image": "/images/projects/apna-laptop.jpg",
+    "livePreview": "https://apna-laptop-site.vercel.app/",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Firebase",
+      "Gemini AI"
+    ],
+    "url": "https://www.devtimize.com/projects/apna-laptop"
+  },
+  {
+    "slug": "defence-cooling-centre",
+    "name": "Defence Cooling Centre",
+    "category": "Web",
+    "client": "Defence Cooling Centre",
+    "desc": "A lead-capture site for an AC repair and used-appliance trade business in Faisalabad.",
+    "image": "/images/projects/defence-cooling-centre.jpg",
+    "livePreview": "https://defence-colling-system.vercel.app/",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Gemini AI"
+    ],
+    "url": "https://www.devtimize.com/projects/defence-cooling-centre"
+  },
+  {
+    "slug": "fatima-cooling-repairing",
+    "name": "Fatima Cooling & Repairing",
+    "category": "Web",
+    "client": "Fatima Cooling & Repairing Center",
+    "desc": "A doorstep AC repair and servicing site for Lahore with AI-guided booking.",
+    "image": "/images/projects/fatima-cooling-repairing.jpg",
+    "livePreview": "https://fatima-cooling-repairing.vercel.app/",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion",
+      "Express"
+    ],
+    "url": "https://www.devtimize.com/projects/fatima-cooling-repairing"
+  },
+  {
+    "slug": "parker-electrical-solutions",
+    "name": "Parker Electrical Solutions",
+    "category": "Web",
+    "client": "Parker Electrical Solutions Ltd",
+    "desc": "A local-SEO electrician website for Essex with quote emails and an AI chat assistant.",
+    "image": "/images/projects/parker-electrical-solutions.jpg",
+    "livePreview": "https://joe-parker-website.vercel.app/",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Express",
+      "Gemini AI",
+      "SendGrid"
+    ],
+    "url": "https://www.devtimize.com/projects/parker-electrical-solutions"
+  },
+  {
+    "slug": "mbc-friseur-berlin",
+    "name": "MBC Friseur Berlin",
+    "category": "Web",
+    "client": "MBC Friseur",
+    "desc": "An editorial luxury barber site for Berlin-Charlottenburg with booking and an AI style consultant.",
+    "image": "/images/projects/mbc-friseur-berlin.jpg",
+    "livePreview": "https://mbc-salon-web.vercel.app/",
+    "stack": [
+      "React",
+      "TypeScript",
+      "Vite",
+      "Gemini AI"
+    ],
+    "url": "https://www.devtimize.com/projects/mbc-friseur-berlin"
+  },
+  {
+    "slug": "maha-fragrances",
+    "name": "Maha Fragrances",
+    "category": "Web",
+    "client": "Maha Fragrances",
+    "desc": "A luxury perfume storefront with a scent finder, journal and bilingual content.",
+    "image": "/images/projects/maha-fragrances.jpg",
+    "livePreview": null,
+    "stack": [
+      "React",
+      "TypeScript",
+      "Tailwind CSS",
+      "Framer Motion"
+    ],
+    "url": "https://www.devtimize.com/projects/maha-fragrances"
+  },
+  {
+    "slug": "stay-strong-gym",
+    "name": "Stay Strong Gym",
+    "category": "Web",
+    "client": "Stay Strong Gym",
+    "desc": "A high-energy marketing site for a fitness club with trainers, reviews and free-session booking.",
+    "image": "/images/projects/stay-strong-gym.jpg",
+    "livePreview": null,
+    "stack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript"
+    ],
+    "url": "https://www.devtimize.com/projects/stay-strong-gym"
+  },
+  {
+    "slug": "rising-star-of-islam",
+    "name": "The Rising Star of Islam",
+    "category": "Web",
+    "client": "The Rising Star of Islam",
+    "desc": "An admissions-focused website for an Islamic school with programs and enquiry flow.",
+    "image": "/images/projects/rising-star-of-islam.jpg",
+    "livePreview": null,
+    "stack": [
+      "HTML5",
+      "CSS3",
+      "JavaScript"
+    ],
+    "url": "https://www.devtimize.com/projects/rising-star-of-islam"
+  },
+  {
+    "slug": "aneel-dental-clinic",
+    "name": "Aneel Dental Clinic Manager",
+    "category": "Desktop",
+    "client": "Aneel Dental Clinic",
+    "desc": "An offline Windows app for patient records, appointments, payments and backups.",
+    "image": "/images/projects/aneel-dental-clinic.jpg",
+    "livePreview": null,
+    "stack": [
+      "Python",
+      "Flask",
+      "SQLite",
+      "pywebview",
+      "ReportLab"
+    ],
+    "url": "https://www.devtimize.com/projects/aneel-dental-clinic"
+  }
+]

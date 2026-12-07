@@ -1,0 +1,162 @@
+{
+  "note": "No standalone /locations route. Location/market pages are the landing pages below, plus link groups used in the footer and homepage.",
+  "pages": [
+    {
+      "slug": "ai-receptionist-dental-clinics-kuwait",
+      "url": "https://www.devtimize.com/ai-receptionist-dental-clinics-kuwait",
+      "h1": "Every Missed Call Is a Patient Booked Elsewhere"
+    },
+    {
+      "slug": "ai-receptionist-law-firms-kuwait",
+      "url": "https://www.devtimize.com/ai-receptionist-law-firms-kuwait",
+      "h1": "A Missed Call Is a Client Calling the Next Law Firm"
+    },
+    {
+      "slug": "ai-receptionist-real-estate-kuwait",
+      "url": "https://www.devtimize.com/ai-receptionist-real-estate-kuwait",
+      "h1": "The Next Buyer Should Reach You, Not Your Competitor"
+    },
+    {
+      "slug": "ai-receptionist-dental-clinics-uk",
+      "url": "https://www.devtimize.com/ai-receptionist-dental-clinics-uk",
+      "h1": "Every Missed Call Is a Patient Booked Elsewhere"
+    },
+    {
+      "slug": "ai-receptionist-law-firms-uk",
+      "url": "https://www.devtimize.com/ai-receptionist-law-firms-uk",
+      "h1": "Virtual Receptionist for Lawyers — Answer Every Call 24/7"
+    },
+    {
+      "slug": "seo-services-kuwait",
+      "url": "https://www.devtimize.com/seo-services-kuwait",
+      "h1": "SEO Services in Kuwait That Get You Found on Google"
+    },
+    {
+      "slug": "seo-services-uk",
+      "url": "https://www.devtimize.com/seo-services-uk",
+      "h1": "SEO Services for UK Small Businesses"
+    },
+    {
+      "slug": "web-development-kuwait",
+      "url": "https://www.devtimize.com/web-development-kuwait",
+      "h1": "Website Development in Kuwait for Businesses That Want Leads"
+    },
+    {
+      "slug": "web-development-uk",
+      "url": "https://www.devtimize.com/web-development-uk",
+      "h1": "Web Development for UK Small Businesses"
+    },
+    {
+      "slug": "ai-automation-services",
+      "url": "https://www.devtimize.com/ai-automation-services",
+      "h1": "Repetitive Work Is Quietly Costing You Hours Every Week"
+    },
+    {
+      "slug": "seo-troubleshooting",
+      "url": "https://www.devtimize.com/seo-troubleshooting",
+      "h1": "SEO Troubleshooting Service: Fix Indexing Problems and Traffic Drops"
+    }
+  ],
+  "linkGroups": {
+    "KUWAIT_LINKS": [
+      {
+        "label": "SEO Services in Kuwait",
+        "href": "/seo-services-kuwait"
+      },
+      {
+        "label": "Website Development in Kuwait",
+        "href": "/web-development-kuwait"
+      },
+      {
+        "label": "AI Receptionist for Dental Clinics in Kuwait",
+        "href": "/ai-receptionist-dental-clinics-kuwait"
+      },
+      {
+        "label": "Virtual Receptionist for Law Firms in Kuwait",
+        "href": "/ai-receptionist-law-firms-kuwait"
+      },
+      {
+        "label": "AI Receptionist for Real Estate in Kuwait",
+        "href": "/ai-receptionist-real-estate-kuwait"
+      }
+    ],
+    "UK_LINKS": [
+      {
+        "label": "SEO Services for UK Small Businesses",
+        "href": "/seo-services-uk"
+      },
+      {
+        "label": "Web Development for UK Small Businesses",
+        "href": "/web-development-uk"
+      },
+      {
+        "label": "Virtual Receptionist for UK Law Firms",
+        "href": "/ai-receptionist-law-firms-uk"
+      },
+      {
+        "label": "AI Receptionist for UK Dental Clinics",
+        "href": "/ai-receptionist-dental-clinics-uk"
+      }
+    ],
+    "EXTRA_SERVICE_LINKS": [
+      {
+        "label": "AI Automation Services",
+        "href": "/ai-automation-services"
+      },
+      {
+        "label": "SEO Troubleshooting Service",
+        "href": "/seo-troubleshooting"
+      },
+      {
+        "label": "AI Receptionist Demo",
+        "href": "/demo"
+      }
+    ],
+    "FOOTER_LOCATION_LINKS": [
+      {
+        "label": "SEO Kuwait",
+        "href": "/seo-services-kuwait"
+      },
+      {
+        "label": "Web Development Kuwait",
+        "href": "/web-development-kuwait"
+      },
+      {
+        "label": "SEO UK",
+        "href": "/seo-services-uk"
+      },
+      {
+        "label": "Web Development UK",
+        "href": "/web-development-uk"
+      },
+      {
+        "label": "Law Firm Receptionist (UK)",
+        "href": "/ai-receptionist-law-firms-uk"
+      },
+      {
+        "label": "Law Firm Receptionist (Kuwait)",
+        "href": "/ai-receptionist-law-firms-kuwait"
+      },
+      {
+        "label": "Dental Clinics (Kuwait)",
+        "href": "/ai-receptionist-dental-clinics-kuwait"
+      },
+      {
+        "label": "Dental Clinics (UK)",
+        "href": "/ai-receptionist-dental-clinics-uk"
+      },
+      {
+        "label": "Real Estate (Kuwait)",
+        "href": "/ai-receptionist-real-estate-kuwait"
+      },
+      {
+        "label": "AI Automation",
+        "href": "/ai-automation-services"
+      },
+      {
+        "label": "SEO Troubleshooting",
+        "href": "/seo-troubleshooting"
+      }
+    ]
+  }
+}

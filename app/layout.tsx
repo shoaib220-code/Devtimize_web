@@ -1,14 +1,24 @@
 import type { Metadata, Viewport } from 'next';
 import Script from 'next/script';
 import './globals.css';
+import { Bricolage_Grotesque, Inter, IBM_Plex_Mono, Caveat } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
-import { CustomCursor } from '@/components/CustomCursor';
-import { Loader } from '@/components/Loader';
+import { Intro } from '@/components/Intro';
+import { ScrollProgress } from '@/components/ScrollProgress';
+import { Cursor } from '@/components/Cursor';
+import { PageTransition } from '@/components/PageTransition';
+import { Burst } from '@/components/Burst';
+import { SmoothScroll } from '@/components/SmoothScroll';
+import { AutoReveal } from '@/components/AutoReveal';
 import { DevBot } from '@/components/DevBot';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
-import { BackToTop } from '@/components/BackToTop';
 import { ogImage } from '@/lib/og';
+
+const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
+const plex = IBM_Plex_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-plex-mono', display: 'swap' });
+const hand = Caveat({ subsets: ['latin'], variable: '--font-hand', display: 'swap' });
 
 const ORGANIZATION_SCHEMA = {
   "@context": "https://schema.org",
@@ -113,13 +123,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en" suppressHydrationWarning className={`${bricolage.variable} ${inter.variable} ${plex.variable} ${hand.variable}`}>
       <head>
-        <script
-          dangerouslySetInnerHTML={{
-            __html: `(function(){try{var s=localStorage.getItem('dtz-theme');var t=s==='light'||s==='dark'?s:(window.matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');document.documentElement.setAttribute('data-theme',t);}catch(e){}})();`,
-          }}
-        />
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(ORGANIZATION_SCHEMA) }}
@@ -148,16 +153,18 @@ export default function RootLayout({
         />
       </head>
       <body>
-        <CustomCursor />
-        <Loader />
+        <SmoothScroll />
+        <Intro />
+        <ScrollProgress />
+        <Cursor />
+        <PageTransition />
+        <Burst />
+        <AutoReveal />
         <Navbar />
-        <div className="min-h-screen selection:bg-acid-cyan/30 selection:text-acid-cyan">
-          <main>{children}</main>
-        </div>
+        <main>{children}</main>
         <Footer />
         <DevBot />
         <WhatsAppButton />
-        <BackToTop />
       </body>
     </html>
   );

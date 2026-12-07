@@ -1,0 +1,64 @@
+{
+  "aiReceptionist": {
+    "setupLow": 1000,
+    "setupHigh": 3000,
+    "monthlyLow": 250,
+    "monthlyHigh": 1200,
+    "currency": "USD"
+  },
+  "note": "Public range only. lib/ai-receptionist-data.ts also has INTERNAL_TIERS (DevBot-only, never public); deliberately NOT exported here — read that file directly if you need it.",
+  "services": [
+    {
+      "slug": "web-development",
+      "title": "Web Development",
+      "minPrice": "150",
+      "maxPrice": "5000",
+      "currency": "USD"
+    },
+    {
+      "slug": "mobile-desktop",
+      "title": "Mobile & Desktop App Development",
+      "minPrice": "300",
+      "maxPrice": "4000",
+      "currency": "USD"
+    },
+    {
+      "slug": "ai-automation",
+      "title": "AI & Automation",
+      "minPrice": "500",
+      "maxPrice": "8000",
+      "currency": "USD"
+    },
+    {
+      "slug": "apis-integrations",
+      "title": "APIs & Integrations",
+      "minPrice": "200",
+      "maxPrice": "3000",
+      "currency": "USD"
+    },
+    {
+      "slug": "cloud-devops",
+      "title": "Cloud & DevOps",
+      "minPrice": "300",
+      "maxPrice": "4000",
+      "currency": "USD"
+    },
+    {
+      "slug": "maintenance",
+      "title": "Maintenance & Support",
+      "minPrice": "100",
+      "maxPrice": "1000",
+      "currency": "USD"
+    }
+  ],
+  "homeFaqPricingAnswers": [
+    {
+      "q": "How much does custom web development cost from Devtimize?",
+      "a": "Web development projects typically cost $150–$5,000, depending on scope. A simple site starts around $150. A custom portal, dashboard, or e-commerce platform is usually $1,500–$5,000."
+    },
+    {
+      "q": "How much does the AI Receptionist system cost?",
+      "a": "Systems typically range from $1,000-3,000 setup and $250-1200/month depending on scope — call volume, number of locations, and integrations. Book a call for your exact quote."
+    }
+  ]
+}

@@ -8,7 +8,7 @@ import { trackCTAClick } from '../utils/analytics';
 export const WhatsAppButton = () => {
   return (
     <motion.a
-      href="https://wa.me/923016672356"
+      href="https://wa.me/923104745649"
       target="_blank"
       rel="noopener noreferrer"
       onClick={() => trackCTAClick('WhatsApp', 'floating_button')}

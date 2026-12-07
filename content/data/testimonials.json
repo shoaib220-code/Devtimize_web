@@ -1,0 +1,29 @@
+{
+  "note": "Copied verbatim from components/Testimonials.tsx. Confirm these are real, attributable client quotes before reusing.",
+  "items": [
+    {
+      "stars": 5,
+      "text": "This was a big challenge for us... the team was so dedicated they delivered on time and gave free updates.",
+      "name": "Abdullah & team",
+      "sub": "BGNU · Event Push App"
+    },
+    {
+      "stars": 5,
+      "text": "Amazing team! Delivered on time and exceeded expectations. Highly professional and easy to communicate with.",
+      "name": "Riasat Ali",
+      "sub": "Job Person · Web Solution"
+    },
+    {
+      "stars": 5,
+      "text": "Went beyond expectations at a low budget. They really care about the success of the project.",
+      "name": "Saif Ur Rahman",
+      "sub": "Univ. of Gujrat · Portal Project"
+    },
+    {
+      "stars": 5,
+      "text": "Changed the way we work... Highly recommended for anyone looking for serious software development.",
+      "name": "Nadeem",
+      "sub": "IT Care · System Automation"
+    }
+  ]
+}

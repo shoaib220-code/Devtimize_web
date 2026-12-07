@@ -1,0 +1,672 @@
+{
+  "home": [
+    {
+      "q": "How much does custom web development cost from Devtimize?",
+      "a": "Web development projects typically cost $150–$5,000, depending on scope. A simple site starts around $150. A custom portal, dashboard, or e-commerce platform is usually $1,500–$5,000."
+    },
+    {
+      "q": "Does Devtimize work with clients outside Pakistan?",
+      "a": "Yes. Devtimize is based in Pakistan and works with clients in the United States, United Kingdom, Canada, Europe, Australia, and Kuwait. All communication happens over email, WhatsApp, and video calls."
+    },
+    {
+      "q": "How much does the AI Receptionist system cost?",
+      "a": "Systems typically range from $1,000-3,000 setup and $250-1200/month depending on scope — call volume, number of locations, and integrations. Book a call for your exact quote."
+    }
+  ],
+  "services": [
+    {
+      "q": "How much does custom web development cost from Devtimize?",
+      "a": "Web development projects typically cost $150–$5,000, depending on scope. A simple site starts around $150. A custom portal, dashboard, or e-commerce platform is usually $1,500–$5,000."
+    },
+    {
+      "q": "Does Devtimize work with clients outside Pakistan?",
+      "a": "Yes. Devtimize is based in Pakistan and works with clients in the United States, United Kingdom, Canada, Europe, Australia, and Kuwait. All communication happens over email, WhatsApp, and video calls."
+    },
+    {
+      "q": "How long does a typical project take?",
+      "a": "Simple websites are usually delivered in 1–3 weeks. Web or mobile apps take 3–8 weeks. AI systems and custom integrations vary based on complexity — we give a specific timeline after the discovery call."
+    },
+    {
+      "q": "Do you offer ongoing support after launch?",
+      "a": "Yes. Our Maintenance & Support service covers bug fixes, security updates, and feature iterations, starting at $100/month with monthly retainers available."
+    }
+  ],
+  "aiReceptionist": [
+    {
+      "q": "Does it sound like a robot?",
+      "a": "No. Our AI uses natural conversational speech that is warm, professional, and indistinguishable from a real receptionist in most cases."
+    },
+    {
+      "q": "What happens for complex questions?",
+      "a": "The AI handles common questions automatically. For anything complex, it takes a detailed message and notifies you immediately."
+    },
+    {
+      "q": "How long does setup take?",
+      "a": "Most businesses are live within 48 hours. We handle the entire setup — you just forward calls."
+    },
+    {
+      "q": "Can I see a transcript of every call?",
+      "a": "Yes. Every call is transcribed and sent to you with a summary and any action items."
+    },
+    {
+      "q": "Does it work for my type of business?",
+      "a": "If your business takes phone enquiries or appointment bookings, it works. We've set it up for HVAC, dental, legal, medspa, roofing, restaurants, and more."
+    },
+    {
+      "q": "Can I cancel if it's not working for us?",
+      "a": "Yes. It's month-to-month with no long-term lock-in — you can cancel anytime."
+    },
+    {
+      "q": "How much does it cost?",
+      "a": "Systems typically range from $1,000-3,000 setup and $250-1,200/month depending on scope — call volume, number of locations, and integrations. Book a call and we'll confirm your exact quote based on your situation."
+    }
+  ],
+  "industries": {
+    "dentist-websites": [
+      {
+        "q": "Can my dental website connect to my practice-management software?",
+        "a": "Often, but it depends on the vendor. Some systems offer an embeddable booking widget or a partner API; others do not. We confirm what is possible with your vendor before quoting."
+      },
+      {
+        "q": "Do you integrate with Dentally, Exact or Pearl?",
+        "a": "We work through the booking tools and partner access each vendor provides. We will tell you honestly what is available for your system rather than promise a sync it cannot support."
+      },
+      {
+        "q": "How long does a dental website take?",
+        "a": "Typically one to four weeks, depending on how many treatment pages and which booking integration you need."
+      },
+      {
+        "q": "Will it help me rank for “dentist near me”?",
+        "a": "It is built for it — treatment and location pages, structured data and speed — but rankings depend on competition and take time. See our [SEO case study](/blog/parker-electrical-solutions-seo-case-study) for a local-business example."
+      },
+      {
+        "q": "Is the site compliant with data-protection rules?",
+        "a": "We design forms and consent wording with UK GDPR in mind, but compliance is your responsibility as the data controller; have your compliance lead review the final wording."
+      },
+      {
+        "q": "Can the site take bookings in Arabic and English?",
+        "a": "Yes — bilingual sites with right-to-left layouts can be built for Kuwait practices."
+      }
+    ],
+    "lawyer-websites": [
+      {
+        "q": "How many practice-area pages should a law firm website have?",
+        "a": "One for each area you want to win work in, because each page can target its own search terms. We usually recommend starting with your three to six most profitable areas and expanding."
+      },
+      {
+        "q": "Can the website take confidential enquiries?",
+        "a": "Yes. We build short intake forms with clear wording and routing, and encourage visitors not to include sensitive detail in a first message. Your compliance lead should approve the final wording."
+      },
+      {
+        "q": "Can you handle regulatory disclosures?",
+        "a": "We build the footer and page sections for regulatory status, complaints and pricing information. The content itself must come from and be approved by your firm."
+      },
+      {
+        "q": "Will the site help me rank for my practice areas?",
+        "a": "It is built for it, but rankings depend on competition and time. We target specific practice-area and location searches and set up Search Console so you can track progress."
+      },
+      {
+        "q": "Can you add a receptionist for calls?",
+        "a": "Yes — our [AI receptionist](/ai-receptionist) answers calls, triages urgent matters and books consultations."
+      }
+    ],
+    "real-estate-websites": [
+      {
+        "q": "Can my website show my listings automatically?",
+        "a": "Often, if your CRM or property software provides a feed or API. If not, we build a simple admin so staff can add listings. We confirm which applies before quoting."
+      },
+      {
+        "q": "Will each property have its own page?",
+        "a": "Yes — each listing gets its own indexable page so it can be found directly on Google."
+      },
+      {
+        "q": "Can the site be in Arabic and English?",
+        "a": "Yes. We build bilingual sites with right-to-left layouts for Kuwait agencies."
+      },
+      {
+        "q": "Why have a website if I list on the portals?",
+        "a": "Portals own the customer relationship. Your own site builds your brand, captures valuation and landlord leads the portals do not send you, and lets buyers contact you directly."
+      },
+      {
+        "q": "Can WhatsApp enquiries be built in?",
+        "a": "Yes, with click-to-chat buttons carrying the property details in the message."
+      }
+    ],
+    "restaurant-websites": [
+      {
+        "q": "Should my menu be a PDF?",
+        "a": "No. A PDF menu is slow on phones and does not rank. A proper web menu loads instantly, is searchable and is easy to update."
+      },
+      {
+        "q": "Can the site take table bookings?",
+        "a": "Yes — through an embedded reservation tool or a booking form that alerts your team. We choose the route that fits how you run the floor."
+      },
+      {
+        "q": "Can I take online orders?",
+        "a": "Yes. We can build ordering into the site or link clearly to the platforms you already use. We recommend the option that suits your order volume and fees."
+      },
+      {
+        "q": "Will it help me show up for “restaurant near me”?",
+        "a": "Yes — accurate details, local pages and structured data all help, though rankings depend on competition and take time."
+      },
+      {
+        "q": "Can the site be bilingual?",
+        "a": "Yes — for example English and Arabic with right-to-left layouts."
+      }
+    ],
+    "hvac-websites": [
+      {
+        "q": "What pages does an HVAC contractor’s website need?",
+        "a": "Service pages (installation, repair, servicing), a page for each area covered, a quote or booking form, credentials and reviews, and an emergency contact route."
+      },
+      {
+        "q": "Can customers request a quote from their phone?",
+        "a": "Yes — a short mobile-friendly form captures system type, fault and location so you can respond quickly."
+      },
+      {
+        "q": "Will the site help me rank in nearby towns?",
+        "a": "Service-area pages are designed for exactly that, though rankings depend on competition and take time."
+      },
+      {
+        "q": "Can you connect the form to my scheduling software?",
+        "a": "Where the software offers an embed or API, yes. Otherwise leads arrive by email and WhatsApp in a structured format. We confirm before quoting."
+      },
+      {
+        "q": "Can missed calls be handled automatically?",
+        "a": "Yes — our [AI receptionist](/ai-receptionist) answers calls, flags emergencies and books visits."
+      }
+    ],
+    "plumber-websites": [
+      {
+        "q": "How can my website help me get emergency calls?",
+        "a": "By putting a tap-to-call button at the top of every page, showing your coverage clearly and loading instantly on a phone."
+      },
+      {
+        "q": "Do I need a page for every town I cover?",
+        "a": "A page for each area you genuinely serve helps you rank in those areas. We write each with local detail so they are not duplicate copy."
+      },
+      {
+        "q": "Can customers send photos of the problem?",
+        "a": "Yes — an optional photo upload on the quote form helps you quote accurately."
+      },
+      {
+        "q": "Will it help me rank above bigger competitors?",
+        "a": "Local trades can compete well with strong local pages, speed and reviews, as our [case study](/blog/parker-electrical-solutions-seo-case-study) shows, but rankings take time."
+      },
+      {
+        "q": "Can missed calls be answered automatically?",
+        "a": "Yes — our [AI receptionist](/ai-receptionist) answers, takes details and books visits."
+      }
+    ],
+    "roofing-websites": [
+      {
+        "q": "What should a roofing website show?",
+        "a": "Real completed jobs with before-and-after photos, services by roof type, your areas, accreditations, insurance, reviews and an easy quote route."
+      },
+      {
+        "q": "Can customers send photos for a quote?",
+        "a": "Yes — a photo upload on the quote form lets you give a more informed first response."
+      },
+      {
+        "q": "Can I rank for storm damage searches?",
+        "a": "A dedicated emergency repair page, local detail and fast loading help, though rankings depend on competition and take time."
+      },
+      {
+        "q": "Do I need pages for different roof types?",
+        "a": "Yes — flat, tiled, slate and guttering searches are different, and each page can rank for its own terms."
+      },
+      {
+        "q": "Can calls be handled while my team is on site?",
+        "a": "Yes — our [AI receptionist](/ai-receptionist) answers, takes details and books surveys."
+      }
+    ],
+    "medspa-websites": [
+      {
+        "q": "How many treatment pages should I have?",
+        "a": "One for each treatment you want to be known for. Start with your most popular and most profitable and add more over time."
+      },
+      {
+        "q": "Can clients book consultations online?",
+        "a": "Yes — through an embedded booking tool or a request form routed to your team. We confirm what your booking platform supports before quoting."
+      },
+      {
+        "q": "Can you show before-and-after photos?",
+        "a": "Yes, with client consent and in line with the advertising rules that apply to your clinic. Your compliance adviser should approve the images and claims."
+      },
+      {
+        "q": "Will the site look premium on mobile?",
+        "a": "Yes. We design mobile-first so the site feels polished and loads quickly on a phone."
+      },
+      {
+        "q": "Can you answer enquiry calls out of hours?",
+        "a": "Yes — with our [AI receptionist](/ai-receptionist)."
+      }
+    ]
+  },
+  "landingPages": {
+    "ai-receptionist-dental-clinics-kuwait": [
+      {
+        "q": "Does it sound robotic?",
+        "a": "No — it uses natural conversational speech that is warm and professional, indistinguishable from a real receptionist in most cases."
+      },
+      {
+        "q": "What if it books the wrong appointment?",
+        "a": "It's configured with your actual services and calendar rules before going live, and every booking is confirmed by SMS/email so you can catch and fix anything before the patient arrives."
+      },
+      {
+        "q": "Does it handle Arabic-speaking callers?",
+        "a": "Yes — our AI receptionist handles Arabic-speaking callers, not just English. It's built to serve Kuwait's bilingual market from day one."
+      },
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes — it's month-to-month with no long-term lock-in."
+      },
+      {
+        "q": "How is this different from a regular answering service?",
+        "a": "A human answering service just takes messages. This books directly into your calendar and can answer real questions about your services — a message-taker can't do that."
+      }
+    ],
+    "ai-receptionist-law-firms-kuwait": [
+      {
+        "q": "Does it maintain confidentiality on sensitive calls?",
+        "a": "Yes — it takes a detailed, confidential message and notifies you immediately for anything sensitive or complex."
+      },
+      {
+        "q": "Can it distinguish urgent matters?",
+        "a": "Yes — urgent calls are escalated to your mobile instantly rather than waiting in a queue."
+      },
+      {
+        "q": "Does it handle Arabic-speaking callers?",
+        "a": "Yes — it answers and converses in Arabic as well as English, so no caller gets stuck with a language barrier."
+      },
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes — it's month-to-month with no long-term lock-in."
+      },
+      {
+        "q": "Does it work for solo practitioners or only larger firms?",
+        "a": "Both — the same system scales from a solo practice to a multi-partner firm."
+      }
+    ],
+    "ai-receptionist-real-estate-kuwait": [
+      {
+        "q": "Can it discuss specific property details?",
+        "a": "It captures interest and books a callback with an agent for full details — it is not a full listings database."
+      },
+      {
+        "q": "Does it work for a solo agent or only agencies?",
+        "a": "Both — it scales from a single agent to a full agency."
+      },
+      {
+        "q": "Does it handle Arabic-speaking callers?",
+        "a": "Yes — Arabic-speaking buyers and sellers get the same natural conversation as English speakers, not a translated fallback."
+      },
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes — it's month-to-month with no long-term lock-in."
+      },
+      {
+        "q": "How fast is setup?",
+        "a": "Most businesses are live within 48 hours."
+      }
+    ],
+    "ai-receptionist-dental-clinics-uk": [
+      {
+        "q": "Does it sound robotic?",
+        "a": "No — it uses natural conversational speech, warm and professional."
+      },
+      {
+        "q": "What if it mis-books an appointment?",
+        "a": "Every booking is confirmed by SMS/email so you can catch and fix anything before the patient arrives."
+      },
+      {
+        "q": "Can I see every call transcript?",
+        "a": "Yes — every call is transcribed and sent to you with a summary and any action items."
+      },
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes — it's month-to-month with no long-term lock-in."
+      },
+      {
+        "q": "Does it integrate with our existing booking system?",
+        "a": "Integrations are scoped and confirmed on the call based on what you already use — not every integration is guaranteed off-the-shelf."
+      }
+    ],
+    "ai-receptionist-law-firms-uk": [
+      {
+        "q": "What is a virtual receptionist for lawyers?",
+        "a": "A service that answers your firm’s calls without a person at the front desk. Ours uses AI to hold a natural conversation, collect intake details, triage urgency and book consultations into your calendar, then sends you a transcript and summary."
+      },
+      {
+        "q": "Does the AI give legal advice?",
+        "a": "No. It is configured to capture the enquiry and pass it to your team, not to advise. Professional responsibility stays with your solicitors."
+      },
+      {
+        "q": "Is it suitable for a UK law firm regulated by the SRA?",
+        "a": "It can be used alongside your existing compliance arrangements, but you should check the position with your COLP or compliance officer. Key points are confidentiality, UK GDPR (you remain data controller, with a data processing agreement) and telling callers how their information is used."
+      },
+      {
+        "q": "Can it handle urgent matters?",
+        "a": "Yes. Urgent calls — for example an arrest or an imminent hearing — are escalated to your mobile or on-call solicitor immediately rather than waiting in a queue."
+      },
+      {
+        "q": "Does it do conflict checks?",
+        "a": "It collects the names and details your team needs to run a conflict check, but it does not run the check itself. Your firm decides whether to accept instructions."
+      },
+      {
+        "q": "How is it different from an answering service?",
+        "a": "A human answering service typically takes a message and bills per minute or per call. This answers instantly, asks structured intake questions, books the consultation directly and costs a predictable monthly amount."
+      },
+      {
+        "q": "Can I cancel anytime?",
+        "a": "Yes — it is month-to-month with no long-term lock-in."
+      },
+      {
+        "q": "Does it work for solo practitioners as well as larger firms?",
+        "a": "Yes. The same system scales from a solo practice to a multi-partner firm."
+      }
+    ],
+    "seo-services-kuwait": [
+      {
+        "q": "How much do SEO services in Kuwait cost?",
+        "a": "It depends on the size of your site and what is wrong with it. A one-off technical fix is a small project; ongoing SEO is a monthly retainer. We do the audit for free, then send a written scope and price. For context, our simplest web projects start from about KD 45."
+      },
+      {
+        "q": "How long does SEO take to work in Kuwait?",
+        "a": "Technical fixes are usually re-crawled and re-indexed within a few weeks. Ranking improvements for competitive keywords commonly take two to six months, and longer in crowded markets. Anyone promising page-one results in days is not being honest."
+      },
+      {
+        "q": "Do you do Arabic SEO?",
+        "a": "Yes. We research keywords in Arabic and English, and where an Arabic page is worth having we build it properly with right-to-left layout and translated copy. We will tell you honestly which pages need it."
+      },
+      {
+        "q": "Is SEO better than Google Ads for my business?",
+        "a": "They do different jobs. Ads bring traffic immediately but stop when you stop paying; SEO takes longer but compounds. Many Kuwait businesses use ads for quick leads while SEO builds in the background. We can advise on the mix after seeing your site."
+      },
+      {
+        "q": "Can you guarantee a first-page ranking?",
+        "a": "No, and no honest SEO provider can. We guarantee the work — a clear diagnosis, verified fixes and regular reporting — and we show the results in Search Console. Our Parker Electrical Solutions case study shows what is achievable."
+      },
+      {
+        "q": "Do I need a new website to do SEO?",
+        "a": "Not always. Many sites can be fixed in place. If the site is slow, built on a rigid template or cannot be edited, a rebuild may be cheaper than patching — we will tell you which applies. See [website development in Kuwait](/web-development-kuwait)."
+      },
+      {
+        "q": "My traffic dropped or pages vanished from Google. Can you help?",
+        "a": "Yes — that is what our [SEO troubleshooting service](/seo-troubleshooting) is for: indexing problems, redirect and canonical errors, penalties and Search Console warnings."
+      }
+    ],
+    "seo-services-uk": [
+      {
+        "q": "How much does SEO cost for a UK small business?",
+        "a": "It depends on the size of the site and what is wrong. A one-off technical fix is a small project; ongoing SEO is a monthly retainer. We audit for free and send a written scope and price. Our simplest web builds start from about £100."
+      },
+      {
+        "q": "How long does SEO take to work?",
+        "a": "Technical fixes are usually re-crawled and re-indexed within a few weeks. Ranking gains for competitive keywords commonly take two to six months, longer in crowded markets."
+      },
+      {
+        "q": "Can you guarantee a number one ranking on Google?",
+        "a": "No — and no honest SEO provider can. We guarantee clear diagnosis, verifiable fixes and honest reporting. Our Parker Electrical Solutions case study shows what is possible."
+      },
+      {
+        "q": "What is actually broken on most small business sites?",
+        "a": "Commonly: duplicate URLs, a broken or missing sitemap, no structured data, slow or heavy images, and thin or duplicate content."
+      },
+      {
+        "q": "Do I need a retainer or can I just pay for a fix?",
+        "a": "Both are available. The initial audit and fixes are a one-time project; you decide separately whether you want ongoing SEO. Retainers are month-to-month."
+      },
+      {
+        "q": "Do you do local SEO for plumbers, electricians and other trades?",
+        "a": "Yes. Local SEO — town pages, consistent listings, structured data and reviews — is a core part of our work for trades. See our [Parker Electrical Solutions case study](/blog/parker-electrical-solutions-seo-case-study)."
+      },
+      {
+        "q": "Do you also work with businesses outside the UK?",
+        "a": "Yes — we also work with clients in Kuwait, the US, Canada, Europe and Australia. See our [SEO services in Kuwait](/seo-services-kuwait)."
+      }
+    ],
+    "web-development-kuwait": [
+      {
+        "q": "How much does website development cost in Kuwait?",
+        "a": "Our projects range from about KD 45 – KD 1,550 depending on scope. A simple business website sits at the lower end; a bilingual site, online store or customer portal costs more. You get a written scope and price before any work starts."
+      },
+      {
+        "q": "How long does it take to build a website?",
+        "a": "A simple site is usually delivered in one to three weeks. Larger portals, bilingual builds and e-commerce platforms take longer depending on scope — we give a timeline with the quote."
+      },
+      {
+        "q": "Can you build my website in Arabic and English?",
+        "a": "Yes. We build bilingual sites with right-to-left layouts, translated pages and a language switcher, and plan the SEO for both languages."
+      },
+      {
+        "q": "Will my website show up on Google?",
+        "a": "We build with search in mind — clean structure, fast pages, sitemap, schema and the right headings — and we submit the site to Google at launch. Rankings depend on competition and take time; see our [SEO services in Kuwait](/seo-services-kuwait) if you want active help."
+      },
+      {
+        "q": "Can customers contact me on WhatsApp from the site?",
+        "a": "Yes. We add WhatsApp click-to-chat buttons with a pre-filled message, alongside call and form options."
+      },
+      {
+        "q": "Do you build online stores and booking systems?",
+        "a": "Yes. We build e-commerce stores with payments and order management, and booking or appointment flows. Specific payment gateways and integrations are confirmed on the discovery call."
+      },
+      {
+        "q": "What happens after the website launches?",
+        "a": "We fix issues and handle updates. If you want a regular arrangement, monthly [maintenance and support](/services/maintenance) is available."
+      },
+      {
+        "q": "Do I own the website and the code?",
+        "a": "Ownership, hosting and handover details are agreed in writing in the project scope before any work starts, so there are no surprises."
+      }
+    ],
+    "web-development-uk": [
+      {
+        "q": "How much does a website cost for a UK small business?",
+        "a": "Our web projects run from about £100 – £3,950 depending on scope. A straightforward business website sits at the lower end; online stores, portals and bespoke features cost more. You receive an exact written quote before work begins."
+      },
+      {
+        "q": "How long does it take to build a website?",
+        "a": "A simple site is usually delivered in one to three weeks. Larger portals and e-commerce platforms take longer depending on scope."
+      },
+      {
+        "q": "Will my new website rank on Google?",
+        "a": "We build with search in mind and submit the site to Google at launch, but rankings depend on competition and take time. For active help see our [SEO services for UK small businesses](/seo-services-uk)."
+      },
+      {
+        "q": "Can you redesign my existing website without losing my rankings?",
+        "a": "Yes. We map old URLs to new ones with permanent redirects and keep the content that already performs, so a rebuild improves rather than resets your search visibility."
+      },
+      {
+        "q": "Do you build online booking and e-commerce?",
+        "a": "Yes — booking flows and online stores with payments. Specific integrations and payment providers are confirmed on the discovery call."
+      },
+      {
+        "q": "What happens if I need changes after launch?",
+        "a": "Our [maintenance and support](/services/maintenance) service covers updates, bug fixes and new features, with monthly plans available."
+      },
+      {
+        "q": "Can you build the site around my existing branding?",
+        "a": "Yes. We build around your logo, colours and tone rather than forcing a generic template."
+      }
+    ],
+    "ai-automation-services": [
+      {
+        "q": "What's the difference between a chatbot and RAG?",
+        "a": "A basic chatbot follows scripted rules. RAG lets the AI \"read\" your own documents and data to give accurate, context-aware answers."
+      },
+      {
+        "q": "How long does a build take?",
+        "a": "Depends on complexity — a straightforward chatbot can take days; a custom RAG system or trading bot takes longer."
+      },
+      {
+        "q": "Do you work with our existing data and systems?",
+        "a": "Yes — we integrate with your existing documentation, databases, and APIs where possible."
+      },
+      {
+        "q": "Is this a one-time cost or ongoing?",
+        "a": "Build is typically a one-time project; ongoing monitoring or updates are available as a separate retainer if you want them."
+      },
+      {
+        "q": "What industries have you built this for?",
+        "a": "Trading, customer support, event apps, and internal business automation, among others."
+      }
+    ],
+    "seo-troubleshooting": [
+      {
+        "q": "What is an SEO troubleshooting service?",
+        "a": "It is a focused investigation into why a website is not performing in Google — pages not indexed, traffic dropped, errors in Search Console — followed by fixes or a precise fix list. It differs from ongoing SEO, which is continuous optimisation."
+      },
+      {
+        "q": "Why are my pages “Discovered – currently not indexed” or “Crawled – currently not indexed”?",
+        "a": "Usually because Google found the pages but judged them low priority: thin content, duplicate content, weak internal linking or a crawl budget problem on a young site. The fix depends on which applies, which is what the audit determines."
+      },
+      {
+        "q": "My traffic suddenly dropped. Can you find out why?",
+        "a": "Yes. We compare Search Console data before and after the drop and check for technical breaks — a deploy, robots.txt or noindex change, redirect or canonical errors — as well as content and algorithm causes."
+      },
+      {
+        "q": "How long until Google reflects the fixes?",
+        "a": "Technical fixes are usually re-crawled and re-indexed within one to two weeks after you request validation. Ranking recovery depends on the cause and can take longer."
+      },
+      {
+        "q": "Do you need access to my Google Search Console?",
+        "a": "It helps a great deal. Read-only access is enough for the diagnosis; if you want us to make changes to the site, we also need access to the code or CMS."
+      },
+      {
+        "q": "Do you fix the problems or just report them?",
+        "a": "Both options are available. We are web developers as well as SEOs, so we can implement fixes directly, or hand your developer an exact list."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "The health check is free. Fixes are quoted as a one-off project after the diagnosis, with a written scope and price before work starts."
+      },
+      {
+        "q": "Can you guarantee my rankings will recover?",
+        "a": "No honest provider can guarantee rankings. We guarantee a clear diagnosis, verified fixes and honest reporting of the results."
+      }
+    ]
+  },
+  "services_by_slug": {
+    "web-development": [
+      {
+        "q": "How long does a website take to build?",
+        "a": "A simple site is usually delivered in one to three weeks. Larger portals and e-commerce builds take longer depending on scope; you get a timeline with your quote."
+      },
+      {
+        "q": "Will you make my site rank on Google?",
+        "a": "We build it so search engines can crawl and understand it — sitemap, canonicals, schema, speed. Rankings depend on competition and content and take time. See our [SEO services](/seo-services-uk) for active help."
+      },
+      {
+        "q": "Do you build in WordPress?",
+        "a": "Our main stacks are Next.js, React, Laravel, Flask and .NET Core. Tell us what you need and we will recommend the right tool."
+      },
+      {
+        "q": "Can you redesign my existing website?",
+        "a": "Yes. We keep content that performs and redirect old URLs to new ones so a redesign does not reset your search visibility."
+      },
+      {
+        "q": "Do I need a maintenance plan?",
+        "a": "It is optional. Monthly [maintenance and support](/services/maintenance) covers updates, fixes and monitoring if you want a regular arrangement."
+      }
+    ],
+    "mobile-desktop": [
+      {
+        "q": "Can one app work on both iPhone and Android?",
+        "a": "Yes. With Flutter we build a single codebase that runs on both, with native-feeling performance."
+      },
+      {
+        "q": "Do you build Windows desktop software?",
+        "a": "Yes — WPF and C# for business software, and Python (Tkinter, pywebview) for lighter tools. See our [inventory and billing system](/projects/inventory-billing)."
+      },
+      {
+        "q": "Can the app work offline?",
+        "a": "Yes, where the project needs it. Local storage such as SQLite lets apps work without internet and sync later."
+      },
+      {
+        "q": "Do you publish the app to the App Store and Google Play?",
+        "a": "Yes, we manage the submission and release process as part of deployment."
+      },
+      {
+        "q": "How much does an app cost?",
+        "a": "Typically $300–$4,000 depending on scope. You receive a written scope and price before work starts."
+      }
+    ],
+    "ai-automation": [
+      {
+        "q": "Is this real AI or just a script?",
+        "a": "It uses large language models and, where appropriate, machine-learning models. We are open about what is AI, what is rules and what is ordinary code, and we only use AI where it helps."
+      },
+      {
+        "q": "Will a chatbot make things up?",
+        "a": "Grounding the model in your own content (RAG) and adding fallbacks greatly reduces wrong answers. We test with real questions before launch and keep refining afterwards."
+      },
+      {
+        "q": "Can the AI receptionist speak Arabic?",
+        "a": "Yes — it handles Arabic and English callers. See the [Kuwait dental clinic page](/ai-receptionist-dental-clinics-kuwait)."
+      },
+      {
+        "q": "What does an AI project cost?",
+        "a": "Typically $500–$8,000 depending on scope; the AI receptionist is a setup plus monthly fee. You get a written quote first."
+      },
+      {
+        "q": "Do you build trading bots?",
+        "a": "Yes — with backtesting and live execution. Trading carries financial risk and no bot guarantees profit; we build and test the software, not investment advice."
+      }
+    ],
+    "apis-integrations": [
+      {
+        "q": "Can you integrate Stripe or another payment provider?",
+        "a": "Yes. We build checkout, subscription and webhook handling, and confirm the exact provider and flow on the discovery call."
+      },
+      {
+        "q": "Can you connect my existing software to a website or app?",
+        "a": "Usually yes — through an API or a bridge layer, even for older systems. We review the system first and tell you what is feasible."
+      },
+      {
+        "q": "Do you document the APIs you build?",
+        "a": "Yes. Clear documentation is part of the delivery so your team and partners can use it."
+      },
+      {
+        "q": "How much does an integration cost?",
+        "a": "Typically $200–$3,000 depending on scope. You receive a written quote first."
+      }
+    ],
+    "cloud-devops": [
+      {
+        "q": "Do you work with AWS, GCP and Azure?",
+        "a": "Yes — we set up and manage environments on all three, and also deploy to platforms like Vercel."
+      },
+      {
+        "q": "What is CI/CD?",
+        "a": "Continuous integration and deployment: every code change is automatically tested and, if it passes, deployed — which makes releases faster and safer."
+      },
+      {
+        "q": "Can you reduce my cloud bill?",
+        "a": "Often. We review resource sizing, unused services and architecture, then optimise."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Typically $300–$4,000 depending on scope. You get a written quote first."
+      }
+    ],
+    "maintenance": [
+      {
+        "q": "Do I need a maintenance plan?",
+        "a": "It is optional but sensible for any business-critical site or app: unpatched software is the most common cause of security problems and unexpected breakage."
+      },
+      {
+        "q": "Can you maintain a site you did not build?",
+        "a": "Usually yes — we review the code and hosting first and tell you what is realistic."
+      },
+      {
+        "q": "Is it a long-term contract?",
+        "a": "No. Plans are month-to-month."
+      },
+      {
+        "q": "How much does it cost?",
+        "a": "Typically $100–$1,000 per month depending on scope."
+      }
+    ]
+  }
+}

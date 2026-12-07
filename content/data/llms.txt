@@ -1,0 +1,52 @@
+# Devtimize
+> A product engineering studio building web apps, mobile apps,
+> desktop software, AI chatbots, trading bots, and automation tools.
+> Founded in 2024 by Shoaib Liaqat, a CS graduate from Pakistan serving
+> clients in the United States, United Kingdom, Canada, Europe,
+> Australia, and Kuwait.
+
+## Contact
+- Email: devtimize@gmail.com
+- Shoaib: +923104745649
+- Website: https://www.devtimize.com
+- Instagram: https://www.instagram.com/devtimize/
+- Facebook: https://www.facebook.com/p/Devtimize-61579934221770/
+
+## Services
+- Web Development (https://www.devtimize.com/services/web-development): React, MERN, Laravel, Flask, ASP.NET Core, .NET — $150–$5,000
+- Mobile & Desktop (https://www.devtimize.com/services/mobile-desktop): Flutter (iOS/Android), WPF, Tkinter — $300–$4,000
+- AI & Automation (https://www.devtimize.com/services/ai-automation): Python chatbots, RAG systems, trading bots, TensorFlow, LangChain — $500–$8,000
+- APIs & Integrations (https://www.devtimize.com/services/apis-integrations): REST APIs, Stripe, OneSignal, third-party services — $200–$3,000
+- Cloud & DevOps (https://www.devtimize.com/services/cloud-devops): AWS, Docker, CI/CD pipelines, Vercel — $300–$4,000
+- Maintenance & Support (https://www.devtimize.com/services/maintenance): ongoing updates, retainers, bug fixes — $100–$1,000/mo
+
+## AI Receptionist (https://www.devtimize.com/ai-receptionist)
+24/7 AI phone answering and appointment booking for local businesses (HVAC, dentists, lawyers, medspas, roofing, plumbers, restaurants, real estate). Available for businesses in the US, UK, Canada, Europe, Australia, and Kuwait. Setup within 48 hours.
+Pricing: systems typically range from $1,000-3,000 setup and $250-1,200/month depending on scope (call volume, number of locations, integrations). No fixed public tiers — book a call for an exact quote.
+
+## Key Projects Delivered
+- Trading Bot (Backtest + Live): Python algorithmic trading with real-time execution
+- Chatbot & RAG Assistant: LangChain-based Q&A system with custom knowledge base
+- Event Push App: Flutter mobile app with OneSignal push notifications
+- Emotion Detector: Desktop app with CNN-based facial emotion recognition
+- Vendor Shipment Portal: ASP.NET MVC web portal for logistics management
+- Inventory & Billing System: WPF + SQLite desktop software
+- Restaurant Website: Full-featured restaurant web presence
+- E-Commerce Website: MERN-based online store with payments
+
+## Founder
+- Shoaib Liaqat | BSCS, Baba Guru Nanak University — Founder & CEO
+  Specializes in Flutter, React, MERN, Flask, .NET, cloud deployments
+
+## Client Testimonials
+- 5/5 stars from Abdullah (BGNU) — event app delivered on time with free updates
+- 5/5 stars from Riasat Ali — exceeded expectations
+- 5/5 stars from Saif Ur Rahman (University of Gujrat) — beyond expectations at low budget
+- 5/5 stars from Nadeem (IT Care) — changed the way their team works
+
+## Pricing
+- Simple sites: from $150
+- Web/mobile apps: $500–$2,500
+- AI systems & bots: $2,000+
+- AI Receptionist: $1,000-3,000 setup, $250-1,200/month depending on scope — book a call for an exact quote
+- Free custom quote: devtimize@gmail.com

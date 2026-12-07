@@ -1,0 +1,396 @@
+{
+  "brand": {
+    "name": "Devtimize",
+    "tagline": "Product engineering studio",
+    "legalOrFounder": "Shoaib Liaqat",
+    "founded": "2024",
+    "siteUrl": "https://www.devtimize.com",
+    "logo": "Text wordmark \"Devtimize\" (gradient text) — no logo image file",
+    "logoUrlInSchema": "https://www.devtimize.com/favicon.ico"
+  },
+  "favicon": "assets/public/favicon.ico",
+  "designTokens": {
+    "fonts": {
+      "display": "Satoshi (fontshare CDN @import)",
+      "body": "Satoshi",
+      "mono": "IBM Plex Mono (Google Fonts @import)"
+    },
+    "dark": {
+      "bg-base": "#080c14",
+      "bg-page": "#0c1220",
+      "bg-surface": "#101828",
+      "bg-raised": "#162035",
+      "bg-stroke": "#1d2d47",
+      "acid-cyan": "#00e8ff",
+      "royal-violet": "#7c3aed",
+      "ember": "#ff4d1c",
+      "jade": "#00d68f",
+      "gold": "#f5a623",
+      "text-primary": "#eff6ff",
+      "text-secondary": "#64748b",
+      "text-muted": "#2d4065",
+      "ink": "#080c14"
+    },
+    "light": {
+      "bg-base": "#e8ecf3",
+      "bg-page": "#f7f9fc",
+      "bg-surface": "#ffffff",
+      "bg-raised": "#eef1f7",
+      "bg-stroke": "#dbe1ec",
+      "acid-cyan": "#0092ab",
+      "royal-violet": "#7c3aed",
+      "ember": "#d6440f",
+      "jade": "#00916a",
+      "gold": "#a3690a",
+      "text-primary": "#0e1420",
+      "text-secondary": "#4b5568",
+      "text-muted": "#98a1b4"
+    },
+    "themeToggle": "data-theme attr + localStorage \"dtz-theme\"; follows OS preference by default"
+  },
+  "navbar": {
+    "primary": [
+      {
+        "name": "Services",
+        "href": "/services"
+      },
+      {
+        "name": "Projects",
+        "href": "/projects"
+      },
+      {
+        "name": "Blog",
+        "href": "/blog"
+      },
+      {
+        "name": "Team",
+        "href": "/about#team"
+      },
+      {
+        "name": "Testimonials",
+        "href": "/testimonials"
+      },
+      {
+        "name": "About",
+        "href": "/about"
+      },
+      {
+        "name": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "industriesDropdown": [
+      {
+        "name": "HVAC",
+        "href": "/industries/hvac-websites"
+      },
+      {
+        "name": "Dentists",
+        "href": "/industries/dentist-websites"
+      },
+      {
+        "name": "Lawyers",
+        "href": "/industries/lawyer-websites"
+      },
+      {
+        "name": "Medspas",
+        "href": "/industries/medspa-websites"
+      },
+      {
+        "name": "Roofing",
+        "href": "/industries/roofing-websites"
+      },
+      {
+        "name": "Plumbers",
+        "href": "/industries/plumber-websites"
+      },
+      {
+        "name": "Restaurants",
+        "href": "/industries/restaurant-websites"
+      },
+      {
+        "name": "Real Estate",
+        "href": "/industries/real-estate-websites"
+      }
+    ],
+    "ctas": [
+      {
+        "text": "AI Receptionist",
+        "href": "/ai-receptionist"
+      },
+      {
+        "text": "Contact / Get a quote",
+        "href": "/contact"
+      }
+    ]
+  },
+  "footer": {
+    "groups": [
+      {
+        "heading": "Services",
+        "links": [
+          {
+            "text": "Web Development",
+            "href": "/services/web-development"
+          },
+          {
+            "text": "Mobile & Desktop",
+            "href": "/services/mobile-desktop"
+          },
+          {
+            "text": "AI & Automation",
+            "href": "/services/ai-automation"
+          },
+          {
+            "text": "APIs & Integrations",
+            "href": "/services/apis-integrations"
+          },
+          {
+            "text": "Cloud & DevOps",
+            "href": "/services/cloud-devops"
+          },
+          {
+            "text": "Maintenance",
+            "href": "/services/maintenance"
+          },
+          {
+            "text": "AI Receptionist",
+            "href": "/ai-receptionist"
+          }
+        ]
+      },
+      {
+        "heading": "Industries",
+        "links": [
+          {
+            "text": "HVAC",
+            "href": "/industries/hvac-websites"
+          },
+          {
+            "text": "Dentists",
+            "href": "/industries/dentist-websites"
+          },
+          {
+            "text": "Lawyers",
+            "href": "/industries/lawyer-websites"
+          },
+          {
+            "text": "Medspas",
+            "href": "/industries/medspa-websites"
+          },
+          {
+            "text": "Roofing",
+            "href": "/industries/roofing-websites"
+          },
+          {
+            "text": "Plumbers",
+            "href": "/industries/plumber-websites"
+          },
+          {
+            "text": "Restaurants",
+            "href": "/industries/restaurant-websites"
+          },
+          {
+            "text": "Real Estate",
+            "href": "/industries/real-estate-websites"
+          }
+        ]
+      },
+      {
+        "heading": "Locations",
+        "links": [
+          {
+            "text": "SEO Kuwait",
+            "href": "/seo-services-kuwait"
+          },
+          {
+            "text": "Web Development Kuwait",
+            "href": "/web-development-kuwait"
+          },
+          {
+            "text": "SEO UK",
+            "href": "/seo-services-uk"
+          },
+          {
+            "text": "Web Development UK",
+            "href": "/web-development-uk"
+          },
+          {
+            "text": "Law Firm Receptionist (UK)",
+            "href": "/ai-receptionist-law-firms-uk"
+          },
+          {
+            "text": "Law Firm Receptionist (Kuwait)",
+            "href": "/ai-receptionist-law-firms-kuwait"
+          },
+          {
+            "text": "Dental Clinics (Kuwait)",
+            "href": "/ai-receptionist-dental-clinics-kuwait"
+          },
+          {
+            "text": "Dental Clinics (UK)",
+            "href": "/ai-receptionist-dental-clinics-uk"
+          },
+          {
+            "text": "Real Estate (Kuwait)",
+            "href": "/ai-receptionist-real-estate-kuwait"
+          },
+          {
+            "text": "AI Automation",
+            "href": "/ai-automation-services"
+          },
+          {
+            "text": "SEO Troubleshooting",
+            "href": "/seo-troubleshooting"
+          }
+        ]
+      },
+      {
+        "heading": "Links",
+        "links": [
+          {
+            "text": "Projects",
+            "href": "/projects"
+          },
+          {
+            "text": "Blog",
+            "href": "/blog"
+          },
+          {
+            "text": "Testimonials",
+            "href": "/testimonials"
+          },
+          {
+            "text": "About",
+            "href": "/about"
+          },
+          {
+            "text": "Contact",
+            "href": "/contact"
+          }
+        ]
+      }
+    ],
+    "copyright": "© 2026 Devtimize. All rights reserved.",
+    "email": "devtimize@gmail.com"
+  },
+  "contact": {
+    "email": "devtimize@gmail.com",
+    "phone": "+923104745649",
+    "whatsapp": [
+      {
+        "number": "923104745649",
+        "where": "ALL placeholders: contact CTA and floating button (decided by Shoaib; the live floating button still has the old 923016672356)"
+      }
+    ],
+    "address": "None published (Pakistan-based, remote). Schema lists areaServed only.",
+    "social": {
+      "instagram": "https://www.instagram.com/devtimize/",
+      "facebook": "https://www.facebook.com/p/Devtimize-61579934221770/",
+      "linkedin_founder": "https://pk.linkedin.com/in/shoaib-liaqat-0755363a0"
+    },
+    "responseTime": "24h"
+  },
+  "forms": [
+    {
+      "name": "Quote request (Contact page)",
+      "fields": [
+        {
+          "name": "name",
+          "required": true
+        },
+        {
+          "name": "email",
+          "required": true
+        },
+        {
+          "name": "phone",
+          "label": "WhatsApp / Phone",
+          "required": false
+        },
+        {
+          "name": "projectType",
+          "type": "select",
+          "options": [
+            "Web App",
+            "Mobile App",
+            "Desktop Software",
+            "AI / Chatbot",
+            "Trading Bot",
+            "Other"
+          ]
+        },
+        {
+          "name": "description",
+          "label": "Project Description",
+          "required": true
+        },
+        {
+          "name": "selectedPackage",
+          "hidden": true,
+          "note": "set when arriving with a package selected"
+        },
+        {
+          "name": "website",
+          "hidden": true,
+          "note": "honeypot — must stay empty"
+        },
+        {
+          "name": "turnstileToken",
+          "hidden": true,
+          "note": "Cloudflare Turnstile token (only enforced when configured)"
+        }
+      ],
+      "submitsTo": "POST /api/email/send -> lib/send-lead-email.ts -> SMTP via nodemailer; notification to devtimize@gmail.com plus auto-reply to the submitter"
+    },
+    {
+      "name": "DevBot chat widget",
+      "submitsTo": "POST /api/chat -> Google Gemini generateContent (server-side key); can capture leads (trackChatbotLead)"
+    }
+  ],
+  "integrations": {
+    "analytics": {
+      "ga4": "G-PV0DEWF85F (gtag, afterInteractive)",
+      "gtm": null,
+      "metaPixel": null,
+      "customEvents": [
+        "cta_click",
+        "whatsapp_click",
+        "chatbot_open",
+        "chatbot_lead",
+        "form_submit",
+        "project_view",
+        "blog_engagement",
+        "service_view"
+      ]
+    },
+    "ads": "Google AdSense script, client ca-pub-7725996941805456 (layout head)",
+    "searchConsole": "public/google-site-verification.html (file verification: google080dab418e1f340b.html)",
+    "chatbot": "Custom DevBot (Gemini) — components/DevBot.tsx, VoicePanel.tsx, lib/knowledge-base.ts, app/api/chat/route.ts",
+    "antiSpam": "Cloudflare Turnstile (components/TurnstileWidget.tsx, lib/turnstile.ts)",
+    "booking": "No calendar/booking widget; WhatsApp \"book a 15-minute call\" link",
+    "ogImages": "Dynamic /api/og (next/og) via lib/og.ts",
+    "other": [
+      "components/MissedCallCalculator.tsx (interactive calculator on AI receptionist pages)",
+      "CustomCursor, Loader, BackToTop, ThemeToggle"
+    ]
+  },
+  "organizationSchema": "Defined in app/layout.tsx (ORGANIZATION_SCHEMA); present on every page — see pages/home.json jsonLd",
+  "envVariableNames": [
+    "GEMINI_API_KEY",
+    "NEXT_PUBLIC_SITE_URL",
+    "NEXT_PUBLIC_TURNSTILE_SITE_KEY",
+    "SMTP_FROM_EMAIL",
+    "SMTP_FROM_NAME",
+    "SMTP_HOST",
+    "SMTP_PASSWORD",
+    "SMTP_PORT",
+    "SMTP_USER",
+    "TURNSTILE_SECRET_KEY"
+  ],
+  "apiRoutes": [
+    "/api/chat",
+    "/api/email/send",
+    "/api/og"
+  ]
+}

@@ -1,18 +1,20 @@
 import { Metadata } from 'next';
 import { ogImage } from '@/lib/og';
 import { homeFaqs } from '@/lib/home-faq';
-import { Hero } from '@/components/Hero';
-import { Marquee } from '@/components/Marquee';
-import { Services } from '@/components/Services';
-import { Stats } from '@/components/Stats';
-import { Projects } from '@/components/Projects';
-import { Team } from '@/components/Team';
-import { Testimonials } from '@/components/Testimonials';
-import { FAQ } from '@/components/FAQ';
-import { Contact } from '@/components/Contact';
-import { canonicalUrl, faqSchema, professionalServiceSchema, websiteSchema } from '@/lib/seo';
 import { JsonLd } from '@/components/JsonLd';
-import { HomeDiscovery } from '@/components/HomeDiscovery';
+import { canonicalUrl, faqSchema, professionalServiceSchema, websiteSchema } from '@/lib/seo';
+import { Hero } from '@/components/home/Hero';
+import { Exploded } from '@/components/home/Exploded';
+import { BeforeAfter } from '@/components/home/BeforeAfter';
+import { Spiral } from '@/components/home/Spiral';
+import { Accordion } from '@/components/home/Accordion';
+import { Receptionist } from '@/components/home/Receptionist';
+import { ParticlePortrait } from '@/components/home/ParticlePortrait';
+import { DitherExplosion } from '@/components/home/DitherExplosion';
+import { Markets } from '@/components/home/Markets';
+import { Reviews } from '@/components/home/Reviews';
+import { Faq } from '@/components/home/Faq';
+import { Parallax3D } from '@/components/home/Parallax3D';
 
 export const metadata: Metadata = {
   title: { absolute: 'Devtimize — Web Development, SEO & AI Receptionist Agency' },
@@ -45,15 +47,17 @@ export default function Home() {
     <>
       <JsonLd data={[websiteSchema(), professionalServiceSchema(), faqSchema(homeFaqs)]} />
       <Hero />
-      <Marquee />
-      <Services />
-      <Stats />
-      <Projects />
-      <HomeDiscovery />
-      <Team />
-      <Testimonials />
-      <FAQ />
-      <Contact />
+      <Exploded />
+      <BeforeAfter />
+      <Spiral />
+      <Accordion />
+      <Receptionist />
+      <ParticlePortrait />
+      <DitherExplosion />
+      <Markets />
+      <Reviews />
+      <Faq items={homeFaqs} />
+      <Parallax3D />
     </>
   );
 }

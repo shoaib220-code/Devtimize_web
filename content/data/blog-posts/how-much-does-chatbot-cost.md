@@ -3,7 +3,7 @@ title: "How Much Does It Cost to Build a Custom Chatbot in 2026?"
 slug: "how-much-does-chatbot-cost"
 date: "2026-02-10"
 updated: "2026-02-10"
-author: "Hamza Amin"
+author: "Shoaib Liaqat"
 description: "Real pricing for custom AI chatbot development — from simple FAQ bots to full RAG systems with custom knowledge bases. Transparent breakdown from Devtimize."
 excerpt: "Real pricing breakdown for custom AI chatbot development — from simple FAQ bots to full RAG systems."
 tags: ["AI & Automation"]

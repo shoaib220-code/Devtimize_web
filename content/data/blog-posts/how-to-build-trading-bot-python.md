@@ -3,7 +3,7 @@ title: "How to Build a Trading Bot in Python (2026 Full Guide)"
 slug: "how-to-build-trading-bot-python"
 date: "2026-01-15"
 updated: "2026-01-15"
-author: "Hamza Amin"
+author: "Shoaib Liaqat"
 description: "Step-by-step guide to building a Python trading bot with backtesting on historical data and live trading. Real code from the Devtimize team."
 excerpt: "A complete walkthrough of building an algorithmic trading bot in Python — from backtesting historical data to live execution."
 tags: ["AI & Automation"]

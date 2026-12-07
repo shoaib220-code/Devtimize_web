@@ -76,7 +76,7 @@ export const blogPosts: BlogPost[] = [
         Building a trading bot is manageable in Python but the details — especially risk management and live execution — require careful engineering. If you want one built professionally, <a href="/services/ai-automation" class="text-acid-cyan hover:underline">see our AI & automation services</a> or reach out at devtimize@gmail.com.
       </p>
     `,
-    author: 'Hamza Amin',
+    author: 'Shoaib Liaqat',
     date: '2026-01-15',
     category: 'AI & Automation',
     readTime: '8 min read',
@@ -131,7 +131,7 @@ export const blogPosts: BlogPost[] = [
         There is no one-size-fits-all answer. RAG is better for flexibility and speed. Fine-tuning is better for deep specialization and long-term cost efficiency. Most production chatbots use RAG or a hybrid approach.
       </p>
     `,
-    author: 'Hamza Amin',
+    author: 'Shoaib Liaqat',
     date: '2026-01-22',
     category: 'AI & Automation',
     readTime: '7 min read',
@@ -238,7 +238,7 @@ export const blogPosts: BlogPost[] = [
         A useful chatbot does not have to be expensive. Start simple, prove the value, then expand. See our <a href="/services/ai-automation" class="text-acid-cyan hover:underline">AI & automation services</a> for the full picture.
       </p>
     `,
-    author: 'Hamza Amin',
+    author: 'Shoaib Liaqat',
     date: '2026-02-10',
     category: 'AI & Automation',
     readTime: '5 min read',
@@ -528,7 +528,7 @@ export const blogPosts: BlogPost[] = [
         Your restaurant's future depends on being discoverable and bookable online. This isn't optional in 2026. It's survival. Build your website, or watch your competitors take those customers.
       </p>
     `,
-    author: 'Hamza Amin',
+    author: 'Shoaib Liaqat',
     date: '2026-03-20',
     category: 'Restaurant',
     readTime: '7 min read',
@@ -611,7 +611,7 @@ export const blogPosts: BlogPost[] = [
         Emergency calls are your most profitable calls. Missing them is leaving serious money on the table. An AI receptionist ensures you never miss another emergency job again.
       </p>
     `,
-    author: 'Hamza Amin',
+    author: 'Shoaib Liaqat',
     date: '2026-03-25',
     category: 'AI & Automation',
     readTime: '5 min read',

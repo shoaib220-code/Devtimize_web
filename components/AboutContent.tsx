@@ -17,7 +17,7 @@ export const AboutContent = () => {
       <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
         <IntroFX tone="light" className="left-1/2 top-0 h-[34rem] w-screen -translate-x-1/2 [mask-image:linear-gradient(to_bottom,black_40%,transparent)]" />
         {/* Hero Section */}
-        <div className="grid lg:grid-cols-2 gap-16 items-center mb-32">
+        <div className="mb-32 max-w-3xl">
           <div>
             <span className="font-mono text-[11px] text-acid-cyan tracking-[0.25em] uppercase block mb-4">
               Our Story
@@ -37,20 +37,6 @@ export const AboutContent = () => {
                 <h3 className="font-display text-4xl font-bold text-acid-cyan mb-2">{projectCount}+</h3>
                 <p className="text-sm text-text-muted uppercase tracking-widest">Projects Shipped</p>
               </div>
-            </div>
-          </div>
-          <div className="relative">
-            <div className="relative aspect-square rounded-3xl overflow-hidden border border-bg-stroke">
-              <Image
-                src="/images/team/shoaib&hamza.png"
-                alt="Devtimize Founders"
-                fill
-                sizes="(min-width: 1024px) 50vw, 100vw"
-                className="object-cover grayscale hover:grayscale-0 transition-all duration-700"
-              />
-            </div>
-            <div className="absolute -bottom-6 -left-6 p-8 bg-bg-surface border border-bg-stroke rounded-2xl shadow-2xl">
-              <p className="font-display text-2xl font-bold text-text-primary italic">"We ship serious software for serious clients."</p>
             </div>
           </div>
         </div>
@@ -75,8 +61,8 @@ export const AboutContent = () => {
 
         {/* Founders Detail */}
         <div id="team" className="mb-32">
-          <h2 className="font-display text-4xl font-bold text-text-primary mb-16 text-center">The Founders</h2>
-          <div className="grid md:grid-cols-2 gap-12">
+          <h2 className="font-display text-4xl font-bold text-text-primary mb-16 text-center">The Founder</h2>
+          <div className="mx-auto grid max-w-4xl gap-12">
             {[
               {
                 name: 'Shoaib Liaqat',
@@ -86,15 +72,6 @@ export const AboutContent = () => {
                 skills: ['Flutter', 'MERN', 'React', 'Flask', '.NET'],
                 image: '/images/team/shoaib.png',
                 linkedin: 'https://pk.linkedin.com/in/shoaib-liaqat-0755363a0',
-              },
-              {
-                name: 'Hamza Amin',
-                role: 'Co-founder',
-                edu: 'BSCS · Islamic University Islamabad',
-                bio: 'Passionate about intelligent systems. Hamza focuses on AI integrations, RAG systems, and automated trading bots that push the boundaries of what software can do. Shipped projects include a RAG-based knowledge assistant and a CNN-based real-time emotion detector.',
-                skills: ['Python', 'LangChain', 'TensorFlow', 'Chatbots', 'ML'],
-                image: '/images/team/hamza.png',
-                linkedin: undefined as string | undefined,
               }
             ].map((founder, i) => (
               <div key={i} className="bg-bg-surface border border-bg-stroke rounded-3xl p-10 flex flex-col md:flex-row gap-10 items-center md:items-start">

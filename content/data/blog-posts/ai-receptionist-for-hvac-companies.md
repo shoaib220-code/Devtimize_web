@@ -3,7 +3,7 @@ title: "AI Receptionist for HVAC: Stop Missing Emergency Calls"
 slug: "ai-receptionist-for-hvac-companies"
 date: "2026-03-25"
 updated: "2026-03-25"
-author: "Hamza Amin"
+author: "Shoaib Liaqat"
 description: "How AI receptionists help HVAC companies capture emergency calls 24/7, book jobs automatically, and stop losing revenue to voicemail."
 excerpt: "An HVAC company missing after-hours calls is leaving hundreds of dollars per job on the table. Here's how AI receptionists are changing that."
 tags: ["AI & Automation"]

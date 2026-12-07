@@ -9,10 +9,5 @@
       "image": "/images/team/shoaib.png",
       "linkedin": "https://pk.linkedin.com/in/shoaib-liaqat-0755363a0"
     }
-  ],
-  "unused_images": [
-    "public/images/team/hamza.png",
-    "public/images/team/shoaib&hamza.png"
-  ],
-  "note": "Co-founder left; /team 308-redirects to /about."
+  ]
 }

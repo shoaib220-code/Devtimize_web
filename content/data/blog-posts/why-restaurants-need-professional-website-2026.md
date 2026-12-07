@@ -3,7 +3,7 @@ title: "Why Restaurants Need a Professional Website in 2026"
 slug: "why-restaurants-need-professional-website-2026"
 date: "2026-03-20"
 updated: "2026-03-20"
-author: "Hamza Amin"
+author: "Shoaib Liaqat"
 description: "Why US and UK restaurants need a professional website in 2026. Online menus, reservations, local SEO — what you're missing and how to get it."
 excerpt: "Still relying on Instagram and a Google Maps listing? Here's what you're losing every week without a proper restaurant website — and how easy it is to fix."
 tags: ["Restaurant"]

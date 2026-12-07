@@ -3,7 +3,7 @@ title: "RAG vs Fine-Tuning: Which Should You Use for Your Chatbot?"
 slug: "rag-vs-fine-tuning-chatbots"
 date: "2026-01-22"
 updated: "2026-01-22"
-author: "Hamza Amin"
+author: "Shoaib Liaqat"
 description: "Technical comparison of RAG vs fine-tuning for AI chatbots. When to use each approach, trade-offs, and performance implications."
 excerpt: "An honest technical comparison of Retrieval-Augmented Generation vs fine-tuning for building production chatbots."
 tags: ["AI & Automation"]

@@ -71,8 +71,21 @@ export function useVoiceChat(onUtterance: (text: string) => Promise<string | nul
           // If the only voice found isn't a known female one, nudge the pitch up.
           u.pitch = female ? 1.05 : 1.2;
           u.rate = 1;
-          u.onend = next;
-          u.onerror = () => resolve();
+          // Browsers sometimes stall mid-sentence (long utterances, network voices) and never fire onend,
+          // which would leave the call stuck. A watchdog moves on, and a keep-alive nudges Chrome's 15s stall.
+          let done = false;
+          const finish = (advance: boolean) => {
+            if (done) return;
+            done = true;
+            clearTimeout(watchdog);
+            clearInterval(keepAlive);
+            if (advance) next();
+            else resolve();
+          };
+          const watchdog = setTimeout(() => { synth.cancel(); finish(true); }, 4000 + chunks[i - 1].length * 110);
+          const keepAlive = setInterval(() => { if (synth.speaking && !synth.paused) { synth.pause(); synth.resume(); } }, 10000);
+          u.onend = () => finish(true);
+          u.onerror = (e) => finish(e.error !== 'interrupted' && e.error !== 'canceled');
           synth.speak(u);
         };
         next();

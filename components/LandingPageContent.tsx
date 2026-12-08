@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { HeroArt } from '@/components/ui/HeroArt';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, ChevronDown, ChevronUp, Quote, MessageCircle } from 'lucide-react';
 import { trackCTAClick, trackWhatsAppClick } from '@/utils/analytics';
@@ -22,7 +23,8 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
 
   return (
     <div className="pt-28 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <HeroArt />
         <Breadcrumbs
           trail={[{ name: data.breadcrumbLabel ?? data.ogTitle, path: `/${data.slug}` }]}
           className="mb-10"

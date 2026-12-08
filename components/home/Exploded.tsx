@@ -48,8 +48,8 @@ export function Exploded() {
           defaults: { ease: 'none' },
           scrollTrigger: { trigger: root.current, start: 'top top', end: '+=2200', pin: true, anticipatePin: 1, scrub: 1 },
         });
-        tl.fromTo(stage.current, { rotationX: 30, rotationZ: -14, scale: 0.9, y: 40 }, { rotationX: 56, rotationZ: -34, scale: 1, y: 150 }, 0);
-        layers.forEach((l, i) => tl.fromTo(l, { z: 0 }, { z: i * 78 }, 0));
+        tl.fromTo(stage.current, { rotationX: 30, rotationZ: -14, scale: 0.95, y: 20 }, { rotationX: 54, rotationZ: -32, scale: 0.95, y: -10 }, 0);
+        layers.forEach((l, i) => tl.fromTo(l, { z: 0 }, { z: i * 62 }, 0));
         notes.forEach((n, i) => tl.fromTo(n, { autoAlpha: 0, x: 30 }, { autoAlpha: 1, x: 0, duration: 0.15 }, 0.35 + i * 0.12));
       });
       return () => mm.revert();
@@ -64,7 +64,7 @@ export function Exploded() {
         <h2 className="font-display max-w-2xl text-4xl font-bold md:text-6xl">Every layer, built on purpose.</h2>
       </div>
 
-      <div className="absolute inset-0 flex items-center justify-center md:justify-start md:pl-[8vw]" style={{ perspective: '1400px' }}>
+      <div className="absolute inset-0 flex items-center justify-center pt-16 md:justify-start md:pl-[9vw] md:pt-28 lg:pl-[18vw] xl:pl-[24vw]" style={{ perspective: '1400px' }}>
         <div ref={stage} className="relative h-[17rem] w-[26rem] max-w-[88vw] scale-[0.72] md:scale-100" style={{ transformStyle: 'preserve-3d' }}>
           {/* 0 foundation: a real project screenshot */}
           <div data-layer className="absolute inset-0 overflow-hidden rounded-2xl border border-white/20 bg-card shadow-2xl" style={{ transformStyle: 'preserve-3d' }}><Tag n={1} label="Foundation" />
@@ -101,7 +101,7 @@ export function Exploded() {
         </div>
       </div>
 
-      <ol className="absolute right-[5vw] top-1/2 z-10 hidden w-[22rem] -translate-y-1/2 space-y-5 md:block">
+      <ol className="absolute right-[5vw] top-1/2 z-10 hidden w-[18rem] -translate-y-1/2 xl:w-[22rem] space-y-5 md:block">
         {[...LAYERS].reverse().map((l) => (
           <li key={l.key} data-note className="border-l-2 border-signal pl-4">
             <p className="font-mono text-[10px] tracking-widest text-signal">LAYER 0{LAYERS.indexOf(l) + 1}</p>

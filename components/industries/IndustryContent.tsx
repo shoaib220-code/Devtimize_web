@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { HeroArt } from '@/components/ui/HeroArt';
 import { CheckCircle2, ArrowRight, MessageCircle } from 'lucide-react';
 import type { IndustryPage } from '@/lib/industry-content';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -14,7 +15,8 @@ export function IndustryContent({ page }: { page: IndustryPage }) {
   const wa = encodeURIComponent(`Hi, I saw your ${page.breadcrumbLabel.toLowerCase()} page and would like a quote.`);
   return (
     <div className="pt-28 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <HeroArt />
         <Breadcrumbs trail={[{ name: page.breadcrumbLabel, path: `/industries/${page.slug}` }]} className="mb-10" />
 
         {/* Hero */}

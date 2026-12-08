@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { HeroArt } from '@/components/ui/HeroArt';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, ChevronDown, ChevronUp, Quote } from 'lucide-react';
 import { trackCTAClick } from '@/utils/analytics';
@@ -63,7 +64,8 @@ export const AiReceptionistContent = () => {
 
   return (
     <div className="pt-32 pb-24">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+      <div className="relative max-w-7xl mx-auto px-4 sm:px-6 md:px-12">
+        <HeroArt variant="receptionist" />
         {/* SECTION 1 - HERO (the wound) */}
         <div className="mb-20">
           <span className="font-mono text-[11px] text-acid-cyan tracking-[0.25em] uppercase block mb-4">

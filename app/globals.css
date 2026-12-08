@@ -178,7 +178,7 @@ html.has-cursor, html.has-cursor a, html.has-cursor button { cursor: none; }
 /* Headline entrance on pages that do not use PageIntro's word reveal */
 main h1:not(:has(.wrd)) { animation: h1-in .9s cubic-bezier(.22,1,.36,1) .1s both; }
 @media (prefers-reduced-motion: reduce) { main h1:not(:has(.wrd)) { animation: none; } }
-.rv-h { clip-path: inset(0 0 100% 0); transform: translateY(18px); transition: clip-path .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
+.rv-h { clip-path: inset(0 0 88% 0); transform: translateY(18px); transition: clip-path .9s cubic-bezier(.22,1,.36,1), transform .9s cubic-bezier(.22,1,.36,1); }
 .rv-h.rv-in { clip-path: inset(0 0 -20% 0); transform: none; }
 .px-img { will-change: transform; transform: translate3d(0, var(--py, 0px), 0) scale(1.14); }
 @media (prefers-reduced-motion: reduce) { .wrd > span, .intro-in { animation: none; opacity: 1; transform: none; } .rv-h { clip-path: none; transform: none; } .px-img { transform: none; } }

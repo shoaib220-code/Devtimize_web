@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { ogImage } from '@/lib/og';
 import { ServicesPageContent } from '@/components/ServicesPageContent';
 import { JsonLd } from '@/components/JsonLd';
-import { ProseSection } from '@/components/seo/ProseSection';
+import { ArrowUpRight } from 'lucide-react';
 import { servicesFaqs } from '@/lib/services-faq';
 import { services } from '@/lib/services-data';
 import { KUWAIT_LINKS, UK_LINKS, EXTRA_SERVICE_LINKS } from '@/lib/related-links';
@@ -45,54 +45,57 @@ export default function ServicesPage() {
     <>
       <JsonLd data={faqSchema(servicesFaqs)} />
       <ServicesPageContent />
-      <ProseSection heading="All services at a glance" className="pb-12">
-        <ul>
-          {services.map((s) => (
-            <li key={s.slug}>
-              <Link href={`/services/${s.slug}`}>{s.title}</Link> — {s.desc}
-            </li>
-          ))}
-          <li>
-            <Link href="/ai-receptionist">AI receptionist</Link> — answers calls 24/7 and books appointments for local businesses.
-          </li>
-        </ul>
-      </ProseSection>
-      <ProseSection heading="Services by market" className="pb-12">
-        <p>Dedicated pages for the two markets we focus on, with local-currency pricing guides:</p>
-        <div className="grid sm:grid-cols-2 gap-8">
+      <section className="px-4 pb-24 md:px-10">
+        <div className="mx-auto max-w-7xl space-y-16">
           <div>
-            <h3>Kuwait</h3>
-            <ul>
-              {KUWAIT_LINKS.map((l) => (
-                <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
+            <h2 className="font-display text-3xl font-bold md:text-5xl">All services at a glance</h2>
+            <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {[...services.map((s) => ({ href: `/services/${s.slug}`, title: s.title, desc: s.desc })), { href: '/ai-receptionist', title: 'AI receptionist', desc: 'Answers calls 24/7 and books appointments for local businesses.' }].map((c, i) => (
+                <Link key={c.href} href={c.href} className="group flex flex-col rounded-3xl border border-ink/10 bg-white/60 p-6 transition-all hover:-translate-y-1 hover:border-signal hover:bg-white hover:shadow-xl">
+                  <span className="font-mono text-xs tracking-widest text-signal">0{i + 1}</span>
+                  <span className="font-display mt-3 text-xl font-semibold">{c.title}</span>
+                  <span className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">{c.desc}</span>
+                  <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-signal-deep">Learn more <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
+                </Link>
               ))}
-            </ul>
+            </div>
           </div>
+
           <div>
-            <h3>United Kingdom</h3>
-            <ul>
-              {UK_LINKS.map((l) => (
-                <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
+            <h2 className="font-display text-3xl font-bold md:text-5xl">Services by market</h2>
+            <p className="mt-3 max-w-2xl text-ink/70">Dedicated pages for the two markets we focus on, with local-currency pricing guides.</p>
+            <div className="mt-8 grid gap-6 md:grid-cols-2">
+              {[{ name: 'Kuwait', tag: 'KWD pricing', links: KUWAIT_LINKS }, { name: 'United Kingdom', tag: 'GBP pricing', links: UK_LINKS }].map((m) => (
+                <div key={m.name} className="rounded-3xl bg-ink p-7 text-paper">
+                  <div className="flex items-center justify-between"><h3 className="font-display text-2xl font-semibold">{m.name}</h3><span className="rounded-full bg-signal/15 px-3 py-1 font-mono text-[11px] uppercase tracking-widest text-signal">{m.tag}</span></div>
+                  <ul className="mt-5 divide-y divide-white/10">
+                    {m.links.map((l) => (
+                      <li key={l.href}><Link href={l.href} className="group flex items-center justify-between gap-4 py-3 text-paper/85 transition-colors hover:text-signal">{l.label}<ArrowUpRight size={16} className="shrink-0 opacity-50 transition-all group-hover:opacity-100" /></Link></li>
+                    ))}
+                  </ul>
+                </div>
               ))}
-            </ul>
+            </div>
+            <div className="mt-4 flex flex-wrap gap-3">
+              {EXTRA_SERVICE_LINKS.map((l) => (
+                <Link key={l.href} href={l.href} className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-signal hover:text-signal-deep">{l.label}</Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="font-display text-3xl font-bold md:text-5xl">Services by industry</h2>
+            <div className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-4">
+              {INDUSTRY_LINKS.map((l) => (
+                <Link key={l.href} href={l.href} className="group flex items-center justify-between gap-2 rounded-2xl border border-ink/10 bg-white/60 px-5 py-4 font-semibold transition-all hover:-translate-y-0.5 hover:border-signal hover:bg-white">{l.label}<ArrowUpRight size={16} className="shrink-0 text-signal opacity-60 group-hover:opacity-100" /></Link>
+              ))}
+            </div>
+            <p className="mt-8 text-ink/70">
+              See our <Link href="/projects" className="font-semibold text-signal-deep underline-offset-4 hover:underline">project portfolio</Link>, read the <Link href="/blog/parker-electrical-solutions-seo-case-study" className="font-semibold text-signal-deep underline-offset-4 hover:underline">SEO case study</Link> or <Link href="/contact" className="font-semibold text-signal-deep underline-offset-4 hover:underline">contact us for a quote</Link>.
+            </p>
           </div>
         </div>
-        <ul>
-          {EXTRA_SERVICE_LINKS.map((l) => (
-            <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
-          ))}
-        </ul>
-      </ProseSection>
-      <ProseSection heading="Services by industry" className="pb-24">
-        <ul>
-          {INDUSTRY_LINKS.map((l) => (
-            <li key={l.href}><Link href={l.href}>{l.label}</Link></li>
-          ))}
-        </ul>
-        <p>
-          See our <Link href="/projects">project portfolio</Link>, read the <Link href="/blog/parker-electrical-solutions-seo-case-study">SEO case study</Link> or <Link href="/contact">contact us for a quote</Link>.
-        </p>
-      </ProseSection>
+      </section>
     </>
   );
 }

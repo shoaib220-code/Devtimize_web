@@ -3,7 +3,7 @@
 import Link from 'next/link';
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion, useMotionValue, useReducedMotion, useSpring } from 'motion/react';
-import { Phone, PhoneOff, CalendarCheck, Play, RotateCcw, UserCheck, MessageSquareText } from 'lucide-react';
+import { Mic, Phone, PhoneOff, CalendarCheck, Play, RotateCcw, UserCheck, MessageSquareText } from 'lucide-react';
 import pricing from '@/content/data/pricing.json';
 import { Reveal } from '@/components/Reveal';
 
@@ -77,7 +77,8 @@ export function Receptionist() {
             Typically ${p.setupLow.toLocaleString()}–{p.setupHigh.toLocaleString()} setup and ${p.monthlyLow}–{p.monthlyHigh.toLocaleString()}/month, depending on scope. <span className="text-paper">Book a call for your exact quote.</span>
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
-            <Link href="/demo" className="rounded-full bg-signal px-7 py-4 font-semibold text-white shadow-[0_10px_40px_-8px_rgba(255,90,31,0.7)] transition-colors hover:bg-signal-deep">Hear a demo call</Link>
+            <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('devbot:call'))} className="inline-flex items-center gap-2 rounded-full bg-signal px-7 py-4 font-semibold text-white shadow-[0_10px_40px_-8px_rgba(255,90,31,0.7)] transition-colors hover:bg-signal-deep"><Mic size={18} /> Talk to our receptionist</button>
+            <Link href="/demo" className="rounded-full border border-white/20 px-7 py-4 font-semibold transition-colors hover:border-paper">Hear a demo call</Link>
             <Link href="/ai-receptionist" className="rounded-full border border-white/20 px-7 py-4 font-semibold transition-colors hover:border-paper">How it works</Link>
           </div>
         </Reveal>

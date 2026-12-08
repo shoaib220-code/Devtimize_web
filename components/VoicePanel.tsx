@@ -19,10 +19,10 @@ interface VoicePanelProps {
 }
 
 const STATUS: Record<VoiceState, string> = {
-  idle: 'Tap the mic and just start talking',
+  idle: 'Tap the mic to start a call',
   listening: 'Listening… tap when you finish',
   thinking: 'Thinking…',
-  speaking: 'Speaking… tap to interrupt',
+  speaking: 'Speaking… tap to reply',
 };
 
 export const VoicePanel = ({

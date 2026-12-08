@@ -189,17 +189,31 @@ export function useVoiceChat(onUtterance: (text: string) => Promise<string | nul
     setDictating(false);
   }, []);
 
-  const start = useCallback(() => {
-    stopDictation();
-    setError(null);
-    setNotice(null);
-    silentTurns.current = 0;
-    activeRef.current = true;
-    setActive(true);
-    // iOS Safari only allows speech synthesis that was unlocked by a user gesture.
-    window.speechSynthesis?.speak(new SpeechSynthesisUtterance(''));
-    listen();
-  }, [listen, stopDictation]);
+  // Starts the call. With a greeting, the receptionist speaks first and only then starts listening.
+  const start = useCallback(
+    (greeting?: string) => {
+      stopDictation();
+      setError(null);
+      setNotice(null);
+      silentTurns.current = 0;
+      activeRef.current = true;
+      setActive(true);
+      // iOS Safari only allows speech synthesis that was unlocked by a user gesture.
+      window.speechSynthesis?.speak(new SpeechSynthesisUtterance(''));
+      if (!greeting) {
+        listen();
+        return;
+      }
+      const turn = ++turnRef.current;
+      setState('speaking');
+      void speak(greeting).then(() => {
+        // Ignore if the caller tapped to interrupt (a newer turn took over) or hung up.
+        if (turn !== turnRef.current || !activeRef.current) return;
+        listen();
+      });
+    },
+    [listen, speak, stopDictation]
+  );
 
   // Tapping the orb: interrupt the bot, finish an utterance early, or resume after silence.
   const tapOrb = useCallback(() => {

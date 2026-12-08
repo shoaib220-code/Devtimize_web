@@ -217,6 +217,16 @@ function buildSessionContext(lang: unknown, mode: unknown): string {
 
   if (mode === 'voice') {
     ctx += `
+- This is a live PHONE-STYLE CALL and you are Devtimize's receptionist. You have ALREADY greeted the caller and asked
+  what they need, so never greet again; respond to what they just said. Handle the caller like a good receptionist:
+  1. Find out what they need (new website, AI receptionist, SEO, app, a quote, a call with Shoaib, or a question).
+  2. Answer simple questions briefly from the knowledge base; never invent details.
+  3. Qualify gently, one question at a time: what business they run, where they are, and what is not working today.
+  4. When they want to go ahead, get a quote or talk to the team, collect their name, email and phone, and
+     capture the lead with submit_lead. For a call or meeting, follow the appointment steps and book_appointment.
+  5. Confirm what you captured in one short sentence, tell them the team replies within 24 hours, and ask if there
+     is anything else before you close politely.
+  If they only want to chat or are not sure, keep it friendly and steer them to one clear next step.
 - This is a VOICE conversation: your reply will be read aloud by a female voice.
   Speak like a warm, natural woman on a phone call: at most 2-3 short sentences,
   no markdown, no lists, no emojis, no URLs read out (say "on our website"
@@ -230,9 +240,39 @@ export const maxDuration = 30;
 
 // Models are retired over time, so try the configured one first and then known-good fallbacks.
 // Set GEMINI_MODEL in the environment to pin a specific model without a redeploy of code.
-const GEMINI_MODELS = [process.env.GEMINI_MODEL, 'gemini-3.6-flash', 'gemini-flash-latest', 'gemini-2.5-flash'].filter(
-  (m, i, a): m is string => Boolean(m) && a.indexOf(m) === i,
-);
+const FALLBACK_MODELS = ['gemini-3.6-flash', 'gemini-flash-latest'];
+
+// Ask Google which models this key can actually use, so a retired model never takes the chat down again.
+// Stable flash models first (newest first), lite variants preferred because they answer fastest. Cached for 10 minutes.
+let modelCache: { at: number; names: string[] } | null = null;
+async function discoverModels(apiKey: string): Promise<string[]> {
+  if (modelCache && Date.now() - modelCache.at < 10 * 60 * 1000) return modelCache.names;
+  try {
+    const res = await fetch('https://generativelanguage.googleapis.com/v1beta/models?pageSize=200', {
+      headers: { 'x-goog-api-key': apiKey },
+      signal: AbortSignal.timeout(4000),
+    });
+    if (!res.ok) return [];
+    const all: string[] = ((await res.json()).models ?? [])
+      .filter((m: any) => (m.supportedGenerationMethods ?? []).includes('generateContent'))
+      .map((m: any) => String(m.name).replace('models/', ''))
+      .filter((n: string) => /flash/.test(n) && !/image|tts|live|audio|embed|vision|robotics|computer|exp|thinking|8b/.test(n));
+    const stable = all.filter((n) => !/preview/.test(n));
+    const rank = (n: string) => (/lite/.test(n) ? 0 : 1);
+    const pick = (list: string[]) => [...list].sort((a, b) => b.localeCompare(a, undefined, { numeric: true }) || rank(a) - rank(b));
+    const names = [...pick(stable), ...pick(all.filter((n) => /preview/.test(n)))].slice(0, 4);
+    if (names.length) modelCache = { at: Date.now(), names };
+    return names;
+  } catch {
+    return [];
+  }
+}
+async function candidateModels(apiKey: string): Promise<string[]> {
+  const found = await discoverModels(apiKey);
+  return [process.env.GEMINI_MODEL, ...found, ...FALLBACK_MODELS].filter(
+    (m, i, a): m is string => Boolean(m) && a.indexOf(m) === i,
+  ).slice(0, 5);
+}
 const geminiUrl = (model: string) => `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent`;
 const RETRYABLE_STATUSES = new Set([500, 502, 503, 504]);
 
@@ -240,7 +280,8 @@ const RETRYABLE_STATUSES = new Set([500, 502, 503, 504]);
 // A timed-out request is NOT retried: that would double the visitor's wait before they see an error.
 async function callGemini(
   apiKey: string,
-  body: any
+  body: any,
+  models: string[]
 ): Promise<{ ok: true; data: any } | { ok: false; status: number; tried: string[] }> {
   const tried: string[] = []; // 'model:status:reason' per failure; safe to expose (no secrets)
   const statuses: number[] = [];
@@ -297,7 +338,7 @@ async function callGemini(
   };
 
   try {
-    const data = await Promise.any(GEMINI_MODELS.map(ask));
+    const data = await Promise.any(models.map(ask));
     controllers.forEach((c) => c.abort()); // cancel the slower ones
     return { ok: true, data };
   } catch {
@@ -401,7 +442,7 @@ export async function POST(req: Request) {
         // Chat answers don't need long hidden reasoning; this is the biggest single latency win.
         thinkingConfig: { thinkingLevel: 'minimal' }
       }
-    });
+    }, await candidateModels(apiKey));
 
     if (!result.ok) {
       const isQuota = result.status === 429;

@@ -6,7 +6,7 @@ import { MessageSquare, X, Send, GripVertical, Briefcase, DollarSign, Zap, Phone
 import ReactMarkdown from 'react-markdown';
 import { trackCTAClick, trackChatbotLead } from '../utils/analytics';
 import { useVoiceChat } from '@/lib/use-voice-chat';
-import { defaultVoiceLanguage, VOICE_LANGUAGES } from '@/lib/voice';
+import { defaultVoiceLanguage, greetingFor, VOICE_LANGUAGES } from '@/lib/voice';
 import { VoicePanel } from './VoicePanel';
 
 const LANG_STORAGE_KEY = 'dtz-voice-lang';
@@ -163,6 +163,33 @@ export const DevBot = () => {
     }
   };
 
+  // Starting a call: the receptionist greets first (instantly, no network), asks what the caller needs, then listens.
+  const startCall = () => {
+    setMessages((prev) => [...prev, { role: 'bot', content: greetingFor(voiceLang) }]);
+    trackCTAClick('Start Voice Call', 'devbot_voice');
+    voice.start(greetingFor(voiceLang));
+  };
+  const startCallRef = useRef(startCall);
+  startCallRef.current = startCall;
+
+  // Any "Talk to our receptionist" button on the site opens the bot and starts the call. It runs synchronously
+  // inside the click, which browsers require before they allow the bot to speak.
+  useEffect(() => {
+    const onCall = () => {
+      modeChosenByUser.current = true;
+      setShowPill(false);
+      setIsOpen(true);
+      if (voice.supported) {
+        setMode('voice');
+        if (!voice.active) startCallRef.current();
+      } else {
+        setMode('chat');
+      }
+    };
+    window.addEventListener('devbot:call', onCall);
+    return () => window.removeEventListener('devbot:call', onCall);
+  }, [voice.supported, voice.active]);
+
   const voiceMode = mode === 'voice' && voice.supported;
 
   return (
@@ -287,7 +314,7 @@ export const DevBot = () => {
                 notice={voice.notice}
                 lang={voiceLang}
                 onLangChange={changeLanguage}
-                onTapOrb={voice.active ? voice.tapOrb : voice.start}
+                onTapOrb={voice.active ? voice.tapOrb : startCall}
                 onStop={voice.stop}
               />
             ) : (

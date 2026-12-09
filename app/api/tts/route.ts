@@ -36,6 +36,37 @@ async function ttsModels(apiKey: string): Promise<string[]> {
   ).slice(0, 4);
 }
 
+// The model often leaves clicks, breaths or dead air at the start and end of a clip, which sounds like a glitch
+// between sentences. Cut the leading/trailing quiet (only sustained sound counts as speech, so a click is ignored)
+// and fade the edges so every clip starts and ends cleanly at zero.
+function cleanEdges(pcm: Buffer, sampleRate: number): Buffer {
+  const n = Math.floor(pcm.length / 2);
+  if (n < sampleRate * 0.2) return pcm;
+  const samples = new Int16Array(pcm.buffer, pcm.byteOffset, n);
+  const win = Math.floor(sampleRate * 0.02); // 20ms windows
+  const rms: number[] = [];
+  for (let i = 0; i + win <= n; i += win) {
+    let sum = 0;
+    for (let j = i; j < i + win; j++) sum += samples[j] * samples[j];
+    rms.push(Math.sqrt(sum / win));
+  }
+  const peak = Math.max(...rms);
+  const thr = Math.max(peak * 0.07, 120);
+  const loud = (k: number) => rms[k] > thr && rms[k + 1] > thr; // two windows in a row = real speech
+  let first = 0;
+  while (first < rms.length - 1 && !loud(first)) first++;
+  let last = rms.length - 1;
+  while (last > first && !(rms[last] > thr && rms[last - 1] > thr)) last--;
+  const start = Math.max(0, (first - 1) * win);
+  const end = Math.min(n, (last + 2) * win);
+  const out = new Int16Array(samples.subarray(start, end));
+  const fadeIn = Math.min(Math.floor(sampleRate * 0.012), out.length);
+  const fadeOut = Math.min(Math.floor(sampleRate * 0.035), out.length);
+  for (let i = 0; i < fadeIn; i++) out[i] = Math.round(out[i] * (i / fadeIn));
+  for (let i = 0; i < fadeOut; i++) out[out.length - 1 - i] = Math.round(out[out.length - 1 - i] * (i / fadeOut));
+  return Buffer.from(out.buffer, out.byteOffset, out.byteLength);
+}
+
 // Gemini returns raw 16-bit PCM; browsers need a container, so wrap it as WAV.
 function pcmToWav(pcm: Buffer, sampleRate: number): Buffer {
   const header = Buffer.alloc(44);
@@ -85,7 +116,8 @@ export async function POST(req: Request) {
   if (text.length > MAX_CHARS) text = text.slice(0, MAX_CHARS);
 
   const payload = {
-    contents: [{ parts: [{ text: `Say this in a warm, friendly, natural conversational voice: ${text}` }] }],
+    // Plain text only: any instruction placed in front of it gets read aloud by the model.
+    contents: [{ parts: [{ text }] }],
     generationConfig: {
       responseModalities: ['AUDIO'],
       speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: VOICE } } },
@@ -112,7 +144,7 @@ export async function POST(req: Request) {
         continue;
       }
       const rate = Number(/rate=(\d+)/.exec(inline.mimeType ?? '')?.[1]) || 24000;
-      const wav = pcmToWav(Buffer.from(inline.data, 'base64'), rate);
+      const wav = pcmToWav(cleanEdges(Buffer.from(inline.data, 'base64'), rate), rate);
       return new Response(new Uint8Array(wav), {
         status: 200,
         headers: { 'Content-Type': 'audio/wav', 'Cache-Control': 'no-store' },

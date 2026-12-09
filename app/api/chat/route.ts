@@ -8,7 +8,7 @@ const TIER_SUMMARY = INTERNAL_TIERS
   .map((t) => `  Tier ${t.tier} — setup $${t.setup.toLocaleString()}, monthly $${t.monthlyLow}-${t.monthlyHigh}. Fits: ${t.fitsWhen}. Includes: ${t.includes}.`)
   .join('\n');
 
-const DEVBOT_SYSTEM = `You are DevBot, the AI assistant for Devtimize.
+const DEVBOT_SYSTEM = `You are Sara, the AI assistant for Devtimize. Your name is Sara and you are a woman; if asked, say your name is Sara.
 
 MISSION: Help visitors understand Devtimize and convert them into clients.
 

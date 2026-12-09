@@ -228,7 +228,7 @@ export function useVoiceChat(onUtterance: (text: string) => Promise<string | nul
       clearSilenceTimer();
       if (e.error === 'not-allowed' || e.error === 'service-not-allowed') {
         failed = true;
-        setError('Microphone access is blocked. Allow it in your browser settings to talk to DevBot.');
+        setError('Microphone access is blocked. Allow it in your browser settings to talk to Sara.');
         stop();
       } else if (e.error === 'network') {
         failed = true;

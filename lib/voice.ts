@@ -79,15 +79,15 @@ export const VOICE_LANGUAGES: VoiceLanguage[] = [
 
 /** What the receptionist says first when a visitor starts a voice call: greet, introduce, ask what they need. */
 const GREETINGS: Record<string, string> = {
-  en: "Hello, and thank you for calling Devtimize. I'm DevBot, the virtual receptionist. How can I help you today? Are you looking for a website, an AI receptionist for your business, or something else?",
-  ar: 'مرحباً بك في ديفتايمايز. أنا ديف بوت، موظفة الاستقبال الافتراضية. كيف يمكنني مساعدتك اليوم؟ هل تبحث عن موقع إلكتروني، أم موظفة استقبال بالذكاء الاصطناعي لعملك، أم شيئاً آخر؟',
-  ur: 'ڈیو ٹائمائز میں خوش آمدید۔ میں ڈیو بوٹ ہوں، ورچوئل ریسپشنسٹ۔ میں آپ کی کیا مدد کر سکتی ہوں؟ کیا آپ ویب سائٹ، اپنے کاروبار کے لیے اے آئی ریسپشنسٹ، یا کچھ اور تلاش کر رہے ہیں؟',
-  hi: 'डेवटिमाइज़ में आपका स्वागत है। मैं डेवबॉट हूँ, वर्चुअल रिसेप्शनिस्ट। मैं आपकी कैसे मदद कर सकती हूँ? क्या आप वेबसाइट, अपने व्यवसाय के लिए एआई रिसेप्शनिस्ट, या कुछ और ढूंढ रहे हैं?',
-  fr: "Bonjour, et merci d'appeler Devtimize. Je suis DevBot, la réceptionniste virtuelle. Comment puis-je vous aider aujourd'hui ? Cherchez-vous un site web, une réceptionniste IA pour votre entreprise, ou autre chose ?",
-  es: 'Hola, y gracias por llamar a Devtimize. Soy DevBot, la recepcionista virtual. ¿En qué puedo ayudarle hoy? ¿Busca un sitio web, una recepcionista con IA para su negocio, u otra cosa?',
-  de: 'Hallo und vielen Dank für Ihren Anruf bei Devtimize. Ich bin DevBot, die virtuelle Rezeptionistin. Wie kann ich Ihnen heute helfen? Suchen Sie eine Website, eine KI-Rezeption für Ihr Unternehmen oder etwas anderes?',
-  nl: 'Hallo, bedankt voor het bellen naar Devtimize. Ik ben DevBot, de virtuele receptioniste. Waarmee kan ik u vandaag helpen? Zoekt u een website, een AI-receptioniste voor uw bedrijf, of iets anders?',
-  sv: 'Hej, och tack för att du ringer Devtimize. Jag är DevBot, den virtuella receptionisten. Hur kan jag hjälpa dig idag? Letar du efter en webbplats, en AI-receptionist för ditt företag, eller något annat?',
+  en: "Hello, and thank you for calling Devtimize. I'm Sara, the virtual receptionist. How can I help you today? Are you looking for a website, an AI receptionist for your business, or something else?",
+  ar: 'مرحباً بك في ديفتايمايز. أنا سارة، موظفة الاستقبال الافتراضية. كيف يمكنني مساعدتك اليوم؟ هل تبحث عن موقع إلكتروني، أم موظفة استقبال بالذكاء الاصطناعي لعملك، أم شيئاً آخر؟',
+  ur: 'ڈیو ٹائمائز میں خوش آمدید۔ میں سارہ ہوں، ورچوئل ریسپشنسٹ۔ میں آپ کی کیا مدد کر سکتی ہوں؟ کیا آپ ویب سائٹ، اپنے کاروبار کے لیے اے آئی ریسپشنسٹ، یا کچھ اور تلاش کر رہے ہیں؟',
+  hi: 'डेवटिमाइज़ में आपका स्वागत है। मैं सारा हूँ, वर्चुअल रिसेप्शनिस्ट। मैं आपकी कैसे मदद कर सकती हूँ? क्या आप वेबसाइट, अपने व्यवसाय के लिए एआई रिसेप्शनिस्ट, या कुछ और ढूंढ रहे हैं?',
+  fr: "Bonjour, et merci d'appeler Devtimize. Je suis Sara, la réceptionniste virtuelle. Comment puis-je vous aider aujourd'hui ? Cherchez-vous un site web, une réceptionniste IA pour votre entreprise, ou autre chose ?",
+  es: 'Hola, y gracias por llamar a Devtimize. Soy Sara, la recepcionista virtual. ¿En qué puedo ayudarle hoy? ¿Busca un sitio web, una recepcionista con IA para su negocio, u otra cosa?',
+  de: 'Hallo und vielen Dank für Ihren Anruf bei Devtimize. Ich bin Sara, die virtuelle Rezeptionistin. Wie kann ich Ihnen heute helfen? Suchen Sie eine Website, eine KI-Rezeption für Ihr Unternehmen oder etwas anderes?',
+  nl: 'Hallo, bedankt voor het bellen naar Devtimize. Ik ben Sara, de virtuele receptioniste. Waarmee kan ik u vandaag helpen? Zoekt u een website, een AI-receptioniste voor uw bedrijf, of iets anders?',
+  sv: 'Hej, och tack för att du ringer Devtimize. Jag är Sara, den virtuella receptionisten. Hur kan jag hjälpa dig idag? Letar du efter en webbplats, en AI-receptionist för ditt företag, eller något annat?',
 };
 
 export function greetingFor(lang: string): string {

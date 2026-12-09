@@ -14,7 +14,7 @@ const LANG_STORAGE_KEY = 'dtz-voice-lang';
 export const DevBot = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [messages, setMessages] = useState<{ role: 'user' | 'bot'; content: string }[]>([
-    { role: 'bot', content: "Hey! I'm DevBot — ask me anything about Devtimize's work, stack, or pricing. Happy to help." }
+    { role: 'bot', content: "Hey! I'm Sara — ask me anything about Devtimize's work, stack, or pricing. Happy to help." }
   ]);
   const [input, setInput] = useState('');
   const [isLoading, setIsLoading] = useState(false);
@@ -219,7 +219,7 @@ export const DevBot = () => {
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-jade rounded-full flex-shrink-0" />
-                  <span className="font-display font-semibold text-text-primary text-sm sm:text-base truncate">DevBot</span>
+                  <span className="font-display font-semibold text-text-primary text-sm sm:text-base truncate">Sara</span>
                 </div>
                 <span className="text-xs sm:text-[11px] text-text-secondary uppercase tracking-wider block">Online now</span>
               </div>
@@ -388,7 +388,7 @@ export const DevBot = () => {
               exit={{ opacity: 0, y: 10, scale: 0.8 }}
               className="absolute bottom-20 sm:bottom-24 right-0 bg-bg-raised border border-acid-cyan/30 px-4 py-2 rounded-full text-xs text-acid-cyan whitespace-nowrap shadow-xl"
             >
-              Ask DevBot
+              Ask Sara
             </motion.div>
           )}
         </AnimatePresence>

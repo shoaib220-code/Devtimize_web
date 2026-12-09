@@ -15,7 +15,10 @@ export type VoiceState = 'idle' | 'listening' | 'thinking' | 'speaking';
 const MAX_SILENT_TURNS = 2;
 // Browsers end a non-continuous recognition after ~1s of quiet and the bot would start
 // answering mid-thought. Instead we keep listening and only submit after this much silence.
-const END_OF_SPEECH_MS = 1800;
+const END_OF_SPEECH_MS = 1300;
+
+// A 0.1s silent clip. Playing it inside the tap that starts the call unlocks audio playback on iOS and Chrome.
+const SILENT_WAV = 'data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';
 
 export function useVoiceChat(onUtterance: (text: string) => Promise<string | null>, lang: string) {
   const [supported, setSupported] = useState(false);
@@ -33,6 +36,9 @@ export function useVoiceChat(onUtterance: (text: string) => Promise<string | nul
   const silentTurns = useRef(0);
   const recRef = useRef<SpeechRecognitionLike | null>(null);
   const dictRef = useRef<SpeechRecognitionLike | null>(null);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const abortRef = useRef<AbortController | null>(null);
+  const ttsFailures = useRef(0);
   const onUtteranceRef = useRef(onUtterance);
   onUtteranceRef.current = onUtterance;
 
@@ -44,16 +50,29 @@ export function useVoiceChat(onUtterance: (text: string) => Promise<string | nul
       activeRef.current = false;
       recRef.current?.abort();
       dictRef.current?.abort();
-      window.speechSynthesis?.cancel();
+      cancelSpeech();
     };
   }, []);
 
-  const speak = useCallback(
-    (text: string) =>
+  // Stops whatever is being said, whether it is a neural clip or the browser's own voice.
+  const cancelSpeech = useCallback(() => {
+    abortRef.current?.abort();
+    abortRef.current = null;
+    const a = audioRef.current;
+    if (a) {
+      a.onended = null;
+      a.onerror = null;
+      a.pause();
+    }
+    window.speechSynthesis?.cancel();
+  }, []);
+
+  // Fallback voice: the browser's built-in speech, one sentence at a time.
+  const speakWithBrowser = useCallback(
+    (chunks: string[]) =>
       new Promise<void>((resolve) => {
         const synth = window.speechSynthesis;
-        const chunks = splitSentences(cleanForSpeech(text));
-        if (chunks.length === 0) return resolve();
+        if (!synth || chunks.length === 0) return resolve();
         synth.cancel();
         const { voice, available, female } = pickVoice(langRef.current);
         if (!available) {
@@ -93,15 +112,77 @@ export function useVoiceChat(onUtterance: (text: string) => Promise<string | nul
     []
   );
 
+  // Main voice: neural speech from /api/tts. Every sentence is requested up front and played in order,
+  // so while one sentence is playing the next is already being prepared. Any failure drops to the browser voice.
+  const speak = useCallback(
+    async (text: string) => {
+      const chunks = splitSentences(cleanForSpeech(text));
+      if (chunks.length === 0) return;
+      cancelSpeech();
+
+      // Too many recent failures: don't make the caller wait on a service that is down.
+      if (ttsFailures.current >= 2 || !audioRef.current) return speakWithBrowser(chunks);
+
+      const ctrl = new AbortController();
+      abortRef.current = ctrl;
+      const clips = chunks.map((c) =>
+        fetch('/api/tts', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ text: c }),
+          signal: ctrl.signal,
+        })
+          .then((r) => (r.ok ? r.blob() : Promise.reject(new Error('tts ' + r.status))))
+          .catch(() => null),
+      );
+
+      setNotice(null);
+      const audio = audioRef.current;
+      for (let i = 0; i < chunks.length; i++) {
+        const blob = await clips[i];
+        if (ctrl.signal.aborted || !activeRef.current) return;
+        if (!blob) {
+          ttsFailures.current += 1;
+          ctrl.abort();
+          return speakWithBrowser(chunks.slice(i));
+        }
+        ttsFailures.current = 0;
+        const url = URL.createObjectURL(blob);
+        const played = await new Promise<boolean>((resolve) => {
+          const done = (ok: boolean) => {
+            clearTimeout(watchdog);
+            audio.onended = null;
+            audio.onerror = null;
+            URL.revokeObjectURL(url);
+            resolve(ok);
+          };
+          // If the clip never finishes (stalled decode), move on rather than freeze the call.
+          const watchdog = setTimeout(() => { audio.pause(); done(true); }, 20000);
+          audio.onended = () => done(true);
+          audio.onerror = () => done(false);
+          audio.src = url;
+          audio.play().catch(() => done(false));
+        });
+        if (ctrl.signal.aborted || !activeRef.current) return;
+        if (!played) {
+          ttsFailures.current += 1;
+          ctrl.abort();
+          return speakWithBrowser(chunks.slice(i));
+        }
+      }
+    },
+    [cancelSpeech, speakWithBrowser]
+  );
+
   const stop = useCallback(() => {
     activeRef.current = false;
     turnRef.current += 1;
     recRef.current?.abort();
-    window.speechSynthesis?.cancel();
+    cancelSpeech();
     setActive(false);
     setState('idle');
     setInterim('');
-  }, []);
+  }, [cancelSpeech]);
 
   const listen = useCallback(() => {
     const Ctor = getRecognitionCtor();
@@ -213,6 +294,12 @@ export function useVoiceChat(onUtterance: (text: string) => Promise<string | nul
       setActive(true);
       // iOS Safari only allows speech synthesis that was unlocked by a user gesture.
       window.speechSynthesis?.speak(new SpeechSynthesisUtterance(''));
+      // Same idea for the neural voice: create the audio element and play a silent clip inside this tap.
+      if (!audioRef.current) audioRef.current = new Audio();
+      audioRef.current.src = SILENT_WAV;
+      void audioRef.current.play().catch(() => {
+        audioRef.current = null; // autoplay blocked: use the browser voice instead
+      });
       if (!greeting) {
         listen();
         return;
@@ -232,7 +319,7 @@ export function useVoiceChat(onUtterance: (text: string) => Promise<string | nul
   const tapOrb = useCallback(() => {
     if (!activeRef.current) return;
     if (state === 'speaking') {
-      window.speechSynthesis.cancel();
+      cancelSpeech();
       listen();
     } else if (state === 'listening') {
       recRef.current?.stop();
@@ -241,7 +328,7 @@ export function useVoiceChat(onUtterance: (text: string) => Promise<string | nul
       setError(null);
       listen();
     }
-  }, [state, listen]);
+  }, [state, listen, cancelSpeech]);
 
   // One-shot dictation into the text box (no auto-send, so names and emails can be corrected).
   const toggleDictation = useCallback(

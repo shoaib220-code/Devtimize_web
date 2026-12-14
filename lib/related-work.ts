@@ -125,10 +125,6 @@ const INDUSTRY_WORK: Record<string, { note?: string; slugs: string[] }> = {
     note: 'Related websites we built for local trades businesses.',
     slugs: ['parker-electrical-solutions', 'electrical-instincts-harlow', 'defence-cooling-centre', 'fix-uk-electricians'],
   },
-  'handyman-websites': {
-    note: 'Two concept websites we built ourselves to show what a handyman site can be. They are demos, not delivered client projects.',
-    slugs: ['handyman-alive-workshop', 'handyman-sacramento-concept', 'electrical-instincts-harlow', 'parker-electrical-solutions'],
-  },
   'roofing-websites': {
     note: 'Related websites we built for local trades businesses.',
     slugs: ['parker-electrical-solutions', 'starlit-electrical-birmingham', 'rodriguez-hvac-remodeling', 'fix-uk-electricians'],

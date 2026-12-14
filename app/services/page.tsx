@@ -36,7 +36,7 @@ const INDUSTRY_LINKS = [
   { label: 'Restaurant websites', href: '/industries/restaurant-websites' },
   { label: 'HVAC websites', href: '/industries/hvac-websites' },
   { label: 'Plumber websites', href: '/industries/plumber-websites' },
-  { label: 'Handyman websites', href: '/industries/handyman-websites' },
+  { label: 'Handyman websites', href: '/handyman/website-design' },
   { label: 'Roofing websites', href: '/industries/roofing-websites' },
   { label: 'Med spa websites', href: '/industries/medspa-websites' },
 ];

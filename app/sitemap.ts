@@ -1,6 +1,7 @@
 import { MetadataRoute } from 'next';
 import { services } from '@/lib/services-data';
 import { projects } from '@/lib/projects-data';
+import { trades, SERVICE_SLUGS } from '@/lib/trades';
 import { blogPosts } from '@/lib/blog-data';
 import { landingPages } from '@/lib/landing-pages-data';
 import { canonicalUrl } from '@/lib/seo';
@@ -13,7 +14,6 @@ const INDUSTRY_SLUGS = [
   'medspa-websites',
   'roofing-websites',
   'plumber-websites',
-  'handyman-websites',
   'restaurant-websites',
   'real-estate-websites',
 ];
@@ -79,5 +79,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly',
   }));
 
-  return [...staticPages, ...servicePages, ...projectPages, ...industryPages, ...blogPages, ...landingPagesSitemap];
+  // Hub, then each live trade: trade home plus its three service pages.
+  const tradePaths = ['/home-service-marketing', ...trades.flatMap((t) => [`/${t.slug}`, ...SERVICE_SLUGS.map((s) => `/${t.slug}/${s}`)])];
+  const tradePages: MetadataRoute.Sitemap = tradePaths.map((path) => ({
+    url: canonicalUrl(path),
+    priority: path === '/home-service-marketing' ? 0.9 : 0.8,
+    changeFrequency: 'monthly',
+  }));
+
+  return [...staticPages, ...tradePages, ...servicePages, ...projectPages, ...industryPages, ...blogPages, ...landingPagesSitemap];
 }

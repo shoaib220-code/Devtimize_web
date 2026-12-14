@@ -13,7 +13,7 @@
 - Facebook: https://www.facebook.com/p/Devtimize-61579934221770/
 
 ## Services
-- Web Development (https://www.devtimize.com/services/web-development): React, MERN, Laravel, Flask, ASP.NET Core, .NET — $150–$5,000
+- Web Development (https://www.devtimize.com/services/web-development): React, MERN, Laravel, Flask, ASP.NET Core, .NET — projects from $1,000, typically $1,000–$5,000
 - Mobile & Desktop (https://www.devtimize.com/services/mobile-desktop): Flutter (iOS/Android), WPF, Tkinter — $300–$4,000
 - AI & Automation (https://www.devtimize.com/services/ai-automation): Python chatbots, RAG systems, trading bots, TensorFlow, LangChain — $500–$8,000
 - APIs & Integrations (https://www.devtimize.com/services/apis-integrations): REST APIs, Stripe, OneSignal, third-party services — $200–$3,000
@@ -45,14 +45,14 @@ Pricing: systems typically range from $1,000-3,000 setup and $250-1,200/month de
 - 5/5 stars from Nadeem (IT Care) — changed the way their team works
 
 ## Pricing
-- Simple sites: from $150
+- Websites: projects from $1,000
 - Web/mobile apps: $500–$2,500
 - AI systems & bots: $2,000+
 - AI Receptionist: $1,000-3,000 setup, $250-1,200/month depending on scope — book a call for an exact quote
 - Free custom quote: devtimize@gmail.com
 
 ## Questions we answer (guides)
-- How much does a handyman website cost? A simple site is typically $150–$1,000; a multi-page site with a page per service, local SEO and a quote form typically $1,000–$3,000. https://www.devtimize.com/blog/how-much-does-a-handyman-website-cost
+- How much does a handyman website cost? Projects start from $1,000; a multi-page site with a page per service, local SEO and a quote form typically $1,000–$3,000. https://www.devtimize.com/blog/how-much-does-a-handyman-website-cost
 - Can an AI receptionist answer calls for a handyman? Yes, for routine enquiries and bookings; urgent jobs should be passed to a person. https://www.devtimize.com/blog/ai-receptionist-for-handyman-businesses
 - How do you appear in Google AI Overviews? There is no special trick: answer specific questions clearly, keep business details consistent, show real experience and earn genuine reviews. https://www.devtimize.com/blog/how-to-appear-in-google-ai-overviews
 - What is an AI receptionist? Software that answers business calls in a natural voice and handles questions and bookings. https://www.devtimize.com/blog/what-is-an-ai-receptionist
@@ -60,6 +60,15 @@ Pricing: systems typically range from $1,000-3,000 setup and $250-1,200/month de
 - AI search and local business visibility: https://www.devtimize.com/blog/ai-search-local-business-visibility
 - How much does a small business website cost? https://www.devtimize.com/blog/how-much-does-a-small-business-website-cost
 
-## Handyman websites
-- Handyman website design: https://www.devtimize.com/industries/handyman-websites
+## Home Service Businesses
+Marketing for US home service businesses (trades): a website with a page for each job, Google Business Profile and local SEO, and an AI receptionist for missed calls. Growth Package (website, Google Business Profile optimization, local SEO) from $1,500. AI receptionist: $1,000-3,000 setup, $250-1,200/month depending on scope. Written quote before any work starts.
+- Home service marketing overview: https://www.devtimize.com/home-service-marketing
+- Electricians: https://www.devtimize.com/electrician
+  - Electrician website design (a page per service, emergency call-outs, quote form): https://www.devtimize.com/electrician/website-design
+  - Electrician SEO and Google Maps, with the Parker Electrical Solutions UK case study as the example: https://www.devtimize.com/electrician/seo
+  - AI receptionist for electricians (urgent calls flagged, appointments booked): https://www.devtimize.com/electrician/ai-receptionist
+- Handymen: https://www.devtimize.com/handyman
+  - Handyman website design (a page for every job, price guides, photo quotes): https://www.devtimize.com/handyman/website-design
+  - Handyman SEO and Google Maps (job and town searches): https://www.devtimize.com/handyman/seo
+  - AI receptionist for handymen (takes the job and address, books estimates): https://www.devtimize.com/handyman/ai-receptionist
 - Concept builds (demos we made ourselves, not delivered client projects): "The Workshop" scroll-driven handyman site (https://www.devtimize.com/projects/handyman-alive-workshop) and a Sacramento handyman conversion site (https://www.devtimize.com/projects/handyman-sacramento-concept)

@@ -234,7 +234,7 @@ const posts: BlogPost[] = [
       lead('Quotes for the same website can differ by a factor of ten. That is not always because someone is overcharging. It is usually because they are quoting for different things.'),
       h2('Typical price bands'),
       ul([
-        '<strong>Simple brochure website ($150–$1,000):</strong> a handful of pages, contact details and a form, built on a template or lightweight custom build.',
+        '<strong>Simple brochure website (from $1,000):</strong> a handful of pages, contact details and a form, built on a template or lightweight custom build.',
         '<strong>Service business site with local SEO and booking ($1,000–$3,000):</strong> a page for each service and area, fast loading, call and quote buttons, tracking, and a booking or enquiry flow.',
         '<strong>Custom portal, dashboard or e-commerce ($1,500–$5,000+):</strong> logins, payments, integrations or bespoke features.',
       ]),
@@ -416,7 +416,7 @@ const posts: BlogPost[] = [
     content: [
       lead('A handyman website can cost anything from a few hundred dollars to several thousand. The difference is rarely greed: it is what each quote includes. Here is how to compare them.'),
       h2('The short answer'),
-      p('A simple handyman website usually costs <strong>$150–$1,000</strong>. A site with a page for each service, local SEO, a photo quote form and tracking typically costs <strong>$1,000–$3,000</strong>. Custom features such as online booking, customer logins or payments start higher. These are the ranges we work in; other agencies and freelancers price differently, so always compare what is included.'),
+      p('A handyman website starts from <strong>$1,000</strong>. A site with a page for each service, local SEO, a photo quote form and tracking typically costs <strong>$1,000–$3,000</strong>. Custom features such as online booking, customer logins or payments start higher. These are the ranges we work in; other agencies and freelancers price differently, so always compare what is included.'),
       h2('What changes the price'),
       ul([
         '<strong>Number of pages.</strong> One page per service (drywall repair, TV mounting, painting) and per main area is what helps you appear in local searches, but each page takes time to write properly.',
@@ -438,7 +438,7 @@ const posts: BlogPost[] = [
       h2('How to judge whether it is worth it'),
       p('Work out what one extra job per month is worth to you. If a site brings you one or two more good jobs a month, even a mid-range site pays for itself quickly. For the wider picture, read our guide to the ' + a('/blog/how-much-does-a-small-business-website-cost', 'cost of a small business website') + '.'),
       h2('See what a modern handyman site can look like'),
-      p('We built two concept sites to show what is possible: ' + a('/projects/handyman-alive-workshop', 'a scroll-driven demo where a house gets repaired as you scroll') + ' and ' + a('/projects/handyman-sacramento-concept', 'a conversion-focused Sacramento handyman site') + '. They are demos, not delivered client projects. Our ' + a('/industries/handyman-websites', 'handyman website design page') + ' explains what we build.'),
+      p('We built two concept sites to show what is possible: ' + a('/projects/handyman-alive-workshop', 'a scroll-driven demo where a house gets repaired as you scroll') + ' and ' + a('/projects/handyman-sacramento-concept', 'a conversion-focused Sacramento handyman site') + '. They are demos, not delivered client projects. Our ' + a('/handyman/website-design', 'handyman website design') + ' and ' + a('/handyman/seo', 'handyman SEO') + ' pages explain what we build.'),
       cta('Want an exact price for your handyman website?', 'Tell us your services and the areas you cover and we will send a written quote, including what you do not need.', '/contact', 'Get a quote'),
     ].join('\n'),
     author: AUTHOR,
@@ -476,7 +476,7 @@ const posts: BlogPost[] = [
       h2('Is it worth it for a one-person business?'),
       p('Estimate how many calls you miss in a week and what an average job is worth. Our ' + a('/blog/how-much-revenue-does-a-missed-call-cost', 'missed call revenue guide') + ' shows the arithmetic. Many handymen start with after-hours and busy-time calls only, which keeps the cost and risk low.'),
       h2('Test before you commit'),
-      p('Call a demo and try it with real questions. You can hear one on our ' + a('/demo', 'demo page') + ' or read more about ' + a('/ai-receptionist', 'our AI receptionist') + '. For the website side of the same problem, see our ' + a('/industries/handyman-websites', 'handyman website design page') + '.'),
+      p('Call a demo and try it with real questions. You can hear one on our ' + a('/demo', 'demo page') + ' or read more about ' + a('/ai-receptionist', 'our AI receptionist') + '. For the website side of the same problem, see our ' + a('/handyman/ai-receptionist', 'AI receptionist for handymen page') + ' and our ' + a('/handyman/website-design', 'handyman website design page') + '.'),
       cta('Want to hear it answer calls for your business?', 'Tell us your services and areas and we will set up a demo that sounds like your business.', '/contact', 'Request a demo'),
     ].join('\n'),
     author: AUTHOR,
@@ -515,7 +515,7 @@ const posts: BlogPost[] = [
       h2('How to check where you stand'),
       p('Ask the assistants the questions your customers ask, for example “who is a reliable handyman in your town?” or “how much does a TV mounting cost in your area?”. Note whether you appear, what they say about you and what is wrong or missing. Then fix the pages and listings that feed those answers.'),
       h2('Where to go next'),
-      p('Read our broader guide to ' + a('/blog/ai-search-local-business-visibility', 'AI search and local business visibility') + ', fix your profile with the ' + a('/blog/google-business-profile-checklist-local-business', 'Google Business Profile checklist') + ' and see how the same method worked in our ' + a('/blog/parker-electrical-solutions-seo-case-study', 'Parker Electrical Solutions case study') + '.'),
+      p('Read our broader guide to ' + a('/blog/ai-search-local-business-visibility', 'AI search and local business visibility') + ', fix your profile with the ' + a('/blog/google-business-profile-checklist-local-business', 'Google Business Profile checklist') + ' and see how the same method worked in our ' + a('/blog/parker-electrical-solutions-seo-case-study', 'Parker Electrical Solutions case study') + '. If you run a handyman business, our ' + a('/handyman/seo', 'handyman SEO page') + ' applies it to your trade.'),
       cta('Want us to check how AI describes your business?', 'We will ask the main assistants about your business and tell you what to fix, in plain language.', '/contact', 'Get an AI visibility check'),
     ].join('\n'),
     author: AUTHOR,
@@ -556,7 +556,7 @@ const posts: BlogPost[] = [
         'Replacing a human for emergencies, which should be passed to a person.',
       ]),
       h2('Who it suits'),
-      p('Businesses where missing a call means losing a customer: clinics, trades, handymen, law firms and restaurants. See how it applies to ' + a('/blog/ai-receptionist-for-handyman-businesses', 'handymen') + ', ' + a('/blog/ai-receptionist-for-hvac-companies', 'HVAC companies') + ' and ' + a('/blog/ai-receptionist-for-clinics-medical-practices', 'clinics') + '.'),
+      p('Businesses where missing a call means losing a customer: clinics, trades, handymen, law firms and restaurants. See how it applies to ' + a('/blog/ai-receptionist-for-handyman-businesses', 'handymen') + ' (and our ' + a('/handyman/ai-receptionist', 'handyman AI receptionist page') + '), ' + a('/electrician/ai-receptionist', 'electricians') + ', ' + a('/blog/ai-receptionist-for-hvac-companies', 'HVAC companies') + ' and ' + a('/blog/ai-receptionist-for-clinics-medical-practices', 'clinics') + '.'),
       h2('What it costs and how it compares'),
       p('Typical pricing is $1,000–$3,000 to set up and $250–$1,200 a month for a small business; our ' + a('/blog/how-much-does-an-ai-receptionist-cost', 'pricing guide') + ' explains the detail, and ' + a('/blog/ai-receptionist-vs-answering-service-vs-hiring', 'this comparison') + ' sets it against answering services and hiring staff.'),
       cta('Want to hear one answer a call?', 'Try our live demo or ask us to set one up for your business.', '/demo', 'Hear the demo'),
@@ -642,7 +642,7 @@ const FAQS: Record<string, { q: string; a: string }[]> = {
   "how-much-does-a-small-business-website-cost": [
     {
       "q": "How much does a small business website cost?",
-      "a": "Simple brochure sites typically run $150–$1,000, service business sites with local SEO and booking $1,000–$3,000, and custom portals or e-commerce $1,500–$5,000 or more."
+      "a": "Simple brochure sites typically start from $1,000, service business sites with local SEO and booking $1,000–$3,000, and custom portals or e-commerce $1,500–$5,000 or more."
     },
     {
       "q": "Why do website quotes vary so much?",
@@ -698,7 +698,7 @@ const FAQS: Record<string, { q: string; a: string }[]> = {
   "how-much-does-a-handyman-website-cost": [
     {
       "q": "How much does a handyman website cost?",
-      "a": "A simple handyman website usually costs $150–$1,000, and a site with a page per service, local SEO and a quote form typically costs $1,000–$3,000. Custom booking, logins or payments cost more."
+      "a": "A handyman website starts from $1,000, and a site with a page per service, local SEO and a quote form typically costs $1,000–$3,000. Custom booking, logins or payments cost more."
     },
     {
       "q": "Can I build a handyman website myself?",

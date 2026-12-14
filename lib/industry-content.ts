@@ -118,7 +118,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Process and pricing',
         paragraphs: [
-          'We start with a free call about your practice, then agree the pages, booking route and timeline. Dental websites usually fall within our web-development range of $150–$5,000 depending on the number of treatment pages and the integration needed; you receive a written quote before any work starts. See [web development for UK small businesses](/web-development-uk) or [website development in Kuwait](/web-development-kuwait) for local-currency guides.',
+          'We start with a free call about your practice, then agree the pages, booking route and timeline. Dental websites usually fall within our web-development range of $1,000–$5,000 depending on the number of treatment pages and the integration needed; you receive a written quote before any work starts. See [web development for UK small businesses](/web-development-uk) or [website development in Kuwait](/web-development-kuwait) for local-currency guides.',
         ],
       },
     ],
@@ -201,7 +201,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Process and pricing',
         paragraphs: [
-          'We start with a free call, agree the practice areas and pages, build in stages and launch with Search Console set up. Law firm websites usually fall within our $150–$5,000 web range depending on the number of practice areas and features; you receive a written quote first. See [web development for UK small businesses](/web-development-uk) and [website development in Kuwait](/web-development-kuwait).',
+          'We start with a free call, agree the practice areas and pages, build in stages and launch with Search Console set up. Law firm websites usually fall within our $1,000–$5,000 web range depending on the number of practice areas and features; you receive a written quote first. See [web development for UK small businesses](/web-development-uk) and [website development in Kuwait](/web-development-kuwait).',
         ],
       },
     ],
@@ -285,7 +285,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Process and pricing',
         paragraphs: [
-          'We begin with a free call about your stock, how listings are managed and who you want to attract. Real estate sites usually fall within our $150–$5,000 web range depending on listing volume and integrations; you receive a written quote first. See [web development for UK small businesses](/web-development-uk) for GBP guidance.',
+          'We begin with a free call about your stock, how listings are managed and who you want to attract. Real estate sites usually fall within our $1,000–$5,000 web range depending on listing volume and integrations; you receive a written quote first. See [web development for UK small businesses](/web-development-uk) for GBP guidance.',
         ],
       },
     ],
@@ -360,7 +360,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Process and pricing',
         paragraphs: [
-          'We start with a free call, plan the menu structure and booking route, build in stages and launch with Search Console set up. Restaurant sites usually fall within our $150–$5,000 web range depending on ordering and booking features; you receive a written quote first. See [website development in Kuwait](/web-development-kuwait) and [web development for UK small businesses](/web-development-uk).',
+          'We start with a free call, plan the menu structure and booking route, build in stages and launch with Search Console set up. Restaurant sites usually fall within our $1,000–$5,000 web range depending on ordering and booking features; you receive a written quote first. See [website development in Kuwait](/web-development-kuwait) and [web development for UK small businesses](/web-development-uk).',
         ],
       },
     ],
@@ -433,7 +433,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Process and pricing',
         paragraphs: [
-          'We begin with a free call about your services and the areas you cover, build in stages and launch with Search Console set up. HVAC sites usually fall within our $150–$5,000 web range depending on the number of service and area pages; you receive a written quote first. See [web development for UK small businesses](/web-development-uk) and [our related project, Rodriguez HVAC & Remodeling](/projects/rodriguez-hvac-remodeling).',
+          'We begin with a free call about your services and the areas you cover, build in stages and launch with Search Console set up. HVAC sites usually fall within our $1,000–$5,000 web range depending on the number of service and area pages; you receive a written quote first. See [web development for UK small businesses](/web-development-uk) and [our related project, Rodriguez HVAC & Remodeling](/projects/rodriguez-hvac-remodeling).',
         ],
       },
     ],
@@ -507,7 +507,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Process and pricing',
         paragraphs: [
-          'We start with a free call about your services and areas, build in stages and launch with Search Console set up. Plumber sites usually fall within our $150–$5,000 web range depending on the number of pages and features; you get a written quote first. See [web development for UK small businesses](/web-development-uk) and [SEO services for UK small businesses](/seo-services-uk).',
+          'We start with a free call about your services and areas, build in stages and launch with Search Console set up. Plumber sites usually fall within our $1,000–$5,000 web range depending on the number of pages and features; you get a written quote first. See [web development for UK small businesses](/web-development-uk) and [SEO services for UK small businesses](/seo-services-uk).',
         ],
       },
     ],
@@ -521,74 +521,6 @@ export const industryPages: IndustryPage[] = [
     related: [AI_REC, WEB_UK, SEO_UK, PARKER],
     ctaHeading: 'Be the plumber they ring first',
     ctaText: 'Book a free call and we will suggest the quickest improvements to your website and local search presence.',
-  },
-
-  /* ---------------------------------------------------------------- HANDYMAN */
-  {
-    slug: 'handyman-websites',
-    metaTitle: 'Handyman Website Design — More Calls & Quote Requests',
-    metaDescription:
-      'Handyman website design that turns local searches into calls and quote requests: a page per service, tap-to-call, service areas, photo quotes and local SEO.',
-    ogTitle: 'Handyman Website Design',
-    ogSubtitle: 'More calls and quote requests',
-    breadcrumbLabel: 'Handyman Website Design',
-    kicker: 'Handyman businesses',
-    h1: 'Handyman Website Design That Brings in Calls and Quote Requests',
-    subheading: 'Small jobs, searched for in a hurry.',
-    lead:
-      'A homeowner with a hole in the wall, a TV to mount or a leaking tap searches on their phone and calls the first handyman who looks reliable and local. A handyman website should answer three questions in seconds: do you do my job, do you cover my area, and how do I reach you?',
-    painHeading: 'What costs handymen jobs online',
-    painPoints: [
-      { title: 'One page for every job', desc: 'A single “services” list gives Google and customers nothing specific to match against “TV mounting near me” or “drywall repair”.' },
-      { title: 'No sense of price', desc: 'Visitors who cannot tell whether you are affordable usually call someone who shows a range or a starting price.' },
-      { title: 'A slow, hard-to-tap phone number', desc: 'Most searches happen on a phone. If calling takes more than one tap, many people give up.' },
-    ],
-    featuresHeading: 'What a handyman website needs',
-    features: [
-      { title: 'A page for each service', desc: 'Drywall repair, painting, mounting, assembly, door and fixture work, each with its own page, photos and questions answered.' },
-      { title: 'Tap-to-call and text buttons', desc: 'Always within reach on mobile, with your hours and response time stated plainly.' },
-      { title: 'Service-area coverage', desc: 'The towns and ZIP codes or postcodes you actually serve, so you appear in local searches and visitors know you cover them.' },
-      { title: 'Photo-based quote form', desc: 'Customers describe the job and attach a photo so you can quote quickly and accurately.' },
-      { title: 'Real reviews and real job photos', desc: 'Your genuine Google reviews and before-and-after photos, never stock images presented as your work.' },
-      { title: 'Straight answers to common questions', desc: 'Pricing guidance, what is included, how soon you can come: written so search engines and AI assistants can quote it.' },
-    ],
-    sections: [
-      {
-        heading: 'How handymen get found in “handyman near me” searches',
-        paragraphs: [
-          'Local results draw on three things: your Google Business Profile, your reviews and your website. The website’s job is to confirm what you do and where, in clear specific pages. We build a page per service and per main area, keep your business details consistent, make the site fast on mobile and add structured data describing your business and services. Our [Google Business Profile checklist](/blog/google-business-profile-checklist-local-business) covers the profile side.',
-        ],
-      },
-      {
-        heading: 'A site people remember, not just a list of services',
-        paragraphs: [
-          'Most handyman sites look the same. To show what is possible, we built two concept websites: [a scroll-driven demo where a house gets repaired as you scroll](/projects/handyman-alive-workshop) and [a conversion-focused Sacramento handyman site with a page for every service](/projects/handyman-sacramento-concept). Both are demos we made ourselves, not delivered client projects, and every sample review, statistic or photo in them is labelled as such.',
-        ],
-      },
-      {
-        heading: 'Do not lose the call you cannot answer',
-        paragraphs: [
-          'You cannot answer the phone while on a ladder. The [AI receptionist](/ai-receptionist) answers every call, takes the job details and address, and books a visit or passes urgent jobs to your mobile, so a missed call does not become a lost job. See [how an AI receptionist can answer calls for a handyman](/blog/ai-receptionist-for-handyman-businesses).',
-        ],
-      },
-      {
-        heading: 'Process and pricing',
-        paragraphs: [
-          'We start with a free call about your services and the areas you cover, build in stages and launch with Search Console set up. Handyman sites usually fall within our $150–$5,000 web range depending on the number of pages and features, and you get a written quote first. Read [what a handyman website costs](/blog/how-much-does-a-handyman-website-cost) for what drives the price.',
-        ],
-      },
-    ],
-    faqs: [
-      { q: 'What should a handyman website include?', a: 'A page for each main service, visible call and text buttons, the areas you serve, real reviews and job photos, a quote form that accepts a photo, and honest answers on pricing and availability.' },
-      { q: 'How much does a handyman website cost?', a: 'A simple handyman site starts from about $150 with us, and a multi-page site with service pages, quote form and local SEO usually lands in the low thousands. You get a written quote before any work starts. See [the cost guide](/blog/how-much-does-a-handyman-website-cost).' },
-      { q: 'Do I need a website if I have a Google Business Profile and Facebook?', a: 'A Google Business Profile is essential, but a website gives you pages that rank for specific jobs and areas, a place to show prices and photos, and something you own. See [do you need a website if you have Instagram](/blog/do-you-need-a-website-if-you-have-instagram).' },
-      { q: 'Can a website help me appear in AI answers like Google AI Overviews?', a: 'It can help. Clear factual pages, consistent business details, structured data and genuine reviews make your business easier for search engines and assistants to understand and cite. Nobody can guarantee a placement.' },
-      { q: 'Can customers send a photo of the job?', a: 'Yes. An optional photo upload on the quote form lets you give a faster, more accurate quote.' },
-      { q: 'Can missed calls be answered automatically?', a: 'Yes. Our [AI receptionist](/ai-receptionist) answers calls, takes the details and books visits.' },
-    ],
-    related: [AI_REC, WEB_UK, SEO_UK, PARKER],
-    ctaHeading: 'Be the handyman they call first',
-    ctaText: 'Book a free call and we will point out the quickest improvements to your website and local search presence.',
   },
 
   /* ----------------------------------------------------------------- ROOFING */
@@ -650,7 +582,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Process and pricing',
         paragraphs: [
-          'We start with a free call about your services, areas and best past jobs, build in stages and launch with Search Console set up. Roofing sites usually fall within our $150–$5,000 web range depending on gallery and page count; you receive a written quote first. See [web development for UK small businesses](/web-development-uk).',
+          'We start with a free call about your services, areas and best past jobs, build in stages and launch with Search Console set up. Roofing sites usually fall within our $1,000–$5,000 web range depending on gallery and page count; you receive a written quote first. See [web development for UK small businesses](/web-development-uk).',
         ],
       },
     ],
@@ -726,7 +658,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Process and pricing',
         paragraphs: [
-          'We start with a free call about your treatments and brand, build in stages and launch with Search Console set up. Med spa sites usually fall within our $150–$5,000 web range depending on the number of treatments and integrations; you get a written quote first. See [web development for UK small businesses](/web-development-uk) and [website development in Kuwait](/web-development-kuwait).',
+          'We start with a free call about your treatments and brand, build in stages and launch with Search Console set up. Med spa sites usually fall within our $1,000–$5,000 web range depending on the number of treatments and integrations; you get a written quote first. See [web development for UK small businesses](/web-development-uk) and [website development in Kuwait](/web-development-kuwait).',
         ],
       },
     ],

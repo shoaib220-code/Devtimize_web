@@ -42,7 +42,7 @@ const FAQ_SCHEMA = {
       "name": "How much does it cost to hire Devtimize?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Pricing starts from approximately $150–400 for simple websites, $500–2,500 for full web or mobile apps, and $2,000+ for complex AI systems. All projects receive a free custom quote within 24 hours at devtimize@gmail.com."
+        "text": "Projects start from $1,000 for websites, $500–2,500 for full web or mobile apps, and $2,000+ for complex AI systems. All projects receive a free custom quote within 24 hours at devtimize@gmail.com."
       }
     },
     {

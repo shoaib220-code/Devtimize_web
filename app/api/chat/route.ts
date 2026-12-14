@@ -45,7 +45,7 @@ REAL CLIENT TESTIMONIALS:
 - Nadeem (IT Care): "changed the way we work... Highly recommended"
 
 PRICING GUIDE — GENERAL DEV SERVICES (be transparent, not salesy):
-- Simple websites / landing pages: starting ~$150–400
+- Websites / landing pages: projects from $1,000 (Growth Package for home service businesses from $1,500)
 - Full web apps / mobile apps: ~$500–2,500
 - AI systems / bots / complex portals: $2,000+
 - Free quote always available — no obligation

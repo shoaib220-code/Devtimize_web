@@ -3,7 +3,7 @@ import { PUBLIC_PRICING_RANGE } from '@/lib/ai-receptionist-data';
 export const homeFaqs = [
   {
     q: 'How much does custom web development cost from Devtimize?',
-    a: 'Web development projects typically cost $150–$5,000, depending on scope. A simple site starts around $150. A custom portal, dashboard, or e-commerce platform is usually $1,500–$5,000.',
+    a: 'Web development projects typically cost $1,000–$5,000, depending on scope. Projects start from $1,000. A custom portal, dashboard, or e-commerce platform is usually $1,500–$5,000.',
   },
   {
     q: 'Does Devtimize work with clients outside Pakistan?',

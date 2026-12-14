@@ -66,7 +66,7 @@ export const serviceContent: Record<string, ServiceContent> = {
       {
         heading: 'Pricing',
         paragraphs: [
-          'Web projects typically cost between $150 and $5,000 depending on scope. A simple business site sits at the lower end; a bilingual site, online store or customer portal costs more. You receive a written scope and exact price before any work starts. See the market pages for local-currency guides: [website development in Kuwait](/web-development-kuwait) (KWD) and [web development for UK small businesses](/web-development-uk) (GBP).',
+          'Web projects typically cost between $1,000 and $5,000 depending on scope. A simple business site sits at the lower end; a bilingual site, online store or customer portal costs more. You receive a written scope and exact price before any work starts. See the market pages for local-currency guides: [website development in Kuwait](/web-development-kuwait) (KWD) and [web development for UK small businesses](/web-development-uk) (GBP).',
         ],
       },
       {

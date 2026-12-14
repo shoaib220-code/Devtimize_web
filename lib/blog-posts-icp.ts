@@ -406,6 +406,166 @@ const posts: BlogPost[] = [
     category: 'Local SEO',
     readTime: '5 min read',
   },
+  {
+    id: '24',
+    slug: 'how-much-does-a-handyman-website-cost',
+    title: 'How Much Does a Handyman Website Cost in 2026?',
+    seoTitle: 'Handyman Website Cost in 2026: Real Price Ranges',
+    excerpt: 'What a handyman website really costs: simple sites, sites with a page per service and local SEO, and what pushes the price up or down.',
+    metaDescription: 'Handyman website cost in 2026: typical price ranges for a simple site, a multi-page service site with local SEO and a custom build, and what changes the price.',
+    content: [
+      lead('A handyman website can cost anything from a few hundred dollars to several thousand. The difference is rarely greed: it is what each quote includes. Here is how to compare them.'),
+      h2('The short answer'),
+      p('A simple handyman website usually costs <strong>$150–$1,000</strong>. A site with a page for each service, local SEO, a photo quote form and tracking typically costs <strong>$1,000–$3,000</strong>. Custom features such as online booking, customer logins or payments start higher. These are the ranges we work in; other agencies and freelancers price differently, so always compare what is included.'),
+      h2('What changes the price'),
+      ul([
+        '<strong>Number of pages.</strong> One page per service (drywall repair, TV mounting, painting) and per main area is what helps you appear in local searches, but each page takes time to write properly.',
+        '<strong>Content and photos.</strong> Real photos of your work and honest descriptions cost more effort than stock images and filler text, and perform better.',
+        '<strong>Quote form and integrations.</strong> A form that emails you is simple. One that accepts photos, texts you or feeds a booking calendar takes more work.',
+        '<strong>Local SEO setup.</strong> Structured data, a clean site structure, a Google Business Profile that matches your site and Search Console setup.',
+        '<strong>Design and motion.</strong> A template looks like everyone else’s. A distinctive design with animation is more work but helps you stand out.',
+      ]),
+      h2('What you should get for the money'),
+      ul([
+        'A site that loads quickly on a phone and has a call or text button on every screen.',
+        'A page for each main service and a section covering the areas you serve.',
+        'A quote form you actually receive, tested before launch.',
+        'Your real reviews and photos, not invented ones.',
+        'Ownership: you should own the domain and the site files.',
+      ]),
+      h2('Ongoing costs to expect'),
+      p('Domain names and hosting are usually modest. Many owners also pay a monthly fee for updates and support. We cover this under a ' + a('/services/maintenance', 'maintenance plan') + ' if you want one. Ask any provider what happens if you leave.'),
+      h2('How to judge whether it is worth it'),
+      p('Work out what one extra job per month is worth to you. If a site brings you one or two more good jobs a month, even a mid-range site pays for itself quickly. For the wider picture, read our guide to the ' + a('/blog/how-much-does-a-small-business-website-cost', 'cost of a small business website') + '.'),
+      h2('See what a modern handyman site can look like'),
+      p('We built two concept sites to show what is possible: ' + a('/projects/handyman-alive-workshop', 'a scroll-driven demo where a house gets repaired as you scroll') + ' and ' + a('/projects/handyman-sacramento-concept', 'a conversion-focused Sacramento handyman site') + '. They are demos, not delivered client projects. Our ' + a('/industries/handyman-websites', 'handyman website design page') + ' explains what we build.'),
+      cta('Want an exact price for your handyman website?', 'Tell us your services and the areas you cover and we will send a written quote, including what you do not need.', '/contact', 'Get a quote'),
+    ].join('\n'),
+    author: AUTHOR,
+    date: '2026-12-14',
+    category: 'Handyman',
+    readTime: '5 min read',
+  },
+  {
+    id: '25',
+    slug: 'ai-receptionist-for-handyman-businesses',
+    title: 'Can an AI Receptionist Answer Calls for a Handyman?',
+    seoTitle: 'AI Receptionist for Handymen: Never Miss a Job Call',
+    excerpt: 'How an AI receptionist can answer calls while you are on a job: what it does well, where it needs a human and what it costs.',
+    metaDescription: 'Can an AI receptionist answer calls for a handyman? What it handles, what it should pass to you, typical costs and how to test one before you commit.',
+    content: [
+      lead('A handyman’s phone rings while both hands are busy. A missed call is often a lost job, because the caller simply rings the next number. An AI receptionist is one way to make sure the call is answered.'),
+      h2('The short answer'),
+      p('Yes. An AI receptionist can answer calls in a natural voice, ask what the job is and where, check your availability and book a visit or pass the details to you. It works best for routine enquiries. Emergencies and tricky jobs should be passed to you quickly.'),
+      h2('What it can do for a handyman'),
+      ul([
+        'Answer every call, including evenings, weekends and when you are on a ladder.',
+        'Ask the questions you would ask: what needs doing, the address, how urgent, whether photos are available.',
+        'Give straight answers about services, areas covered and rough price ranges you have approved.',
+        'Book a visit or estimate into your calendar, or text you the details.',
+        'Pass urgent calls, such as a leak or a broken lock, to your mobile.',
+      ]),
+      h2('What it should not do'),
+      ul([
+        'Quote firm prices for jobs it has not seen.',
+        'Promise arrival times you have not agreed.',
+        'Pretend to be human if asked.',
+      ]),
+      h2('What it costs'),
+      p('For a small business, a properly configured AI receptionist typically costs $1,000–$3,000 to set up and $250–$1,200 a month, depending on call volume, languages and integrations. A solo handyman with modest call volume will usually sit at the lower end. Our ' + a('/blog/how-much-does-an-ai-receptionist-cost', 'AI receptionist cost guide') + ' explains the numbers.'),
+      h2('Is it worth it for a one-person business?'),
+      p('Estimate how many calls you miss in a week and what an average job is worth. Our ' + a('/blog/how-much-revenue-does-a-missed-call-cost', 'missed call revenue guide') + ' shows the arithmetic. Many handymen start with after-hours and busy-time calls only, which keeps the cost and risk low.'),
+      h2('Test before you commit'),
+      p('Call a demo and try it with real questions. You can hear one on our ' + a('/demo', 'demo page') + ' or read more about ' + a('/ai-receptionist', 'our AI receptionist') + '. For the website side of the same problem, see our ' + a('/industries/handyman-websites', 'handyman website design page') + '.'),
+      cta('Want to hear it answer calls for your business?', 'Tell us your services and areas and we will set up a demo that sounds like your business.', '/contact', 'Request a demo'),
+    ].join('\n'),
+    author: AUTHOR,
+    date: '2026-12-14',
+    category: 'AI Receptionist',
+    readTime: '5 min read',
+  },
+  {
+    id: '26',
+    slug: 'how-to-appear-in-google-ai-overviews',
+    title: 'How Do You Appear in Google AI Overviews? A Guide for Local Businesses',
+    seoTitle: 'How to Appear in Google AI Overviews (Local Business)',
+    excerpt: 'What is known about how Google AI Overviews and other assistants choose sources, and the practical steps a local business can take.',
+    metaDescription: 'How local businesses can appear in Google AI Overviews and AI assistants: what is known, what helps, what is hype, and a step-by-step plan.',
+    content: [
+      lead('Everyone wants to know how to appear in Google’s AI Overviews and in assistants such as ChatGPT. The honest answer is that nobody outside the platforms knows the exact rules, but the practical steps are clear.'),
+      h2('The short answer'),
+      p('There is no special trick. Google’s own guidance says its AI features rely on the same search fundamentals as ordinary results: your pages must be indexed, accessible and genuinely useful. The pages that get cited tend to answer a specific question clearly, come from a business that is clearly identifiable, and are backed by consistent details and real reviews elsewhere.'),
+      h2('What helps a local business'),
+      ol([
+        '<strong>Answer real questions directly.</strong> Put the answer in the first one or two sentences of a page, then add detail. Use the question as a heading.',
+        '<strong>Be specific.</strong> “We repair drywall in Sacramento and Elk Grove, usually from $X” is more useful than “quality services”.',
+        '<strong>Keep your business details consistent.</strong> Name, address, phone, hours and services should match across your site, Google Business Profile and directories.',
+        '<strong>Show real experience.</strong> Case studies, named projects and photos of actual work.',
+        '<strong>Earn genuine reviews</strong> that mention the service and area in the customer’s own words.',
+        '<strong>Add structured data</strong> (such as LocalBusiness, Service and FAQ markup) so machines can read your details.',
+        '<strong>Keep the site fast and crawlable.</strong> A page that cannot be loaded cannot be quoted.',
+        '<strong>Keep pages up to date.</strong> Show when content was last updated and fix out-of-date prices and hours.',
+      ]),
+      h2('What is mostly noise'),
+      ul([
+        'Promises of guaranteed AI rankings.',
+        'Mass-produced pages with the town name swapped.',
+        'Keyword stuffing and hidden text.',
+      ]),
+      h2('How to check where you stand'),
+      p('Ask the assistants the questions your customers ask, for example “who is a reliable handyman in your town?” or “how much does a TV mounting cost in your area?”. Note whether you appear, what they say about you and what is wrong or missing. Then fix the pages and listings that feed those answers.'),
+      h2('Where to go next'),
+      p('Read our broader guide to ' + a('/blog/ai-search-local-business-visibility', 'AI search and local business visibility') + ', fix your profile with the ' + a('/blog/google-business-profile-checklist-local-business', 'Google Business Profile checklist') + ' and see how the same method worked in our ' + a('/blog/parker-electrical-solutions-seo-case-study', 'Parker Electrical Solutions case study') + '.'),
+      cta('Want us to check how AI describes your business?', 'We will ask the main assistants about your business and tell you what to fix, in plain language.', '/contact', 'Get an AI visibility check'),
+    ].join('\n'),
+    author: AUTHOR,
+    date: '2026-12-14',
+    category: 'Local SEO',
+    readTime: '6 min read',
+  },
+  {
+    id: '27',
+    slug: 'what-is-an-ai-receptionist',
+    title: 'What Is an AI Receptionist and How Does It Work?',
+    seoTitle: 'What Is an AI Receptionist? How It Works Explained',
+    excerpt: 'A plain-English explanation of AI receptionists: what they do, how a call is handled, what they cannot do and who they suit.',
+    metaDescription: 'What is an AI receptionist? A plain-English guide to how it answers calls, books appointments, hands over to humans and what it costs for small businesses.',
+    content: [
+      lead('An AI receptionist is software that answers your business phone, talks to callers in a natural voice and handles routine tasks such as answering questions and booking appointments.'),
+      h2('The short answer'),
+      p('It is a virtual front desk. When someone calls, it picks up, works out what they need, gives accurate answers from information you provide and then books an appointment, takes a message or passes the call to a person.'),
+      h2('How a call is handled'),
+      ol([
+        '<strong>The caller speaks.</strong> Speech recognition turns the voice into text.',
+        '<strong>The AI works out the request.</strong> A language model decides whether it is a booking, a question, an emergency or something else.',
+        '<strong>It checks your information.</strong> Services, opening hours, prices you have approved and your calendar.',
+        '<strong>It responds in a natural voice,</strong> and may ask follow-up questions such as name, address or preferred time.',
+        '<strong>It completes the task.</strong> It books the slot, sends you the details or transfers the call.',
+      ]),
+      h2('What it is good at'),
+      ul([
+        'Answering every call, day and night.',
+        'Routine questions about hours, services and location.',
+        'Booking and rescheduling appointments.',
+        'Capturing the details of new enquiries.',
+      ]),
+      h2('What it is not good at'),
+      ul([
+        'Sensitive or complex conversations that need empathy or judgement.',
+        'Anything it has not been given accurate information about.',
+        'Replacing a human for emergencies, which should be passed to a person.',
+      ]),
+      h2('Who it suits'),
+      p('Businesses where missing a call means losing a customer: clinics, trades, handymen, law firms and restaurants. See how it applies to ' + a('/blog/ai-receptionist-for-handyman-businesses', 'handymen') + ', ' + a('/blog/ai-receptionist-for-hvac-companies', 'HVAC companies') + ' and ' + a('/blog/ai-receptionist-for-clinics-medical-practices', 'clinics') + '.'),
+      h2('What it costs and how it compares'),
+      p('Typical pricing is $1,000–$3,000 to set up and $250–$1,200 a month for a small business; our ' + a('/blog/how-much-does-an-ai-receptionist-cost', 'pricing guide') + ' explains the detail, and ' + a('/blog/ai-receptionist-vs-answering-service-vs-hiring', 'this comparison') + ' sets it against answering services and hiring staff.'),
+      cta('Want to hear one answer a call?', 'Try our live demo or ask us to set one up for your business.', '/demo', 'Hear the demo'),
+    ].join('\n'),
+    author: AUTHOR,
+    date: '2026-12-14',
+    category: 'AI Receptionist',
+    readTime: '5 min read',
+  },
 ];
 
 const FAQS: Record<string, { q: string; a: string }[]> = {
@@ -533,6 +693,94 @@ const FAQS: Record<string, { q: string; a: string }[]> = {
     {
       "q": "Does traditional local SEO still matter?",
       "a": "Yes. The same foundations (Google Business Profile, reviews, service pages, consistent details) support both map results and AI answers."
+    }
+  ],
+  "how-much-does-a-handyman-website-cost": [
+    {
+      "q": "How much does a handyman website cost?",
+      "a": "A simple handyman website usually costs $150–$1,000, and a site with a page per service, local SEO and a quote form typically costs $1,000–$3,000. Custom booking, logins or payments cost more."
+    },
+    {
+      "q": "Can I build a handyman website myself?",
+      "a": "Yes, with a website builder you can launch a basic site cheaply. The trade-off is time and usually weaker local SEO, fewer service pages and a template look. Many owners prefer to pay once for a site built to win local searches."
+    },
+    {
+      "q": "Are there ongoing costs for a handyman website?",
+      "a": "Yes: domain and hosting are usually modest, and some owners pay a monthly fee for updates and support. Ask any provider what is included and what happens if you leave."
+    },
+    {
+      "q": "How many pages does a handyman website need?",
+      "a": "At minimum a home page, a page for each main service, an areas-served section, a contact or quote page and reviews. One page per service helps you appear for specific local searches."
+    },
+    {
+      "q": "Will a website really bring me more jobs?",
+      "a": "It can, especially when it has clear service pages, a tap-to-call button and real reviews. Results depend on your area and competition, and no one can guarantee a number of jobs."
+    }
+  ],
+  "ai-receptionist-for-handyman-businesses": [
+    {
+      "q": "Can an AI receptionist answer calls for a handyman?",
+      "a": "Yes. It answers calls, asks what the job is and where, gives approved information about services and areas, then books a visit or sends you the details."
+    },
+    {
+      "q": "How much does an AI receptionist cost for a handyman?",
+      "a": "Typically $1,000–$3,000 to set up and $250–$1,200 a month, depending on call volume and integrations. A solo handyman with modest call volume is usually at the lower end."
+    },
+    {
+      "q": "Can an AI receptionist quote prices?",
+      "a": "It can share price ranges or starting prices you have approved, but it should not give firm quotes for jobs it has not seen. Firm quotes need photos or a visit."
+    },
+    {
+      "q": "What happens with emergency calls?",
+      "a": "Urgent calls such as leaks or lockouts should be flagged and passed to your mobile right away."
+    },
+    {
+      "q": "Do callers know they are talking to an AI?",
+      "a": "A good setup does not pretend to be human. It should answer honestly if asked, and many callers simply care that the call is answered and the job gets booked."
+    }
+  ],
+  "how-to-appear-in-google-ai-overviews": [
+    {
+      "q": "How do I appear in Google AI Overviews?",
+      "a": "There is no special trick. Make sure your pages are indexed and useful, answer specific questions directly, keep your business details consistent, show real experience and earn genuine reviews. No one can guarantee a placement."
+    },
+    {
+      "q": "Does structured data help with AI Overviews?",
+      "a": "It helps machines understand your business details, but it is not a guarantee. Use accurate LocalBusiness, Service and FAQ markup that matches the visible page."
+    },
+    {
+      "q": "Is SEO still worth doing if AI answers appear first?",
+      "a": "Yes. The same foundations (a complete Google Business Profile, service pages, reviews and a fast site) support map results, ordinary results and AI answers."
+    },
+    {
+      "q": "How can I check if AI assistants mention my business?",
+      "a": "Ask the main assistants the questions your customers ask, such as who is a reliable provider in your town, and note whether you appear and what they say. Then fix gaps in your pages and listings."
+    },
+    {
+      "q": "Can I pay to appear in AI answers?",
+      "a": "Be wary of anyone selling guaranteed AI placement. The platforms decide what to show, so focus on accurate, specific content and a technically sound site."
+    }
+  ],
+  "what-is-an-ai-receptionist": [
+    {
+      "q": "What is an AI receptionist?",
+      "a": "An AI receptionist is software that answers your business phone in a natural voice, understands what callers need and handles routine tasks such as answering questions and booking appointments."
+    },
+    {
+      "q": "How does an AI receptionist work?",
+      "a": "It turns the caller’s speech into text, uses a language model to understand the request, checks the business information and calendar you have provided, replies in a natural voice and then books, takes a message or transfers the call."
+    },
+    {
+      "q": "Can an AI receptionist replace a human receptionist?",
+      "a": "It can cover routine calls and after-hours cover well, but sensitive or complex situations and emergencies should still go to a person."
+    },
+    {
+      "q": "How much does an AI receptionist cost?",
+      "a": "For a small business, typically $1,000–$3,000 to set up and $250–$1,200 a month, depending on call volume, languages and integrations."
+    },
+    {
+      "q": "Which businesses use an AI receptionist?",
+      "a": "Businesses where a missed call can mean a lost customer, such as clinics, trades and handymen, law firms, restaurants and real estate agencies."
     }
   ]
 };

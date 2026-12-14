@@ -264,6 +264,21 @@ export const projectContent: Record<string, ProjectContent> = {
     metaDescription: 'Offline Windows clinic-management app for a dentist: patient records, appointments, payments, PDF and Excel reports and one-click backup and restore.',
     related: [MOBILE, { label: 'Dental website design with booking', href: '/industries/dentist-websites' }],
   },
+  'handyman-alive-workshop': {
+    clientType: 'Handyman business (concept)',
+    problem: 'Most handyman websites look alike: a list of services and a phone number. We wanted to show an owner what a site that people remember, and enquire from, could feel like.',
+    approach: 'We built an interactive demo in Next.js and GSAP: a house that gets repaired as you scroll, a pegboard of services, a pinned blueprint of a job, an instant estimate builder and a service-area map. All content lives in one config file so the site can be rebranded for a new business quickly, and all sample data is labelled as sample.',
+    metaDescription: 'Concept website for handyman businesses: a scroll-driven house that fixes itself, pegboard services, blueprint job walkthrough and instant estimate builder.',
+    related: [{ label: 'Web development services', href: '/services/web-development' }, { label: 'Handyman website design', href: '/industries/handyman-websites' }],
+  },
+  'handyman-sacramento-concept': {
+    clientType: 'Handyman business (concept)',
+    location: 'Sacramento, California, USA',
+    problem: 'A local handyman with strong reviews needed a site that turns searches such as "TV mounting Sacramento" into phone calls and quote requests.',
+    approach: 'We built a conversion-focused one-pager with call and quote buttons, a page per service, service-area coverage, a quote form, FAQs and LocalBusiness structured data. Photos are stock and review slots are left for the owner to fill, so nothing is invented.',
+    metaDescription: 'Concept website for a Sacramento handyman: call and quote buttons, a page for each service, service areas, FAQs and local business structured data.',
+    related: [{ label: 'Web development services', href: '/services/web-development' }, { label: 'Handyman website design', href: '/industries/handyman-websites' }],
+  },
 };
 
 export function getProjectContent(slug: string): ProjectContent | undefined {

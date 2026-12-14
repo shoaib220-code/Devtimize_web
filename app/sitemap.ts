@@ -13,6 +13,7 @@ const INDUSTRY_SLUGS = [
   'medspa-websites',
   'roofing-websites',
   'plumber-websites',
+  'handyman-websites',
   'restaurant-websites',
   'real-estate-websites',
 ];

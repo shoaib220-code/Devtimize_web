@@ -470,5 +470,35 @@
       "ReportLab"
     ],
     "url": "https://www.devtimize.com/projects/aneel-dental-clinic"
+  },
+  {
+    "slug": "handyman-alive-workshop",
+    "name": "Handyman Website Concept: The Workshop",
+    "category": "Web",
+    "client": "Concept build (fictional business)",
+    "desc": "A scroll-driven demo website for handyman businesses, where a line-drawn house gets repaired as you scroll.",
+    "image": "/images/projects/handyman-alive-workshop.jpg",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "GSAP"
+    ],
+    "url": "https://www.devtimize.com/projects/handyman-alive-workshop"
+  },
+  {
+    "slug": "handyman-sacramento-concept",
+    "name": "Handyman Website Concept: Sacramento",
+    "category": "Web",
+    "client": "Concept build (sales demo)",
+    "desc": "A conversion-focused demo website for a Sacramento handyman, with a page for every service.",
+    "image": "/images/projects/handyman-sacramento-concept.jpg",
+    "stack": [
+      "Next.js",
+      "TypeScript",
+      "Tailwind CSS",
+      "Radix UI"
+    ],
+    "url": "https://www.devtimize.com/projects/handyman-sacramento-concept"
   }
 ]

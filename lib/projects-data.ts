@@ -11,6 +11,8 @@ export interface Project {
   outcome: string;
   client?: string;
   livePreview?: string;
+  /** A demo/concept build we made ourselves, not delivered client work. Excluded from the client and project counters. */
+  concept?: boolean;
 }
 
 export const projects: Project[] = [
@@ -602,11 +604,53 @@ export const projects: Project[] = [
     ],
     outcome: 'Replaced paper registers with a single offline app the clinic staff can run on their own computer.',
     client: 'Aneel Dental Clinic'
-  }
+  },
+  {
+    id: '31',
+    slug: 'handyman-alive-workshop',
+    name: 'Handyman Website Concept: The Workshop',
+    category: 'Web',
+    image: '/images/projects/handyman-alive-workshop.jpg',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'GSAP'],
+    desc: 'A scroll-driven demo website for handyman businesses, where a line-drawn house gets repaired as you scroll.',
+    longDesc: 'A concept build we made to show local handyman owners what a memorable website can feel like. The hero is a line-drawn house with five common faults (a dripping tap, cracked tile, loose shelf, flickering light and squeaky door) that get fixed as the visitor scrolls or taps. Services hang on a pegboard, a pinned blueprint section walks through a job step by step, and an instant estimate builder turns job type, size and urgency into a price range. Every name, review, statistic and photo is placeholder content and is labelled as sample.',
+    features: [
+      'Scroll-Driven "House That Fixes Itself" Hero',
+      'Pegboard Service Menu With Starting Prices',
+      'Pinned Blueprint: A Job in Layers',
+      'Before/After Slider and Sample Job Ticker',
+      'Instant Estimate Builder and Service-Area Map',
+      'One-File Rebranding for Each New Business',
+    ],
+    outcome: 'Built as a working demo so a handyman can see and use a finished site before deciding. A concept build for a fictional business, not a delivered client project.',
+    client: 'Concept build (fictional business)',
+    concept: true,
+  },
+  {
+    id: '32',
+    slug: 'handyman-sacramento-concept',
+    name: 'Handyman Website Concept: Sacramento',
+    category: 'Web',
+    image: '/images/projects/handyman-sacramento-concept.jpg',
+    stack: ['Next.js', 'TypeScript', 'Tailwind CSS', 'Radix UI'],
+    desc: 'A conversion-focused demo website for a Sacramento handyman, with a page for every service.',
+    longDesc: 'A concept build showing how a local handyman can turn search visits into calls and quote requests. It pairs a one-page layout (trust bar, services, reviews, how it works, service areas, quote form and FAQ) with a dedicated page for each job type, written to match searches such as "drywall repair Sacramento". Structured data describes the business and its services for search engines and AI assistants. Photos are stock and review slots are left for the owner to fill with real ones.',
+    features: [
+      'Call and Quote Buttons Always in Reach',
+      'A Page for Every Service, Targeting Local Searches',
+      'FAQ Answers Written for Search and AI Assistants',
+      'LocalBusiness and Service Structured Data',
+      'Service-Area Section and Quote Form',
+      'Review Slots for Real Google Reviews',
+    ],
+    outcome: 'Built as a sales demo so the owner can see a finished site before deciding. Not a delivered client project.',
+    client: 'Concept build (sales demo)',
+    concept: true,
+  },
 ];
 
 // Derived from the data above so site-wide counters never go stale.
-export const projectCount = projects.length;
+export const projectCount = projects.filter((p) => !p.concept).length;
 export const clientCount = new Set(
-  projects.map((p) => (p.client ?? p.name).trim().toLowerCase())
+  projects.filter((p) => !p.concept).map((p) => (p.client ?? p.name).trim().toLowerCase())
 ).size;

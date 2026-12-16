@@ -19,7 +19,7 @@ export const DemoContent = () => {
           <span className="gradient-text"> Turn Into Booked Jobs.</span>
         </h1>
         <p className="text-lg text-text-secondary leading-relaxed mb-12 max-w-2xl mx-auto">
-          This is a real call handled by our AI receptionist — no editing, no script. Watch how it answers, qualifies the caller, and books the appointment directly into the calendar, the same way it would for your business.
+          This is a real call handled by our AI receptionist, with no editing and no script. Watch how it answers in a natural voice, asks what the caller needs, takes their details and books the appointment. It is set up as a law-firm receptionist; yours would be configured around your own business.
         </p>
 
         <div className="relative aspect-video rounded-3xl overflow-hidden border border-bg-stroke shadow-2xl mb-16">

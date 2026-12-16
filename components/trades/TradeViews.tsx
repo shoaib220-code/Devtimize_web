@@ -2,11 +2,12 @@ import Link from 'next/link';
 import { ArrowRight, MessageCircle } from 'lucide-react';
 import { PageIntro } from '@/components/seo/PageIntro';
 import { RichText } from '@/components/seo/RichText';
-import { Section } from '@/components/seo/Sections';
+import { Section, DataTable } from '@/components/seo/Sections';
 import { FaqSection } from '@/components/seo/FaqSection';
 import { JsonLd } from '@/components/JsonLd';
 import { serviceSchema } from '@/lib/seo';
 import type { Trade, TradeServiceSlug } from '@/lib/trades/types';
+import { AtAGlance, type Glance } from '@/components/trades/AtAGlance';
 
 export const HUB_PATH = '/home-service-marketing';
 export const SERVICE_LABEL: Record<TradeServiceSlug, string> = {
@@ -14,6 +15,23 @@ export const SERVICE_LABEL: Record<TradeServiceSlug, string> = {
   seo: 'SEO & Google Maps',
   'ai-receptionist': 'AI receptionist',
 };
+const GROWTH = 'Growth Package from $1,500 (website, Google Business Profile and local SEO), quoted in writing first';
+const AI_PRICE = '$1,000 to $3,000 setup and $250 to $1,200 a month, depending on call volume and what it connects to';
+const AI_INCLUDED = 'Answers calls in a natural voice, books appointments, takes the caller’s name, number, address and problem, and flags urgent calls to your mobile';
+
+export function serviceGlance(trade: Trade, service: TradeServiceSlug): Glance {
+  const forWhom = `${trade.plural} in the United States who want more calls from Google`;
+  if (service === 'ai-receptionist')
+    return { forWhom: `${trade.plural} who miss calls while working`, included: AI_INCLUDED, price: AI_PRICE, timeline: 'Setup within 48 hours of agreeing the scope' };
+  if (service === 'seo')
+    return { forWhom, included: 'Google Business Profile tuning, a page for each job and area, a review routine and technical fixes', price: GROWTH, timeline: 'Rankings typically take a few months to move; no position is guaranteed' };
+  return { forWhom, included: 'A website with a page for each job, click-to-call and text buttons, a quote form, your service area and real photos', price: GROWTH, timeline: 'Agreed in the written quote before work starts' };
+}
+
+export function homeGlance(trade: Trade): Glance {
+  return { forWhom: `${trade.plural} in the United States`, included: 'Website, Google Business Profile and local SEO, plus an optional AI receptionist', price: `${GROWTH}; AI receptionist ${AI_PRICE}`, timeline: 'Website and SEO scope agreed in writing first; AI receptionist set up within 48 hours of agreeing the scope' };
+}
+
 const SERVICES: TradeServiceSlug[] = ['website-design', 'seo', 'ai-receptionist'];
 
 /** Placeholder slots are only drawn while previewing. On the live site an unfilled slot renders nothing. */
@@ -37,7 +55,7 @@ function Proof({ trade }: { trade: Trade }) {
   if (proof.kind !== 'case-study' && !hasSlot) return null;
   return (
     <section className="mb-20 max-w-4xl" aria-label={`${trade.name} proof`}>
-      <h2 className="font-display text-3xl md:text-4xl font-bold text-text-primary mb-6">What have we done for a {trade.name.toLowerCase()}?</h2>
+      <h2 className="font-display text-3xl md:text-4xl font-bold text-text-primary mb-6">What have we done for {/^[aeiou]/i.test(trade.name) ? 'an' : 'a'} {trade.name.toLowerCase()}?</h2>
       <div className="space-y-5">
         {proof.kind === 'case-study' && proof.caseStudy && (
           <div className="p-8 bg-bg-surface border border-bg-stroke rounded-3xl">
@@ -112,9 +130,31 @@ export function TradeServiceView({ trade, service }: { trade: Trade; service: Tr
       </PageIntro>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 pb-24">
+        <AtAGlance glance={serviceGlance(trade, service)} />
         {page.sections.map((s) => (
           <Section key={s.question} section={{ heading: s.question, paragraphs: s.paragraphs, bullets: s.bullets }} />
         ))}
+
+        {page.table && (
+          <section className="mb-16 max-w-4xl">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-text-primary mb-4">{page.table.heading}</h2>
+            <p className="text-text-secondary text-lg leading-relaxed mb-6">{page.table.intro}</p>
+            <DataTable table={{ headers: page.table.headers, rows: page.table.rows }} />
+            <p className="mt-3 text-sm text-text-muted">{page.table.note}</p>
+          </section>
+        )}
+
+        {page.whatYouGet && (
+          <section className="mb-16 max-w-4xl">
+            <h2 className="font-display text-3xl md:text-4xl font-bold text-text-primary mb-4">{page.whatYouGet.heading}</h2>
+            <p className="text-text-secondary text-lg leading-relaxed mb-4">{page.whatYouGet.intro}</p>
+            <ul className="list-disc pl-6 space-y-2 text-text-secondary text-lg leading-relaxed">
+              {page.whatYouGet.bullets.map((b) => (
+                <li key={b}>{b}</li>
+              ))}
+            </ul>
+          </section>
+        )}
 
         <Proof trade={trade} />
 
@@ -166,6 +206,7 @@ export function TradeHomeView({ trade }: { trade: Trade }) {
       </PageIntro>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 pb-24">
+        <AtAGlance glance={homeGlance(trade)} />
         <section className="mb-20">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-text-primary mb-10">What costs {trade.plural.toLowerCase()} jobs online?</h2>
           <div className="grid md:grid-cols-2 gap-6">

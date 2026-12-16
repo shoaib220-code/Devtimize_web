@@ -10,6 +10,7 @@ import { PAGE_RELATED } from '@/lib/related-links';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RichText } from '@/components/seo/RichText';
 import { DataTable, Section } from '@/components/seo/Sections';
+import { GlanceBox, Byline } from '@/components/seo/GlanceBox';
 
 // TODO(Shoaib): replace with a dedicated Kuwait WhatsApp number if you get one.
 const WHATSAPP_NUMBER = '923104745649';
@@ -41,7 +42,8 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
           {data.subheading && (
             <p className="font-display text-xl md:text-2xl text-acid-cyan mb-6 max-w-3xl">{data.subheading}</p>
           )}
-          <p className="text-xl text-text-secondary max-w-3xl leading-relaxed mb-10">{data.painParagraph}</p>
+          {data.answer && <p className="text-xl text-text-primary max-w-3xl leading-relaxed mb-6">{data.answer}</p>}
+          <p className={`text-text-secondary max-w-3xl leading-relaxed mb-10 ${data.answer ? 'text-lg' : 'text-xl'}`}>{data.painParagraph}</p>
           <div className="flex flex-wrap gap-4">
             <Link
               href="/contact"
@@ -60,6 +62,9 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
             </a>
           </div>
         </div>
+
+        {data.glance && <GlanceBox rows={data.glance} updated={data.updated} />}
+        {!data.glance && data.updated && <Byline updated={data.updated} className="mb-10" />}
 
         {/* INTRO (market / cities named up front) */}
         {data.intro && (

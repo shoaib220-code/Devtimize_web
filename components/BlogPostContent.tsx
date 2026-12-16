@@ -34,7 +34,7 @@ export const BlogPostContent = ({ slug }: BlogPostContentProps) => {
   const moreFromCategory = blogPosts
     .filter((p) => p.slug !== post.slug && p.category === post.category && p.indexable !== false)
     .slice(0, 1);
-  const updated = post.updated && post.updated !== post.date ? post.updated : null;
+  const updated = post.updated ?? post.date;
   const byFounder = post.author === FOUNDER;
 
   return (
@@ -63,7 +63,7 @@ export const BlogPostContent = ({ slug }: BlogPostContentProps) => {
           <div className="flex flex-wrap items-center gap-y-4 gap-x-8 text-sm font-mono text-text-muted border-y border-bg-stroke py-6">
             <div className="flex items-center gap-2">
               <User size={16} className="text-acid-cyan" aria-hidden="true" />
-              <span className="text-text-primary">{post.author}</span>
+              <Link href="/about" rel="author" className="text-text-primary hover:text-acid-cyan transition-colors">{post.author}</Link>
             </div>
             <div className="flex items-center gap-2">
               <Calendar size={16} className="text-acid-cyan" aria-hidden="true" />
@@ -75,7 +75,7 @@ export const BlogPostContent = ({ slug }: BlogPostContentProps) => {
               <div className="flex items-center gap-2">
                 <RefreshCw size={16} className="text-acid-cyan" aria-hidden="true" />
                 <span>
-                  Updated <time dateTime={updated}>{formatDate(updated)}</time>
+                  Last updated <time dateTime={updated}>{formatDate(updated)}</time>
                 </span>
               </div>
             )}

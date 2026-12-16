@@ -20,6 +20,8 @@ export interface BlogPost {
 }
 
 import { icpPosts } from './blog-posts-icp';
+import { lead, a, ul, h2, p, cta, glance, table } from './blog-html';
+import { homeServicePosts } from './blog-posts-home-service';
 
 const keptPosts: BlogPost[] = [
   {
@@ -284,130 +286,53 @@ const keptPosts: BlogPost[] = [
     title: 'Dentist Website Cost in the US and UK (2026 Guide)',
     excerpt: 'UK dental websites range from £500 to £15,000. US dental websites from $1,000 to $20,000. Here\'s what you actually need, what drives the cost, and how to get more for less.',
     metaDescription: 'Dental website cost guide for US and UK practices in 2026. What drives the price, what features you actually need, and how Devtimize compares.',
-    content: `
-      <p class="text-xl text-text-secondary mb-12 leading-relaxed">
-        The price of a dental website varies wildly depending on who you ask. A freelancer might quote you £300. An agency might quote £10,000. Here's what you actually need to know.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">US Dental Website Pricing Breakdown</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Freelancer / DIY Builder ($500–$2,000):</strong> You're relying on a solo developer or a template. Quality varies wildly. Often looks cheap. Don't expect local SEO or custom features.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Local Agency ($3,000–$10,000):</strong> A established digital agency with a team. Decent quality, but you're paying for overhead. They often upsell features you don't need.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Specialist Dental Agency ($8,000–$20,000+):</strong> Agencies that specialize in dental marketing charge premium prices. You get good results, but you're paying for specialization.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">UK Dental Website Pricing Breakdown</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Freelancer ($300–£1,500):</strong> Cheap, but often low quality.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>UK Agency (£2,000–£8,000):</strong> Standard design and development.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Specialist Dental Agency (£6,000–£15,000+):</strong> Premium pricing, often with ongoing support.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">What Features Drive Cost Up?</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Online Booking:</strong> +$500–$2,000. Requires integration with your practice management software.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Custom Design:</strong> +$1,000–$5,000. Template designs are cheaper but look generic.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Local SEO:</strong> +$500–$3,000. Requires keyword research, on-page optimization, and ongoing management.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Patient Reviews Section:</strong> +$300–$800. Display Google reviews and manage reputation.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>E-commerce / Payment Processing:</strong> +$500–$2,000. For selling teeth whitening kits or other products.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">What You Actually Need vs What Agencies Upsell You On</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>YOU ACTUALLY NEED:</strong>
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        - A professional website that looks like a real dental practice
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        - Clear information about your services and pricing
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        - Online booking or contact system
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        - Mobile optimization
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        - Local SEO optimized
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>AGENCIES OFTEN UPSELL YOU:</strong>
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        - Fancy animations that slow down the site
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        - Complex CMS you'll never learn to use
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        - Features you don't need for $5,000 more
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        - Ongoing "support retainers" that lock you in
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Why Pakistan-Based Agencies Offer Better Value</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        A Pakistani development team has lower overhead but similar (or higher) technical skill. They can deliver the same quality website at 1/3 the cost of a US or UK agency. This is simply economics, not a reflection of quality.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        The key: find a reputable team with a portfolio you like. Check their references. Make sure they communicate clearly.
-      </p>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">What Devtimize Includes in Every Dental Website</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Professional Design:</strong> Custom, modern, mobile-first.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Fast Load Speed:</strong> Sub-2 seconds guaranteed.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Online Booking Integration:</strong> Connects to your practice management software.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Local SEO:</strong> Optimized to rank for "dentist near me" in your area.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Google Reviews Display:</strong> Social proof on every page.
-      </p>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        <strong>Patient-Friendly Content:</strong> Written to convert nervous patients into appointments.
-      </p>
-
-      <div class="bg-acid-cyan/5 border border-acid-cyan/20 p-8 rounded-2xl my-16">
-        <h3 class="font-display text-2xl font-bold text-text-primary mb-4">Get a Free Quote for Your Dental Website</h3>
-        <p class="text-text-secondary mb-6 leading-relaxed">
-          We'll review your practice and give you a transparent quote. No upselling. No surprises.
-        </p>
-        <a href="/contact" class="inline-flex items-center gap-2 text-acid-cyan font-mono text-sm uppercase tracking-widest hover:gap-4 transition-all">
-          Get your quote →
-        </a>
-      </div>
-
-      <h2 class="font-display text-3xl font-bold text-text-primary mt-16 mb-6">Conclusion</h2>
-      <p class="text-text-secondary mb-8 leading-relaxed">
-        A good dental website costs $2,000–$5,000 in the US, £1,500–£3,500 in the UK. Anything cheaper is likely low quality. Anything more expensive is often unnecessary upselling. Know what you need, vet your vendors, and you'll get excellent ROI.
-      </p>
-    `,
+    content: [
+      lead('A dental practice website typically costs $2,000 to $5,000 in the US and £1,500 to £3,500 in the UK for a good, fast, locally optimized site. Freelancers and DIY builders charge less and specialist dental agencies charge more, often $8,000 to $20,000 in the US. The price moves mainly with online booking, custom design and local SEO.'),
+      glance([
+        ['Who it is for', 'Dentists and practice managers comparing website quotes in the US and UK'],
+        ['Typical range', '$2,000 to $5,000 (US) or £1,500 to £3,500 (UK) for a well-built practice site. These are market ranges, not quotes'],
+        ['Our websites', 'Start from $1,000; with Google Business Profile and local SEO, the Growth Package starts from $1,500. Booking-system integration is scoped separately'],
+        ['Not covered here', 'Choosing a company and connecting booking software: see our dental website design page'],
+      ]),
+      h2('How much does a dentist website cost in the US?'),
+      table(['Option', 'Typical US price', 'What to expect'], [
+        ['Freelancer or DIY builder', '$500 to $2,000', 'Quality varies widely. Local SEO and custom features are rarely included'],
+        ['Local agency', '$3,000 to $10,000', 'A team and decent quality, with overhead built into the price'],
+        ['Specialist dental agency', '$8,000 to $20,000+', 'Dental-specific experience and often ongoing marketing, at a premium'],
+      ], 'Market ranges for orientation only. They are not Devtimize quotes.'),
+      h2('How much does a dentist website cost in the UK?'),
+      table(['Option', 'Typical UK price', 'What to expect'], [
+        ['Freelancer', '£300 to £1,500', 'Cheap, and quality depends heavily on the individual'],
+        ['UK agency', '£2,000 to £8,000', 'Standard design and development'],
+        ['Specialist dental agency', '£6,000 to £15,000+', 'Premium pricing, often with ongoing support'],
+      ], 'Market ranges for orientation only. They are not Devtimize quotes.'),
+      h2('What features drive a dental website cost up?'),
+      ul([
+        '<strong>Online booking (+$500 to $2,000):</strong> the cost is mostly connecting the site to your practice management software. For how that integration works and how to choose a company for it, read our guide to ' + a('/industries/dentist-websites', 'dental website design with booking-system integration') + '.',
+        '<strong>Custom design (+$1,000 to $5,000):</strong> template designs are cheaper but look generic.',
+        '<strong>Local SEO (+$500 to $3,000):</strong> keyword research, on-page optimization and ongoing management.',
+        '<strong>Patient reviews section (+$300 to $800):</strong> showing Google reviews and managing your reputation.',
+        '<strong>E-commerce or payments (+$500 to $2,000):</strong> for example, selling whitening kits.',
+      ]),
+      h2('What do you actually need, and what do agencies upsell?'),
+      p('A practice needs a professional site that looks like a real dental practice, clear information on services and prices, an online booking or contact route, a fast mobile experience and local SEO. Agencies often upsell heavy animations that slow the site, a complex CMS you will never learn, features you do not need and support retainers that lock you in.'),
+      h2('What does Devtimize offer for dental practices?'),
+      p('We build custom, mobile-first websites with local SEO and a Google reviews section, and we can scope a connection to your booking software. We have not published a dental marketing website yet. Our dental work to date is clinic software, an ' + a('/projects/aneel-dental-clinic', 'offline Windows app for patient records, appointments and payments') + ', and we are open about that. For the phone side, our ' + a('/ai-receptionist-dental-clinics-uk', 'AI receptionist for UK dental clinics') + ' answers calls and books appointments.'),
+      p('Our websites start from $1,000, and the Growth Package (website, Google Business Profile and local SEO) starts from $1,500. You get a written quote before work begins, and we do not guarantee rankings or patient numbers.'),
+      h2('How do you judge whether a dental website is worth the price?'),
+      p('Work out what one new patient is worth over a year, then ask how many new patients the site needs to bring to pay for itself. For many practices the answer is one or two. That is a reason to compare quotes on scope and speed, not on the cheapest number.'),
+      cta('Get a free quote for your dental website', 'Tell us about your practice and we will send a transparent written quote with no upselling.', '/contact', 'Get a quote'),
+    ].join('\n'),
+    faqs: [
+      { q: 'How much does a dentist website cost?', a: 'A good dental practice website typically costs $2,000 to $5,000 in the US and £1,500 to £3,500 in the UK. Freelancers charge less and specialist dental agencies charge more, often $8,000 to $20,000+.' },
+      { q: 'Why do dental website quotes differ so much?', a: 'Quotes often cover different scope: online booking, custom design, local SEO, reviews and ongoing support. Ask what is included before comparing totals.' },
+      { q: 'How much does online booking add to the cost?', a: 'Typically $500 to $2,000, mostly for connecting the website to your practice management software.' },
+      { q: 'Does Devtimize have a dental website in its portfolio?', a: 'Not yet. Our dental work so far is clinic management software, shown on the Aneel Dental Clinic project page.' },
+      { q: 'What does a Devtimize website cost?', a: 'Websites start from $1,000. The Growth Package, which adds Google Business Profile and local SEO, starts from $1,500. We send a written quote first.' },
+    ],
     author: 'Shoaib Liaqat',
     date: '2026-03-28',
+    updated: '2026-12-16',
     category: 'Dentists',
     readTime: '6 min read',
   },
@@ -654,4 +579,4 @@ Every missed call in a clinic is a missed patient. At £80 — £150 per appoint
 ];
 
 /** Newest first. */
-export const blogPosts: BlogPost[] = [...icpPosts, ...keptPosts].sort((a, b) => b.date.localeCompare(a.date));
+export const blogPosts: BlogPost[] = [...homeServicePosts, ...icpPosts, ...keptPosts].sort((a, b) => b.date.localeCompare(a.date));

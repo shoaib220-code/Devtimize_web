@@ -44,6 +44,10 @@ export interface TradeServicePage {
   sections: TradeSection[];
   /** 5-6 trade-specific questions. Also emitted as FAQPage JSON-LD. */
   faqs: QA[];
+  /** Optional comparison table (general market ranges, no competitors named). */
+  table?: { heading: string; intro: string; headers: string[]; rows: string[][]; note: string };
+  /** Optional 'what you get with Devtimize' block. */
+  whatYouGet?: { heading: string; intro: string; bullets: string[] };
   cta: { heading: string; text: string; label: string };
 }
 

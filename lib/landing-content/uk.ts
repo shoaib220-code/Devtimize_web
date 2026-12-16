@@ -4,14 +4,24 @@ import { gbp, receptionistGbp, webGbp, WEB_USD } from './pricing';
 type Override = Partial<LandingPageData>;
 
 export const seoUk: Override = {
-  metaTitle: 'SEO Services for UK Small Businesses — Devtimize',
+  metaTitle: 'SEO Services for UK Small Businesses: What You Get',
   metaDescription:
-    'SEO services for UK small businesses: technical audit, local SEO, on-page and content fixes that get you found on Google. Free audit and a clear quote.',
+    'SEO services for UK small businesses: free audit, technical fixes, local SEO and content, with a written quote. See what is included and a UK case study.',
+  answer:
+    'SEO for a UK small business means fixing what stops Google finding your site, then building local pages and reviews so you show up in your area. We start with a free audit and send a written quote. A website with local SEO and Google Business Profile setup starts from $1,500, about ' + gbp(1500) + '.',
+  glance: [
+    ['Who it is for', 'UK electricians, plumbers, roofers, dental practices, law firms, restaurants and other local service businesses'],
+    ['What is included', 'Technical audit and fixes, local SEO and town pages, on-page rewrites, schema, internal linking and Search Console reporting'],
+    ['Price', 'Free audit first, then a written quote. A website with local SEO and Google Business Profile setup (the Growth Package) starts from $1,500, about ' + gbp(1500) + '. Ongoing SEO is a month-to-month retainer, scoped after the audit'],
+    ['Timeline', 'Technical fixes are usually re-crawled within a few weeks; competitive rankings commonly take two to six months'],
+    ['How to start', 'Book a call on the contact page or message us on WhatsApp for the free audit'],
+  ],
+  updated: '2026-12-16',
   breadcrumbLabel: 'SEO Services for UK Small Businesses',
   ogTitle: 'SEO Services for UK Small Businesses',
   ogSubtitle: 'Technical SEO, local SEO and content that ranks',
   kicker: 'SEO · United Kingdom',
-  h1: 'SEO Services for UK Small Businesses',
+  h1: 'SEO Services for UK Small Businesses: What You Get and What It Costs',
   subheading: 'Invisible on Google is a fixable problem.',
   intro: [
     'Devtimize provides SEO services for UK small businesses — electricians, plumbers, roofers, dental practices, law firms, restaurants and other local service companies that need customers to find them on Google. We find the technical and content problems holding your site back and fix them, with progress you can check in Google Search Console.',
@@ -67,6 +77,19 @@ export const seoUk: Override = {
       ],
     },
     {
+      heading: 'Which kind of SEO does your business need?',
+      paragraphs: ['The right option depends on where your site is today. This is how the choices compare; none of the figures are quotes, which we give in writing after the free audit.'],
+      table: {
+        headers: ['', 'Do it yourself', 'One-off audit and fix', 'Monthly retainer', 'New website with SEO built in'],
+        rows: [
+          ['Best for', 'Owners with time and a simple site', 'A site with clear technical faults', 'Competing for many towns or services', 'Sites too slow or rigid to optimise'],
+          ['What changes', 'Whatever you have time to learn and apply', 'Canonicals, sitemap, indexing, titles, schema', 'New pages, content, reviews and reporting each month', 'Structure, speed and local pages from day one'],
+          ['How long', 'Open-ended', 'Weeks to fix; rankings take months', 'Two to six months to see competitive gains', 'Launch, then rankings build'],
+          ['How it is priced with us', 'Free: see our guides', 'Quoted after the free audit', 'Month-to-month, quoted after the audit', 'Growth Package from $1,500, about ' + gbp(1500)],
+        ],
+      },
+    },
+    {
       heading: 'Who we help',
       bullets: [
         'Trades — electricians, plumbers, roofers and heating engineers. See [plumber websites](/industries/plumber-websites), [roofing websites](/industries/roofing-websites) and [HVAC websites](/industries/hvac-websites).',
@@ -95,6 +118,9 @@ export const seoUk: Override = {
     'SEO is priced after the audit because it depends on what is broken and how competitive your market is. Book a call for a free audit and an exact quote.',
   faqs: [
     { q: 'How much does SEO cost for a UK small business?', a: 'It depends on the size of the site and what is wrong. A one-off technical fix is a small project; ongoing SEO is a monthly retainer. We audit for free and send a written scope and price. Our simplest web builds start from about ' + gbp(WEB_USD.low) + '.' },
+    { q: 'What does local SEO include for an electrician or other trade?', a: 'Service and town pages, a tidy Google Business Profile, consistent listings, structured data and a review routine. See our [Parker Electrical Solutions case study](/blog/parker-electrical-solutions-seo-case-study), a UK result, and our [electrician SEO page](/electrician/seo).' },
+    { q: 'Do I need a new website to rank on Google?', a: 'Not always. If your site is fast and can be edited, we fix it in place. If it is too slow or rigid to optimise, rebuilding is usually cheaper than fighting it. The free audit tells you which.' },
+    { q: 'How will I know the SEO is working?', a: 'We report indexed pages, impressions, clicks and average position from Google Search Console in plain English, so you can check the numbers yourself.' },
     { q: 'How long does SEO take to work?', a: 'Technical fixes are usually re-crawled and re-indexed within a few weeks. Ranking gains for competitive keywords commonly take two to six months, longer in crowded markets.' },
     { q: 'Can you guarantee a number one ranking on Google?', a: 'No — and no honest SEO provider can. We guarantee clear diagnosis, verifiable fixes and honest reporting. Our Parker Electrical Solutions case study shows what is possible.' },
     { q: 'What is actually broken on most small business sites?', a: 'Commonly: duplicate URLs, a broken or missing sitemap, no structured data, slow or heavy images, and thin or duplicate content.' },
@@ -219,15 +245,25 @@ const LAW_TABLE = {
 };
 
 export const lawFirmsUk: Override = {
-  metaTitle: 'Virtual Receptionist for Lawyers & Law Firms (UK, AI 24/7)',
+  metaTitle: 'AI Receptionist for UK Law Firms: Virtual Receptionist',
   metaDescription:
     'A virtual receptionist for lawyers and UK law firms: AI answers every call 24/7, triages urgent matters and books consultations. See pricing and how it works.',
   breadcrumbLabel: 'Virtual Receptionist for Lawyers (UK)',
   ogTitle: 'Virtual Receptionist for Lawyers',
   ogSubtitle: 'UK law firms — answer every call, 24/7',
   kicker: 'Virtual Receptionist · Law Firms · UK',
-  h1: 'Virtual Receptionist for Lawyers — Answer Every Call 24/7',
+  h1: 'AI Receptionist for UK Law Firms: A Virtual Receptionist for Lawyers',
   subheading: 'A missed call is a client calling the next law firm.',
+  answer:
+    'An AI receptionist for a UK law firm is a virtual receptionist for lawyers that answers every call in a natural voice, asks the intake questions, flags urgent matters and books consultations into your calendar, 24/7. Setup typically costs $1,000 to $3,000 plus $250 to $1,200 a month, depending on call volume and integrations.',
+  glance: [
+    ['Who it is for', 'Solo practitioners and multi-partner UK law firms that miss intake calls while in meetings or out of hours'],
+    ['What is included', 'Natural-voice call answering, intake questions, urgent-matter escalation, consultation booking, a transcript and summary of every call'],
+    ['Price', 'Typically $1,000 to $3,000 setup and $250 to $1,200 a month (about ' + receptionistGbp.setup + ' setup and ' + receptionistGbp.monthly + ' a month), depending on call volume, lines and integrations'],
+    ['Timeline', 'Set up within about 48 hours of agreeing the scope'],
+    ['How to start', 'Book a call on the contact page or on WhatsApp, or try the live demo first'],
+  ],
+  updated: '2026-12-16',
   intro: [
     'Devtimize provides an AI virtual receptionist for lawyers and UK law firms. It answers every inbound call in a natural voice, asks the right intake questions, flags urgent matters for immediate attention and books initial consultations straight into your calendar — including evenings, weekends and while you are in court or with another client.',
     'A prospective client who reaches voicemail rarely leaves a message; they call the next firm on the list. This service is built so that does not happen. It works for solo practitioners and multi-partner firms alike.',

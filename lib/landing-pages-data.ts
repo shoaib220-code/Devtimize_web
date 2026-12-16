@@ -59,6 +59,12 @@ export interface LandingPageData {
   intro?: string[];
   /** Long-form sections rendered after the intro. */
   sections?: LandingSection[];
+  /** 40-60 word direct answer shown first, in plain HTML. */
+  answer?: string;
+  /** At-a-glance rows: who it is for, what is included, price, timeline, how to start. */
+  glance?: [string, string][];
+  /** ISO date of the last substantive edit; shown with the author byline when set. */
+  updated?: string;
   /** Pre-filled WhatsApp message for the CTA. */
   whatsappText?: string;
 }

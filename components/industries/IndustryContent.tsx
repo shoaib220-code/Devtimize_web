@@ -5,6 +5,7 @@ import type { IndustryPage } from '@/lib/industry-content';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RichText } from '@/components/seo/RichText';
 import { Section } from '@/components/seo/Sections';
+import { GlanceBox, Byline } from '@/components/seo/GlanceBox';
 import { FaqSection } from '@/components/seo/FaqSection';
 import { RecentWork } from '@/components/seo/RecentWork';
 import { industryWork } from '@/lib/related-work';
@@ -24,7 +25,8 @@ export function IndustryContent({ page }: { page: IndustryPage }) {
           <span className="font-mono text-[11px] text-acid-cyan tracking-[0.25em] uppercase block mb-4">{page.kicker}</span>
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-text-primary mb-6 max-w-5xl">{page.h1}</h1>
           <p className="font-display text-xl md:text-2xl text-acid-cyan mb-6 max-w-3xl">{page.subheading}</p>
-          <p className="text-xl text-text-secondary max-w-3xl leading-relaxed mb-10">
+          {page.answer && <p className="text-xl text-text-primary max-w-3xl leading-relaxed mb-6">{page.answer}</p>}
+          <p className={`text-text-secondary max-w-3xl leading-relaxed mb-10 ${page.answer ? 'text-lg' : 'text-xl'}`}>
             <RichText text={page.lead} />
           </p>
           <div className="flex flex-wrap gap-4">
@@ -40,6 +42,9 @@ export function IndustryContent({ page }: { page: IndustryPage }) {
             </a>
           </div>
         </div>
+
+        {page.glance && <GlanceBox rows={page.glance} updated={page.updated} />}
+        {!page.glance && page.updated && <Byline updated={page.updated} className="mb-10" />}
 
         {/* Pain points */}
         <div className="mb-20">

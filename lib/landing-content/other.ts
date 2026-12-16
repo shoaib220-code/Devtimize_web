@@ -15,6 +15,16 @@ export const seoTroubleshooting: LandingPageData = {
   kicker: 'SEO Troubleshooting · Indexing · Traffic Drops',
   h1: 'SEO Troubleshooting Service: Fix Indexing Problems and Traffic Drops',
   subheading: 'Find out why Google is not showing your pages — and fix it.',
+  answer:
+    'An SEO troubleshooting service finds out why Google is not indexing or ranking your pages and fixes the cause. Devtimize starts with a free SEO health check, then quotes the fixes as a one-off project once we know what is wrong, with a written scope and price before any work starts.',
+  glance: [
+    ['Who it is for', 'Website owners with pages stuck as not indexed, a sudden traffic drop, redirect or canonical errors, or Search Console warnings'],
+    ['What is included', 'A free health check, a written diagnosis ordered by impact, fixes implemented or a developer-ready task list, and Search Console validation'],
+    ['Price', 'The health check is free. Fixes are quoted as a one-off project after the diagnosis'],
+    ['Timeline', 'Technical fixes are usually re-crawled within one to two weeks after validation; ranking recovery depends on the cause'],
+    ['How to start', 'Send your site address or Search Console access through the contact page or on WhatsApp'],
+  ],
+  updated: '2026-12-16',
   painParagraph:
     'Pages stuck on “Discovered – currently not indexed”, rankings that suddenly fell, redirect errors in Search Console — these problems are common, they have specific causes, and most of them can be fixed once someone reads the evidence properly.',
   intro: [
@@ -114,6 +124,9 @@ export const seoTroubleshooting: LandingPageData = {
     { q: 'Do you need access to my Google Search Console?', a: 'It helps a great deal. Read-only access is enough for the diagnosis; if you want us to make changes to the site, we also need access to the code or CMS.' },
     { q: 'Do you fix the problems or just report them?', a: 'Both options are available. We are web developers as well as SEOs, so we can implement fixes directly, or hand your developer an exact list.' },
     { q: 'How much does it cost?', a: 'The health check is free. Fixes are quoted as a one-off project after the diagnosis, with a written scope and price before work starts.' },
+    { q: 'How do I know whether my problem is technical or a content problem?', a: 'Technical problems show up as errors: redirects, canonicals, blocked pages or a sudden change on a specific date. Content problems show up as pages Google crawls but does not index, or slow decline over months. We check both against Search Console data.' },
+    { q: 'Can SEO troubleshooting help after a website redesign or migration?', a: 'Yes. Redesigns often break redirects, canonicals and sitemaps, and rankings can drop within days. We compare the old and new URLs, repair the redirects and ask Google to re-check the affected pages.' },
+    { q: 'What do I get at the end of an SEO troubleshooting project?', a: 'A written diagnosis in plain language, the fixes implemented or a task list for your developer, validation requests in Search Console and a short summary of what changed and what to watch.' },
     { q: 'Can you guarantee my rankings will recover?', a: 'No honest provider can guarantee rankings. We guarantee a clear diagnosis, verified fixes and honest reporting of the results.' },
   ],
   internalLinks: [
@@ -197,11 +210,41 @@ export const dentalKuwait: Override = {
 };
 
 export const lawKuwait: Override = {
+  metaTitle: 'AI Receptionist for Law Firms in Kuwait | Devtimize',
+  metaDescription:
+    'AI receptionist for law firms in Kuwait: answers every call in Arabic or English, triages urgent matters and books consultations 24/7. From $1,000 setup.',
+  h1: 'AI Receptionist for Law Firms in Kuwait: Answer Every Client Call',
+  answer:
+    'An AI receptionist for a law firm in Kuwait answers every call in Arabic or English, asks the intake questions, flags urgent matters to your mobile and books consultations into your calendar, day and night. Setup typically costs $1,000 to $3,000 plus $250 to $1,200 a month, depending on call volume and integrations.',
+  glance: [
+    ['Who it is for', 'Law firms in Kuwait, from solo practitioners to multi-partner firms, that miss intake calls'],
+    ['What is included', 'Answering in Arabic and English, intake questions, urgent-matter escalation, consultation booking, call transcripts and summaries'],
+    ['Price', 'Typically $1,000 to $3,000 setup and $250 to $1,200 a month (about ' + receptionistKwd.setup + ' setup and ' + receptionistKwd.monthly + ' a month), month-to-month'],
+    ['Timeline', 'Set up within about 48 hours of agreeing the scope'],
+    ['How to start', 'Book a call on the contact page or on WhatsApp, or try the live demo first'],
+  ],
+  updated: '2026-12-16',
   breadcrumbLabel: 'Virtual Receptionist for Law Firms in Kuwait',
   intro: [
     'Devtimize’s virtual receptionist answers every call to your law firm in Kuwait — in Arabic or English — qualifies the enquiry, flags urgent matters and books initial consultations into your calendar, day or night.',
   ],
   sections: [
+    {
+      heading: 'What does an AI receptionist do for a Kuwait law firm?',
+      paragraphs: [
+        'It acts as your first point of contact when nobody at the firm can pick up. A caller reaches a natural-sounding voice that answers as your firm, in Arabic or English, finds out what the matter is and which practice area it belongs to, and records who is calling and how to reach them. The call ends with a booked consultation or a clear message, not a missed call.',
+        'It does not give legal advice and it is not a substitute for your own conflict check. It is set up to capture the details your team needs to run its checks, and to pass sensitive or urgent matters to a person quickly.',
+      ],
+    },
+    {
+      heading: 'Who is it for?',
+      bullets: [
+        'Solo practitioners who cannot answer the phone during hearings or client meetings.',
+        'Firms whose lines go quiet outside office hours, or on Fridays and public holidays.',
+        'Firms that receive enquiries in both Arabic and English and want every caller treated the same.',
+        'Multi-partner firms that want consistent intake across several lines.',
+      ],
+    },
     {
       heading: 'How the intake flow works for a law firm',
       steps: [

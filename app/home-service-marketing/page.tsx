@@ -10,6 +10,7 @@ import { FaqSection } from '@/components/seo/FaqSection';
 import { hub } from '@/lib/trades/hub';
 import { trades, SERVICE_SLUGS } from '@/lib/trades';
 import { SERVICE_LABEL } from '@/components/trades/TradeViews';
+import { AtAGlance } from '@/components/trades/AtAGlance';
 
 const PATH = '/home-service-marketing';
 
@@ -47,6 +48,14 @@ export default function HomeServiceMarketingPage() {
       </PageIntro>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 pb-24">
+        <AtAGlance
+          glance={{
+            forWhom: 'US home-service businesses such as handymen and electricians',
+            included: 'Website, Google Business Profile and local SEO, plus an optional AI receptionist',
+            price: 'Growth Package from $1,500; AI receptionist $1,000 to $3,000 setup and $250 to $1,200 a month',
+            timeline: 'Website and SEO scope agreed in writing first; AI receptionist set up within 48 hours of agreeing the scope',
+          }}
+        />
         {hub.sections.map((s) => (
           <div key={s.question}>
             <Section section={{ heading: s.question, paragraphs: s.paragraphs, bullets: s.bullets }} />

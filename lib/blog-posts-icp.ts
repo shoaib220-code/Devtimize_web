@@ -1,4 +1,5 @@
 import type { BlogPost } from './blog-data';
+import { glance, table } from './blog-html';
 
 /* Small HTML helpers so every post uses the same typography classes as the rest of the blog. */
 const lead = (t: string) => `<p class="text-xl text-text-secondary mb-12 leading-relaxed">${t}</p>`;
@@ -121,6 +122,7 @@ const posts: BlogPost[] = [
         '<strong>Electrician:</strong> 15 missed calls a month, 40% would have booked, average job $350. 15 × 0.40 × $350 = <strong>$2,100 a month</strong>.',
         '<strong>Salon:</strong> 30 missed calls a month, 35% would have booked, average visit $60 with regular return. 30 × 0.35 × $60 = <strong>$630 a month</strong> on one visit, far more if they return.',
       ]),
+      p('Prefer to plug in your own numbers? Use the ' + a('/missed-call-cost-calculator', 'missed call cost calculator') + '.'),
       h2('Why the real figure is usually higher'),
       p('A caller who reaches voicemail rarely leaves a message; they ring the next business in the search results. You lose the job and the future jobs, and you never see the loss because nothing appears in your records.'),
       h2('Where missed calls actually happen'),
@@ -189,7 +191,13 @@ const posts: BlogPost[] = [
     excerpt: 'A 12-point checklist to optimise your Google Business Profile so more local customers find you, call you and book.',
     metaDescription: 'A practical 2026 Google Business Profile checklist for clinics, trades, salons and restaurants: categories, services, photos, reviews, hours and tracking.',
     content: [
-      lead('For many local businesses, the Google Business Profile is the first thing a customer sees, before the website. A complete, accurate profile is one of the cheapest ways to get more calls and bookings.'),
+      lead('A complete Google Business Profile is verified, uses the right primary category, lists every service, shows accurate hours and real photos, collects and answers reviews, and matches your website exactly. The 12 fixes below take about an hour, cost nothing, and are one of the cheapest ways to get more calls and bookings.'),
+      glance([
+        ['Who it is for', 'Clinics, trades, salons, restaurants and other businesses customers find on Google Maps'],
+        ['Time needed', 'About an hour to work through, then a few minutes a week for reviews, photos and posts'],
+        ['Cost', 'Free to do yourself. Profile optimization is part of our Growth Package, from $1,500 with the website and local SEO'],
+        ['Where to start', 'Primary category, services and hours, then reviews'],
+      ]),
       h2('The checklist'),
       ol([
         '<strong>Claim and verify the profile</strong> so you control the information.',
@@ -212,6 +220,9 @@ const posts: BlogPost[] = [
         'Reviews left unanswered for months.',
         'A website link pointing to a slow or outdated page.',
       ]),
+      h2('How we apply this checklist on real builds'),
+      p(`We use this list when we build local-service sites. On the Harlow electrician site the Google reviews are shown on the page, next to two ways to call (see ${a('/projects/electrical-instincts-harlow', 'Electrical Instincts')}). On the Birmingham electrician site a review carousel leads the page (see ${a('/projects/starlit-electrical-birmingham', 'Starlit Electrical')}). For our UK search case study, the profile, site and structured data were kept consistent (see ${a('/blog/parker-electrical-solutions-seo-case-study', 'Parker Electrical Solutions')}, a UK result).`),
+      p(`For US home-service businesses the same checklist sits inside the Growth Package, together with the website and local SEO. See ${a('/home-service-marketing', 'how we work with home-service businesses')} and the ${a('/blog/how-do-handymen-get-more-calls-from-google-maps', 'Google Maps guide for handymen')}.`),
       h2('Make the calls count'),
       p(`A better profile brings more calls, and more calls are only worth it if somebody answers. If you miss them at lunch or in the evening, read ${a('/blog/how-much-revenue-does-a-missed-call-cost', 'what a missed call costs')}.`),
       h2('Where the profile ends and the website begins'),
@@ -220,6 +231,7 @@ const posts: BlogPost[] = [
     ].join('\n'),
     author: AUTHOR,
     date: '2026-11-20',
+    updated: '2026-12-16',
     category: 'Local SEO',
     readTime: '5 min read',
   },
@@ -231,7 +243,13 @@ const posts: BlogPost[] = [
     excerpt: 'Realistic website prices for local service businesses in the UK and US: brochure sites, booking sites and custom builds, plus what drives cost up.',
     metaDescription: 'What a small business website costs in 2026: simple brochure sites, sites with booking and SEO, and custom builds. Typical UK and US prices and what changes them.',
     content: [
-      lead('Quotes for the same website can differ by a factor of ten. That is not always because someone is overcharging. It is usually because they are quoting for different things.'),
+      lead('A small business website typically costs from about $1,000 for a simple brochure site, $1,000 to $3,000 with local SEO and a booking or enquiry flow, and $1,500 to $5,000 or more for a portal, dashboard or online store. Quotes for the same site differ by up to ten times because they usually cover different things.'),
+      glance([
+        ['Who it is for', 'Owners comparing quotes for a local-service, clinic, restaurant or shop website'],
+        ['Our prices', 'Websites from $1,000. The Growth Package (website, Google Business Profile and local SEO) from $1,500. Maintenance from $100 a month'],
+        ['Timeline', 'Agreed in the written quote before work starts'],
+        ['How to start', 'Tell us what you do and where; we send a written quote'],
+      ]),
       h2('Typical price bands'),
       ul([
         '<strong>Simple brochure website (from $1,000):</strong> a handful of pages, contact details and a form, built on a template or lightweight custom build.',
@@ -261,12 +279,23 @@ const posts: BlogPost[] = [
         'Check who owns the site, the code and the domain.',
         'Look at live sites they built, not mock-ups.',
       ]),
+      h2('What does the scope look like on real projects?'),
+      p('We do not publish a price for each past project, because scope is what sets the price. These examples show how scope differs, so you can match your own needs to a band:'),
+      table(['Project', 'What the site does', 'Scope type'], [
+        [a('/projects/craving-corner-cafe', 'Craving Corner Café'), 'Tagged menu, seasonal promotions, WhatsApp ordering, table-booking call to action', 'Brochure site with ordering link'],
+        [a('/projects/rodriguez-hvac-remodeling', 'Rodriguez HVAC & Remodeling'), 'Service catalogue by trade, price ranges, credentials, free-estimate flow', 'Service business site with lead capture'],
+        [a('/projects/parker-electrical-solutions', 'Parker Electrical Solutions'), 'Service and area pages for local SEO, quote form by email, AI chat assistant', 'Service business site with local SEO'],
+        [a('/projects/apna-laptop', 'Apna Laptop'), 'Cart, checkout, order tracking, discount codes, admin panel', 'Online store'],
+        [a('/projects/gym-membership-portal', 'Iron Ops Gym portal'), 'Email and Google sign-in, secure sessions, membership and attendance', 'Portal'],
+      ]),
+      p(`For trade-specific prices see our ${a('/blog/how-much-does-an-electrician-website-cost', 'electrician website cost guide')} and ${a('/blog/how-much-does-a-handyman-website-cost', 'handyman website cost guide')}.`),
       h2('Is it worth paying more?'),
       p(`A website that turns 1 in 20 visitors into a call is worth far more than a cheaper one that turns 1 in 100. For a dental practice, a single new patient can cover the cost. For sector detail see our guide on ${a('/blog/how-much-does-dentist-website-cost-uk-us', 'dentist website costs in the US and UK')}.`),
       cta('Get a fixed price for your site', 'Tell us what you do and where you work and we will quote a clear price with no surprise add-ons.', '/contact', 'Get a quote'),
     ].join('\n'),
     author: AUTHOR,
     date: '2026-11-14',
+    updated: '2026-12-16',
     category: 'Web Design',
     readTime: '5 min read',
   },
@@ -369,7 +398,13 @@ const posts: BlogPost[] = [
     excerpt: 'Google AI Overviews, ChatGPT and other assistants now recommend local businesses. Here is what helps you get named and what is just noise.',
     metaDescription: 'How AI search and assistants pick local businesses in 2026, and the steps clinics, trades and restaurants can take to be recommended.',
     content: [
-      lead('More people now ask an assistant, “who is a good emergency electrician near me?”, instead of scrolling results. Nobody outside the platforms knows the exact rules, so be wary of anyone selling a secret formula. Several fundamentals are clear, though.'),
+      lead('AI assistants recommend local businesses they can describe clearly and find consistent facts about: what you do, where, for whom and roughly what it costs, on your website, your Google Business Profile and in your reviews. Nobody outside the platforms knows the exact rules, so be wary of anyone selling a secret formula, but several fundamentals are clear.'),
+      glance([
+        ['Who it is for', 'Clinics, trades, restaurants and other local businesses that customers search for by problem and place'],
+        ['What helps', 'Direct answer pages, a complete Google Business Profile, service-specific reviews, consistent details, structured data, a fast site'],
+        ['Cost', 'Free to start. Our Growth Package (website, Google Business Profile, local SEO) starts from $1,500'],
+        ['Guarantees', 'None. Nobody can guarantee being named by an assistant'],
+      ]),
       h2('What is really changing'),
       p('For many local searches Google still shows the map results first. AI summaries and assistants add another layer: they pull facts from websites, listings and reviews and name a few businesses. Being clearly described and consistently listed across the web raises your chances.'),
       h2('What helps'),
@@ -397,53 +432,17 @@ const posts: BlogPost[] = [
         'Make sure the site is fast and the phone number is a tap away.',
         'Check how assistants describe you by asking them, then correct gaps in your pages.',
       ]),
+      h2('What we saw when we tested our own site'),
+      p(`We asked ChatGPT and Google AI Mode questions about our own business and found two things. ChatGPT described Devtimize with an outdated price and the wrong positioning, so we rewrote our core description and made it identical across our homepage, About page, structured data and ${a('/llms.txt', 'llms.txt')}. And the one page Google AI Mode cited was our ${a('/seo-troubleshooting', 'SEO troubleshooting page')}, which opens with a direct answer and real prices. We then rebuilt our key pages the same way, for example the ${a('/blog/how-much-does-a-handyman-website-cost', 'handyman website cost guide')} and the ${a('/blog/how-much-does-an-electrician-website-cost', 'electrician website cost guide')}.`),
+      p('That is one small test, not a study, and assistants change their answers over time. Treat it as an example of the method: state the facts plainly, keep them consistent, then check what the assistants say.'),
       h2('Why it matters for results, not vanity'),
       p(`Being recommended only pays if the call or booking works afterwards. Pair visibility with a quick answer, which is where an ${a('/ai-receptionist', 'AI receptionist')} helps. We applied this approach, including answer-focused content, on our ${a('/blog/parker-electrical-solutions-seo-case-study', 'Parker Electrical Solutions case study')}.`),
       cta('Want to know how AI describes your business?', 'We will run your business through the main assistants and search results and show you what to fix.', '/seo-services-uk', 'Request a check'),
     ].join('\n'),
     author: AUTHOR,
     date: '2026-10-28',
+    updated: '2026-12-16',
     category: 'Local SEO',
-    readTime: '5 min read',
-  },
-  {
-    id: '24',
-    slug: 'how-much-does-a-handyman-website-cost',
-    title: 'How Much Does a Handyman Website Cost in 2026?',
-    seoTitle: 'Handyman Website Cost in 2026: Real Price Ranges',
-    excerpt: 'What a handyman website really costs: simple sites, sites with a page per service and local SEO, and what pushes the price up or down.',
-    metaDescription: 'Handyman website cost in 2026: typical price ranges for a simple site, a multi-page service site with local SEO and a custom build, and what changes the price.',
-    content: [
-      lead('A handyman website can cost anything from a few hundred dollars to several thousand. The difference is rarely greed: it is what each quote includes. Here is how to compare them.'),
-      h2('The short answer'),
-      p('A handyman website starts from <strong>$1,000</strong>. A site with a page for each service, local SEO, a photo quote form and tracking typically costs <strong>$1,000–$3,000</strong>. Custom features such as online booking, customer logins or payments start higher. These are the ranges we work in; other agencies and freelancers price differently, so always compare what is included.'),
-      h2('What changes the price'),
-      ul([
-        '<strong>Number of pages.</strong> One page per service (drywall repair, TV mounting, painting) and per main area is what helps you appear in local searches, but each page takes time to write properly.',
-        '<strong>Content and photos.</strong> Real photos of your work and honest descriptions cost more effort than stock images and filler text, and perform better.',
-        '<strong>Quote form and integrations.</strong> A form that emails you is simple. One that accepts photos, texts you or feeds a booking calendar takes more work.',
-        '<strong>Local SEO setup.</strong> Structured data, a clean site structure, a Google Business Profile that matches your site and Search Console setup.',
-        '<strong>Design and motion.</strong> A template looks like everyone else’s. A distinctive design with animation is more work but helps you stand out.',
-      ]),
-      h2('What you should get for the money'),
-      ul([
-        'A site that loads quickly on a phone and has a call or text button on every screen.',
-        'A page for each main service and a section covering the areas you serve.',
-        'A quote form you actually receive, tested before launch.',
-        'Your real reviews and photos, not invented ones.',
-        'Ownership: you should own the domain and the site files.',
-      ]),
-      h2('Ongoing costs to expect'),
-      p('Domain names and hosting are usually modest. Many owners also pay a monthly fee for updates and support. We cover this under a ' + a('/services/maintenance', 'maintenance plan') + ' if you want one. Ask any provider what happens if you leave.'),
-      h2('How to judge whether it is worth it'),
-      p('Work out what one extra job per month is worth to you. If a site brings you one or two more good jobs a month, even a mid-range site pays for itself quickly. For the wider picture, read our guide to the ' + a('/blog/how-much-does-a-small-business-website-cost', 'cost of a small business website') + '.'),
-      h2('See what a modern handyman site can look like'),
-      p('We built two concept sites to show what is possible: ' + a('/projects/handyman-alive-workshop', 'a scroll-driven demo where a house gets repaired as you scroll') + ' and ' + a('/projects/handyman-sacramento-concept', 'a conversion-focused Sacramento handyman site') + '. They are demos, not delivered client projects. Our ' + a('/handyman/website-design', 'handyman website design') + ' and ' + a('/handyman/seo', 'handyman SEO') + ' pages explain what we build.'),
-      cta('Want an exact price for your handyman website?', 'Tell us your services and the areas you cover and we will send a written quote, including what you do not need.', '/contact', 'Get a quote'),
-    ].join('\n'),
-    author: AUTHOR,
-    date: '2026-12-14',
-    category: 'Handyman',
     readTime: '5 min read',
   },
   {
@@ -481,6 +480,7 @@ const posts: BlogPost[] = [
     ].join('\n'),
     author: AUTHOR,
     date: '2026-12-14',
+    updated: '2026-12-16',
     category: 'AI Receptionist',
     readTime: '5 min read',
   },
@@ -520,6 +520,7 @@ const posts: BlogPost[] = [
     ].join('\n'),
     author: AUTHOR,
     date: '2026-12-14',
+    updated: '2026-12-16',
     category: 'Local SEO',
     readTime: '6 min read',
   },
@@ -563,12 +564,96 @@ const posts: BlogPost[] = [
     ].join('\n'),
     author: AUTHOR,
     date: '2026-12-14',
+    updated: '2026-12-16',
     category: 'AI Receptionist',
     readTime: '5 min read',
+  },
+  {
+    id: '28',
+    slug: 'how-to-choose-a-handyman-marketing-agency',
+    title: 'How to Choose a Handyman Marketing Agency (Questions to Ask)',
+    seoTitle: 'How to Choose a Handyman Marketing Agency',
+    excerpt: 'What to ask before you hire someone to build your handyman website and run your local SEO: what you should own, what it costs, red flags and what good reporting looks like.',
+    metaDescription: 'How to choose a handyman marketing agency: the questions to ask, typical US price ranges, red flags to avoid and how Devtimize handles each one.',
+    content: [
+      lead('A good handyman marketing agency gets your phone ringing with the right jobs, and a bad one locks you into a contract for a site you do not own. This guide gives you the questions to ask, the price ranges to expect and the warning signs to watch for.'),
+      h2('What should a handyman marketing agency actually do?'),
+      p('A handyman marketing agency should make you easy to find on Google and easy to hire once someone lands on your site. In practice that means three things: a website with a page for each job you do, a tuned Google Business Profile, and a way to catch the calls you cannot answer while you are working.'),
+      p('Everything else, such as logos, social posts and monthly newsletters, is optional. If a proposal leads with those and says little about your website, your Google profile or your phone, ask why.'),
+      h2('What should you own at the end?'),
+      p('You should own your domain name, your website files, your Google Business Profile and your analytics accounts. These are the assets that bring you work, and if you cannot take them with you when you leave, you are renting your own business.'),
+      ul([
+        '<strong>The domain.</strong> It should be registered in your name, with you as the account holder.',
+        '<strong>The Google Business Profile.</strong> You should be the owner, with the agency added as a manager.',
+        '<strong>Analytics and Search Console.</strong> You should be able to log in and see your own numbers.',
+        '<strong>The site itself.</strong> Ask in writing whether you can take the files and move hosts.',
+      ]),
+      h2('How long should the contract be?'),
+      p('Short, or month to month. A long lock-in is a reason to look harder, because an agency that is confident in its results does not need one. Ask what happens if you cancel, what you get to keep and whether there is a fee to leave.'),
+      h2('What does a handyman website and local SEO typically cost in the US?'),
+      p('Prices vary widely, so treat these as rough market ranges and not quotes. A one-off website for a small trade business commonly falls between about $1,000 and $5,000 depending on how many pages it has. Ongoing local SEO is often sold as a monthly retainer, and monthly fees for small businesses commonly run from a few hundred dollars to a couple of thousand. An AI receptionist is usually a setup fee plus a monthly fee.'),
+      p('What matters more than the number is what is included. Ask whether the price covers a page for each job, your Google Business Profile, reviews setup, tracking and changes after launch. Our own published numbers are on the ' + a('/handyman/website-design', 'handyman website design page') + ' (Growth Package from $1,500) and the ' + a('/handyman/ai-receptionist', 'handyman AI receptionist page') + '.'),
+      h2('What are the red flags?'),
+      ul([
+        '<strong>A guaranteed ranking.</strong> Nobody controls Google. Promises of a guaranteed first-page position are a sign to walk away.',
+        '<strong>No service pages.</strong> If the plan is a five-page site with one Services page, you will not rank for the individual jobs people search for.',
+        '<strong>They keep your accounts.</strong> The domain, profile or analytics are in their name.',
+        '<strong>A long contract with no clear deliverables.</strong> You should know what is built and reported each month.',
+        '<strong>Fake or unnamed proof.</strong> Be wary of testimonials with no names and results with no source.',
+        '<strong>Buying reviews or fake listings.</strong> This can get your Google profile suspended.',
+      ]),
+      h2('What should reporting look like?'),
+      p('Monthly reporting should show calls, text messages and quote requests, which Google searches you appear for and what changed. If a report is mostly charts of impressions and "traffic", ask how that turned into jobs.'),
+      h2('How does Devtimize handle these?'),
+      p('We build for home-service businesses, and we answer each of these questions in writing before you commit.'),
+      ul([
+        '<strong>Scope:</strong> a written quote with what is included, before any work starts. The Growth Package starts at $1,500.',
+        '<strong>Pages:</strong> one page for each job you want more of, plus pages for areas you really serve. See the ' + a('/blog/how-much-does-a-handyman-website-cost', 'handyman website cost guide') + ' and the ' + a('/blog/how-do-handymen-get-more-calls-from-google-maps', 'Google Maps guide') + '.',
+        '<strong>Approval:</strong> you see working pages and approve them before they go live.',
+        '<strong>Ranking claims:</strong> we do not promise a position. Our ' + a('/blog/parker-electrical-solutions-seo-case-study', 'Parker Electrical Solutions case study') + ' shows how we measured one UK electrician’s results and what was done.',
+        '<strong>Ownership and contract terms:</strong> ask us the ownership and cancellation questions above, and we will answer them in the quote.',
+      ]),
+      h2('What should you ask in the first call?'),
+      ol([
+        'Who owns the domain, the Google profile and the analytics when we finish?',
+        'What exactly do I get for the price, and what costs extra?',
+        'How long is the contract and what happens if I leave?',
+        'Can you show me real work, and which of it is a demo or concept?',
+        'How will I know it is working, and when do I get the first report?',
+      ]),
+      cta('Want these questions answered for your business?', 'Get a free website and Google profile audit and a written quote, so you can compare us against anyone else.', '/handyman/website-design', 'See handyman website design'),
+    ].join('\n'),
+    author: AUTHOR,
+    date: '2026-12-16',
+    updated: '2026-12-16',
+    category: 'Handyman Marketing',
+    readTime: '6 min read',
   },
 ];
 
 const FAQS: Record<string, { q: string; a: string }[]> = {
+  "how-to-choose-a-handyman-marketing-agency": [
+    {
+      "q": "What should I own when working with a handyman marketing agency?",
+      "a": "You should own your domain name, your website files, your Google Business Profile and your analytics accounts, so you can take them with you if you leave."
+    },
+    {
+      "q": "How much does handyman marketing cost in the US?",
+      "a": "Prices vary widely. As a rough guide, a one-off small-business website often falls between about $1,000 and $5,000, and monthly local SEO fees commonly run from a few hundred to a couple of thousand dollars. Always ask what is included."
+    },
+    {
+      "q": "Can a marketing agency guarantee a first-page Google ranking?",
+      "a": "No. Nobody controls Google's rankings, so a guarantee is a red flag. A good agency explains what it will do and reports what changed."
+    },
+    {
+      "q": "How long should a handyman marketing contract be?",
+      "a": "Short or month to month is safest. Ask what happens if you cancel, what you keep and whether there is a fee to leave."
+    },
+    {
+      "q": "What does Devtimize charge for handyman websites?",
+      "a": "The Growth Package, which includes the website, Google Business Profile optimization and local SEO, starts at $1,500 and is quoted in writing before any work begins."
+    }
+  ],
   "how-much-does-an-ai-receptionist-cost": [
     {
       "q": "How much does an AI receptionist cost for a small business?",
@@ -693,28 +778,6 @@ const FAQS: Record<string, { q: string; a: string }[]> = {
     {
       "q": "Does traditional local SEO still matter?",
       "a": "Yes. The same foundations (Google Business Profile, reviews, service pages, consistent details) support both map results and AI answers."
-    }
-  ],
-  "how-much-does-a-handyman-website-cost": [
-    {
-      "q": "How much does a handyman website cost?",
-      "a": "A handyman website starts from $1,000, and a site with a page per service, local SEO and a quote form typically costs $1,000–$3,000. Custom booking, logins or payments cost more."
-    },
-    {
-      "q": "Can I build a handyman website myself?",
-      "a": "Yes, with a website builder you can launch a basic site cheaply. The trade-off is time and usually weaker local SEO, fewer service pages and a template look. Many owners prefer to pay once for a site built to win local searches."
-    },
-    {
-      "q": "Are there ongoing costs for a handyman website?",
-      "a": "Yes: domain and hosting are usually modest, and some owners pay a monthly fee for updates and support. Ask any provider what is included and what happens if you leave."
-    },
-    {
-      "q": "How many pages does a handyman website need?",
-      "a": "At minimum a home page, a page for each main service, an areas-served section, a contact or quote page and reviews. One page per service helps you appear for specific local searches."
-    },
-    {
-      "q": "Will a website really bring me more jobs?",
-      "a": "It can, especially when it has clear service pages, a tap-to-call button and real reviews. Results depend on your area and competition, and no one can guarantee a number of jobs."
     }
   ],
   "ai-receptionist-for-handyman-businesses": [

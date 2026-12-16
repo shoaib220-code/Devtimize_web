@@ -23,6 +23,12 @@ export interface IndustryPage {
   related: SiteLink[];
   ctaHeading: string;
   ctaText: string;
+  /** 40-60 word direct answer shown first, in plain HTML. */
+  answer?: string;
+  /** At-a-glance rows: who it is for, what is included, price, timeline, how to start. */
+  glance?: [string, string][];
+  /** ISO date of the last substantive edit; shown with the author byline. */
+  updated?: string;
 }
 
 const AI_REC: SiteLink = { label: 'AI receptionist for local businesses', href: '/ai-receptionist' };
@@ -36,14 +42,24 @@ export const industryPages: IndustryPage[] = [
   /* ------------------------------------------------------------------ DENTAL */
   {
     slug: 'dentist-websites',
-    metaTitle: 'Dental Website Design with Online Booking Integration',
+    metaTitle: 'Dental Website Design Company: Booking-System Integration',
     metaDescription:
-      'Dental website design with booking-system integration, treatment pages and local SEO. Built for UK and Kuwait practices. See what to look for and get a quote.',
+      'How to choose a dental website design company for booking-system integration: Dentally, Exact, Pearl and custom options, what to ask, and our prices.',
+    answer:
+      'The best dental website design company for booking-system integration is one that has connected your specific practice-management system and tells you honestly what that vendor allows. Devtimize builds dental websites with treatment pages, local SEO and a booking route for Dentally, Exact, Pearl, scheduling tools or a custom form, usually within $1,000 to $5,000.',
+    glance: [
+      ['Who it is for', 'UK and Kuwait dental practices that want patients to book online and rank for the treatments they offer'],
+      ['What is included', 'A page for each treatment, a booking route connected to your system where the vendor allows it, dentist profiles, reviews, local SEO and privacy-conscious forms'],
+      ['Price', 'Dental websites usually fall within our $1,000–$5,000 web range, quoted in writing before work starts'],
+      ['Timeline', 'Typically one to four weeks, depending on the treatment pages and the booking integration'],
+      ['How to start', 'Book a free call on the contact page or on WhatsApp'],
+    ],
+    updated: '2026-12-16',
     ogTitle: 'Dental Website Design',
     ogSubtitle: 'With booking-system integration',
     breadcrumbLabel: 'Dental Website Design',
     kicker: 'Dental Practices',
-    h1: 'Dental Website Design with Booking-System Integration',
+    h1: 'Dental Website Design Company with Booking-System Integration',
     subheading: 'Turn visitors into booked patients.',
     lead:
       'A new patient is worth far more than a single appointment. We design and build dental practice websites that make booking effortless, earn trust at first glance and rank for the treatments you want to be known for — and we connect them to the booking system your reception team already uses wherever that is possible.',
@@ -77,6 +93,21 @@ export const industryPages: IndustryPage[] = [
             ['Calendly or similar scheduling tools', 'Embedded scheduling on the site for consultations and check-ups, with email confirmations. Quick to launch and low cost.', 'Smaller practices and new-patient consultations'],
             ['Custom booking form', 'A bespoke request form that sends structured details to your team by email or into your system via API.', 'Practices whose software has no public booking option'],
             ['AI receptionist', 'Callers are answered and booked into your calendar by our [AI receptionist](/ai-receptionist), 24/7.', 'Practices that miss calls out of hours'],
+          ],
+        },
+      },
+      {
+        heading: 'How do dental website design companies compare?',
+        paragraphs: [
+          'Practices usually choose between four kinds of provider. These are typical market ranges for general comparison, not quotes, and any provider may differ.',
+        ],
+        table: {
+          headers: ['Provider', 'Typical cost', 'Strength', 'Watch out for'],
+          rows: [
+            ['DIY website builder', 'Roughly $15–$50 a month, plus your time', 'Fast and cheap for a basic site', 'Little or no practice-system integration, and generic treatment pages'],
+            ['Freelancer', 'Roughly $500–$2,500 one-off', 'A custom look on a modest budget', 'Ask which booking systems they have actually connected'],
+            ['Dental-marketing agency', 'Roughly $2,000–$10,000 or more, often with a monthly fee', 'Dental-specific templates and marketing packages', 'Long contracts, and sites you may not own at the end'],
+            ['Devtimize', 'Websites typically $1,000–$5,000, quoted in writing first', 'Treatment pages, local SEO and a booking route built together, with honest limits on integrations', 'A small studio, so capacity is limited'],
           ],
         },
       },
@@ -116,6 +147,17 @@ export const industryPages: IndustryPage[] = [
         ],
       },
       {
+        heading: 'What do you get from Devtimize?',
+        bullets: [
+          '**A page for every treatment** you want to be known for, each written for its own search terms.',
+          '**A booking route that fits your system:** an embedded booking tool, a partner connection where the vendor allows it, or a bespoke request form. We confirm what is available before committing.',
+          '**Local SEO built in:** location and treatment pages, structured data, speed and Google Business Profile guidance.',
+          '**Forms designed with data protection in mind,** for you and your compliance lead to approve.',
+          '**An optional [AI receptionist](/ai-receptionist)** for calls you cannot answer.',
+          '**A written quote first,** and working pages to approve before launch.',
+        ],
+      },
+      {
         heading: 'Process and pricing',
         paragraphs: [
           'We start with a free call about your practice, then agree the pages, booking route and timeline. Dental websites usually fall within our web-development range of $1,000–$5,000 depending on the number of treatment pages and the integration needed; you receive a written quote before any work starts. See [web development for UK small businesses](/web-development-uk) or [website development in Kuwait](/web-development-kuwait) for local-currency guides.',
@@ -128,6 +170,8 @@ export const industryPages: IndustryPage[] = [
       { q: 'How long does a dental website take?', a: 'Typically one to four weeks, depending on how many treatment pages and which booking integration you need.' },
       { q: 'Will it help me rank for “dentist near me”?', a: 'It is built for it — treatment and location pages, structured data and speed — but rankings depend on competition and take time. See our [SEO case study](/blog/parker-electrical-solutions-seo-case-study) for a local-business example.' },
       { q: 'Is the site compliant with data-protection rules?', a: 'We design forms and consent wording with UK GDPR in mind, but compliance is your responsibility as the data controller; have your compliance lead review the final wording.' },
+      { q: 'Which dental website design company is best for booking-system integration?', a: 'The best fit is the company that has connected your specific system and is honest about what the vendor allows. Ask which systems they have integrated, how, and what happens if the vendor changes its API. We tell you what is possible for your system before you commit.' },
+      { q: 'How much does a dental website with online booking cost?', a: 'Dental websites usually fall within our $1,000–$5,000 web range, depending on the number of treatment pages and the booking integration. You receive a written quote before any work starts.' },
       { q: 'Can the site take bookings in Arabic and English?', a: 'Yes — bilingual sites with right-to-left layouts can be built for Kuwait practices.' },
     ],
     related: [WEB_UK, WEB_KW, AI_REC, { label: 'AI receptionist for UK dental clinics', href: '/ai-receptionist-dental-clinics-uk' }, SEO_UK],
@@ -304,7 +348,7 @@ export const industryPages: IndustryPage[] = [
   /* -------------------------------------------------------------- RESTAURANT */
   {
     slug: 'restaurant-websites',
-    metaTitle: 'Restaurant Website Design That Takes Bookings & Orders',
+    metaTitle: 'Restaurant Website Design: Menus, Bookings & Orders',
     metaDescription:
       'Restaurant website design with mobile menus, table bookings and online ordering links, built to rank locally. See features, SEO tips and projects. Free quote.',
     ogTitle: 'Restaurant Website Design',
@@ -312,6 +356,16 @@ export const industryPages: IndustryPage[] = [
     breadcrumbLabel: 'Restaurant Website Design',
     kicker: 'Restaurants & Cafés',
     h1: 'Restaurant Website Design That Takes Bookings and Orders',
+    answer:
+      'A restaurant website should show the menu as fast mobile web pages, let a diner book a table or order in one tap, and keep hours and address accurate. Devtimize builds restaurant websites from $1,000, quoted in writing first, with WhatsApp ordering, table booking and local SEO.',
+    glance: [
+      ['Who it is for', 'Restaurants, cafés and takeaways that want more direct bookings and orders instead of paying delivery-app commission'],
+      ['What is included', 'A web menu (not a PDF), table booking or WhatsApp ordering, location and hours, photography, local SEO and structured data'],
+      ['Price', 'Websites from $1,000; restaurant sites usually sit within our $1,000–$5,000 web range depending on ordering and booking features, quoted in writing first'],
+      ['Timeline', 'Agreed in the written quote before work starts'],
+      ['How to start', 'Book a free call on the contact page or message us on WhatsApp'],
+    ],
+    updated: '2026-12-16',
     subheading: 'Hungry people decide in seconds. Make it easy to say yes.',
     lead:
       'Most restaurant searches happen on a phone, minutes before someone decides where to eat. A fast mobile menu, a clear booking button and accurate opening hours do more for your restaurant than any amount of design flair. We build sites that do those jobs first and look great doing it.',
@@ -352,9 +406,34 @@ export const industryPages: IndustryPage[] = [
         ],
       },
       {
+        heading: 'Which ordering route fits your restaurant?',
+        paragraphs: [
+          'The right route depends on how your diners already talk to you. These are the routes we build, with the projects where each one is used.',
+        ],
+        table: {
+          headers: ['Route', 'How it works', 'Where we used it'],
+          rows: [
+            ['WhatsApp ordering', 'A tap on a menu item or deal opens a pre-filled WhatsApp message to the kitchen. No account, no app, and no commission.', '[Shawarma Channel](/projects/shawarma-channel-lahore) for direct orders; [Craving Corner Café](/projects/craving-corner-cafe) for takeaway orders'],
+            ['WhatsApp table reservation', 'A one-tap message with the date and party size, handled by staff without a phone queue.', '[The Farm House Restaurant](/projects/farm-house-restaurant), including seasonal buffet bookings'],
+            ['Booking form or widget', 'A short form or embedded tool that alerts your team by email or WhatsApp.', 'Suited to sit-down restaurants taking planned bookings'],
+            ['Links to delivery platforms', 'Clear links to the apps you already use, kept in line with your Google listing.', 'Where order volume already runs through those platforms'],
+          ],
+        },
+      },
+      {
+        heading: 'What do you get with Devtimize?',
+        bullets: [
+          '**A menu built as web pages** with categories, prices and tags such as Bestseller, Spicy or New, so first-time visitors know what to order.',
+          '**One-tap ordering or booking** that fits how your diners already message you.',
+          '**Seasonal sections** for events such as Ramadan Iftar platters or a seasonal buffet, so you do not need a redesign each year.',
+          '**Accurate location, hours and parking details,** kept consistent with your Google Business Profile.',
+          '**A written quote first,** and working pages to approve before launch.',
+        ],
+      },
+      {
         heading: 'Restaurant websites we have built',
         paragraphs: [
-          'See our [restaurant website project](/projects/restaurant-site), [The Farm House Restaurant](/projects/farm-house-restaurant), [Craving Corner Café](/projects/craving-corner-cafe), [Pizza Mahal](/projects/pizza-mahal) and [Shawarma Channel](/projects/shawarma-channel-lahore). The case study [We built a restaurant website that started getting online reservations](/blog/restaurant-website-that-books-reservations) explains what changed.',
+          'These are real builds. We have not been given measured results for them, so we do not claim any. See our [restaurant website project](/projects/restaurant-site), [The Farm House Restaurant](/projects/farm-house-restaurant), [Craving Corner Café](/projects/craving-corner-cafe), [Pizza Mahal](/projects/pizza-mahal) and [Shawarma Channel](/projects/shawarma-channel-lahore). The case study [We built a restaurant website that started getting online reservations](/blog/restaurant-website-that-books-reservations) explains what changed.',
         ],
       },
       {
@@ -370,6 +449,9 @@ export const industryPages: IndustryPage[] = [
       { q: 'Can I take online orders?', a: 'Yes. We can build ordering into the site or link clearly to the platforms you already use. We recommend the option that suits your order volume and fees.' },
       { q: 'Will it help me show up for “restaurant near me”?', a: 'Yes — accurate details, local pages and structured data all help, though rankings depend on competition and take time.' },
       { q: 'Can the site be bilingual?', a: 'Yes — for example English and Arabic with right-to-left layouts.' },
+      { q: 'How much does a restaurant website cost?', a: 'Our websites start from $1,000. A restaurant site with a web menu, booking or WhatsApp ordering and local SEO usually sits within our $1,000–$5,000 range. You get a written quote before work starts.' },
+      { q: 'Why use WhatsApp ordering instead of a delivery app?', a: 'Orders go straight to your kitchen with no commission and you keep the customer relationship. It suits businesses whose diners already message them. If most of your volume already comes through delivery apps, we link to them clearly instead.' },
+      { q: 'Do you have results from your restaurant websites?', a: 'We have not been given measured results for these projects, so we do not publish any. We show what each site does so you can judge the approach.' },
     ],
     related: [WEB_KW, WEB_UK, SEO_UK, { label: 'Restaurant case study', href: '/blog/restaurant-website-that-books-reservations' }],
     ctaHeading: 'Fill more tables from your own website',
@@ -379,7 +461,7 @@ export const industryPages: IndustryPage[] = [
   /* -------------------------------------------------------------------- HVAC */
   {
     slug: 'hvac-websites',
-    metaTitle: 'HVAC Website Design That Generates Service Calls',
+    metaTitle: 'HVAC Website Design: Service Areas, Quotes & Calls',
     metaDescription:
       'HVAC website design for heating, cooling and air-conditioning contractors: emergency call buttons, service-area pages and quote forms that bring in jobs.',
     ogTitle: 'HVAC Website Design',
@@ -387,6 +469,16 @@ export const industryPages: IndustryPage[] = [
     breadcrumbLabel: 'HVAC Website Design',
     kicker: 'HVAC & Air Conditioning',
     h1: 'HVAC Website Design That Generates Service Calls',
+    answer:
+      'An HVAC website should put a call button on every screen, give each service and each area its own page, show licences and insurance, and make a quote request quick on a phone. Devtimize builds HVAC sites from $1,000, and US contractors can add Google Business Profile and local SEO in the Growth Package from $1,500.',
+    glance: [
+      ['Who it is for', 'HVAC, heating, cooling and air-conditioning contractors that want more service calls and quote requests'],
+      ['What is included', 'Click-to-call, service pages, service-area pages, a quote or booking form, credentials and reviews, and local SEO'],
+      ['Price', 'Websites from $1,000; HVAC sites usually sit within our $1,000–$5,000 web range. The Growth Package (website, Google Business Profile, local SEO) starts from $1,500'],
+      ['Timeline', 'Agreed in the written quote before work starts'],
+      ['How to start', 'Book a free call on the contact page or message us on WhatsApp'],
+    ],
+    updated: '2026-12-16',
     subheading: 'When the heating or AC fails, customers call the first contractor they can reach.',
     lead:
       'HVAC enquiries are urgent and seasonal: a boiler fails in January, an air-conditioner stops in July. People pick whoever shows up on the map and answers. We build HVAC contractor websites for that moment — big click-to-call buttons, clear service areas and quote forms that work from a phone in a basement.',
@@ -406,6 +498,30 @@ export const industryPages: IndustryPage[] = [
       { title: 'Seasonal landing pages', desc: 'Pages for winter boiler checks or summer AC servicing to capture seasonal search spikes.' },
     ],
     sections: [
+      {
+        heading: 'What do HVAC websites we have built include?',
+        paragraphs: [
+          'Three of our projects show different parts of the job. We have not been given measured results for them, so we describe what each does rather than claim an outcome.',
+        ],
+        table: {
+          headers: ['Project', 'Business', 'What the site does'],
+          rows: [
+            ['[Rodriguez HVAC & Remodeling](/projects/rodriguez-hvac-remodeling)', 'Los Angeles HVAC and remodeling contractor', 'Services grouped by trade, transparent price ranges, licence and insurance showcase, free-estimate request flow, click-to-call on mobile'],
+            ['[Defence Cooling Centre](/projects/defence-cooling-centre)', 'AC repair and used-appliance business, Faisalabad', 'Bilingual English and Urdu site, doorstep repair booking, sell-your-appliance valuation flow with photos, WhatsApp and call hotline'],
+            ['[Fatima Cooling & Repairing](/projects/fatima-cooling-repairing)', 'AC service company, Lahore', 'Separate inverter and conventional AC pages, quick booking for repair, service and gas refill, AI booking assistant in Urdu and English'],
+          ],
+        },
+      },
+      {
+        heading: 'What do you get with Devtimize?',
+        bullets: [
+          '**A call button that stays on screen on mobile,** with a clear emergency option.',
+          '**A page for each service and each area you cover,** written with real local detail rather than copied text.',
+          '**Credentials and reviews where visitors look for them,** such as licences, insurance and Google reviews.',
+          '**A short quote form** that captures system type, fault and location.',
+          '**A written quote first,** and working pages to approve before launch.',
+        ],
+      },
       {
         heading: 'Capturing emergency searches',
         paragraphs: [
@@ -443,6 +559,8 @@ export const industryPages: IndustryPage[] = [
       { q: 'Will the site help me rank in nearby towns?', a: 'Service-area pages are designed for exactly that, though rankings depend on competition and take time.' },
       { q: 'Can you connect the form to my scheduling software?', a: 'Where the software offers an embed or API, yes. Otherwise leads arrive by email and WhatsApp in a structured format. We confirm before quoting.' },
       { q: 'Can missed calls be handled automatically?', a: 'Yes — our [AI receptionist](/ai-receptionist) answers calls, flags emergencies and books visits.' },
+      { q: 'How much does an HVAC website cost?', a: 'Our websites start from $1,000 and HVAC sites usually sit within our $1,000–$5,000 range, depending on how many service and area pages you need. For US contractors the Growth Package, which adds Google Business Profile and local SEO, starts from $1,500. You get a written quote first.' },
+      { q: 'Can the site show price ranges?', a: 'Yes. Our Rodriguez HVAC & Remodeling site shows transparent price ranges next to each service. Showing a range filters out unsuitable enquiries and builds trust, though it is your decision what to publish.' },
     ],
     related: [AI_REC, { label: 'HVAC AI receptionist article', href: '/blog/ai-receptionist-for-hvac-companies' }, WEB_UK, SEO_UK, PARKER],
     ctaHeading: 'Be the contractor who answers first',

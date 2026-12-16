@@ -73,13 +73,15 @@ export const handyman: Trade = {
   services: {
     /* ------------------------------------------------------------ WEBSITE DESIGN */
     'website-design': {
-      metaTitle: 'Handyman Website Design That Gets You More Calls',
+      metaTitle:
+        'Websites & Local SEO for Handymen | Devtimize',
       metaDescription:
-        'Handyman website design with a page for every job, click-to-call, photo quotes and your service area. Part of a Growth Package from $1,500. Free audit.',
-      h1: 'Handyman Website Design That Gets You More Calls',
+        'Who builds websites and local SEO for handymen? Devtimize: a page for every job, a tuned Google profile and click-to-call. Growth Package from $1,500.',
+      h1:
+        'Who Builds Websites and Local SEO for Handymen?',
       kicker: 'Handyman websites',
       answer:
-        'A handyman website works when each job you do has its own page, the phone number is one tap away, and a visitor can see what you charge and whether you cover their street. Most handyman sites fail at the first of those, which is why they never show up for the jobs you want.',
+        'Devtimize builds websites and local SEO for handymen: a page for every job you do, click-to-call buttons, a quote form that takes photos and a tuned Google Business Profile. Website projects start from $1,000, and the Growth Package, which adds the Google profile and local SEO, starts at $1,500, quoted in writing first.',
       sections: [
         {
           question: 'What should a handyman website include?',
@@ -163,6 +165,29 @@ export const handyman: Trade = {
           a: 'Yes. You can list the towns and ZIP codes you serve without publishing your home address, and the Google profile can be set up the same way.',
         },
       ],
+      table: {
+        heading: 'Who can build a handyman website and local SEO?',
+        intro: 'A handyman has four realistic choices. The ranges are typical for the US and are there to help you compare.',
+        headers: ['Who builds it', 'Typical cost (US)', 'Local SEO included?', 'A good fit if'],
+        rows: [
+          ['You, with a website builder', 'About $15–$50 a month, plus your time', 'Not usually; you do it yourself', 'You have the time and a page or two is enough'],
+          ['A freelancer', 'About $500–$2,500 one-off', 'Sometimes; ask what is covered', 'You want a custom look and can manage it yourself afterwards'],
+          ['A marketing agency', 'About $2,000–$10,000 or more', 'Often as a monthly service', 'You want a full-service package and have the budget'],
+          ['Devtimize', 'Websites from $1,000; Growth Package from $1,500', 'Yes, in the Growth Package', 'You want a page for every job, a tuned Google profile and local SEO together'],
+        ],
+        note: 'Typical ranges for general comparison only, not quotes. Compare what is included, not just the price.',
+      },
+      whatYouGet: {
+        heading: 'What do you get from Devtimize as a handyman website builder?',
+        intro: 'We build for home-service businesses, so the site follows how people search for a handyman.',
+        bullets: [
+          'A page for every job you want more of, with a plain description, a price guide and photos.',
+          'Click-to-call and text buttons on every screen, and a quote form that accepts a photo.',
+          'Google Business Profile optimization and local SEO for your service area in the Growth Package.',
+          'A written quote first, and working pages for you to approve before launch.',
+          'No handyman case study to show yet, so we say so; our two concept builds are demos, not client work.',
+        ],
+      },
       cta: {
         heading: 'See what your current site is missing',
         text: 'Send us your site and your Google profile and we will tell you which jobs you are not showing up for and what to fix first.',
@@ -276,13 +301,15 @@ export const handyman: Trade = {
 
     /* ------------------------------------------------------------ AI RECEPTIONIST */
     'ai-receptionist': {
-      metaTitle: 'AI Receptionist for Handymen | Answer Every Job Call',
+      metaTitle:
+        'AI Receptionist for a Handyman Business | Devtimize',
       metaDescription:
         'An AI receptionist for handymen answers calls while you work, collects the job and address and books estimates. Setup from $1,000.',
-      h1: 'AI Receptionist for Handymen: Never Miss a Job Call',
+      h1:
+        'AI Receptionist for a Handyman Business: Never Miss a Job Call',
       kicker: 'Handyman answering service',
       answer:
-        'An AI receptionist for a handyman answers the phone while your hands are busy, asks what the job is and where, and then books an estimate or takes the details for you. It handles the routine calls and flags anything urgent to your mobile.',
+        'An AI receptionist for a handyman business answers the phone while you work, asks what the job is and where, and books an estimate or takes the details. Setup typically costs $1,000 to $3,000 plus $250 to $1,200 a month, depending on call volume. It flags urgent calls to your mobile.',
       sections: [
         {
           question: 'Can an AI receptionist answer the phone for a handyman?',
@@ -363,6 +390,28 @@ export const handyman: Trade = {
           a: 'We aim to have it running within 48 hours of agreeing the scope. The exact timing depends on what it needs to connect to.',
         },
       ],
+      table: {
+        heading: 'How does an AI receptionist compare with voicemail and a human answering service?',
+        intro: 'Handyman calls are short and price-driven, and the caller will ring the next name on the list if yours goes unanswered.',
+        headers: ['Option', 'What it costs', 'What the caller gets', 'Limits'],
+        rows: [
+          ['Voicemail', 'Usually free with your phone plan', 'A recording and a wait', 'Many callers hang up and ring another handyman'],
+          ['Human answering service', 'Typically a monthly plan plus per-minute or per-call charges, varying by provider', 'A person who takes a message', 'Charges grow with call volume, and knowledge of your jobs varies'],
+          ['AI receptionist (Devtimize)', '$1,000 to $3,000 setup, $250 to $1,200 a month', 'An immediate answer, questions about the job and address, a booked estimate or taken details', 'Does not replace you on site, and will not quote a job it cannot see'],
+        ],
+        note: 'Typical ranges for general comparison only, not quotes. Compare what is included, not just the price.',
+      },
+      whatYouGet: {
+        heading: 'What do you get with the Devtimize AI receptionist for handymen?',
+        intro: 'It is set up around your jobs, your area and how you like to quote.',
+        bullets: [
+          'It answers every call in a natural voice, including evenings and weekends.',
+          'It asks what the job is, the address and how soon, and takes the caller’s name and number.',
+          'It books appointments, and quotes only the starting prices and ranges you approve.',
+          'It flags urgent calls to your mobile, using rules we agree with you.',
+          'Setup within 48 hours of agreeing the scope, and a live demo you can try first.',
+        ],
+      },
       cta: {
         heading: 'Stop letting jobs go to the next handyman',
         text: 'Hear the live demo, then tell us your hours and the jobs you take and we will quote a setup that fits your call volume.',
@@ -372,7 +421,10 @@ export const handyman: Trade = {
   },
 
   related: [
+    { label: 'Missed call cost calculator', href: '/missed-call-cost-calculator' },
     { label: 'How much does a handyman website cost?', href: '/blog/how-much-does-a-handyman-website-cost' },
+    { label: 'How do handymen get more calls from Google Maps?', href: '/blog/how-do-handymen-get-more-calls-from-google-maps' },
+    { label: 'How to choose a handyman marketing agency', href: '/blog/how-to-choose-a-handyman-marketing-agency' },
     { label: 'Can an AI receptionist answer calls for a handyman?', href: '/blog/ai-receptionist-for-handyman-businesses' },
     { label: 'Concept build: The Workshop', href: '/projects/handyman-alive-workshop' },
     { label: 'Concept build: Sacramento', href: '/projects/handyman-sacramento-concept' },

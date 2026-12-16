@@ -79,13 +79,15 @@ export const electrician: Trade = {
   services: {
     /* ------------------------------------------------------------ WEBSITE DESIGN */
     'website-design': {
-      metaTitle: 'Electrician Website Design for More Calls | Devtimize',
+      metaTitle:
+        'Electrician Website Design Company | Devtimize',
       metaDescription:
         'Electrician website design built for emergency calls and EV charger and panel upgrade leads: tap-to-call, a page per service, fast on phones. Free audit.',
-      h1: 'Electrician Website Design That Gets the Phone Ringing',
+      h1:
+        'Electrician Website Design Company That Gets the Phone Ringing',
       kicker: 'Electrician websites',
       answer:
-        'A good electrician website gets a worried homeowner to call you before they call the next result. That takes your number on every screen, a separate page for each job people search for, and visible proof that you are licensed, insured and local. Everything else is decoration.',
+        'An electrician website design company builds a site with a separate page for each job people search for, your number on every screen and visible proof that you are licensed and insured. At Devtimize, website projects start from $1,000, and the Growth Package, which adds your Google Business Profile and local SEO, starts at $1,500.',
       sections: [
         {
           question: 'What should an electrician’s website include?',
@@ -178,6 +180,29 @@ export const electrician: Trade = {
           a: 'Yes. EV charger installation is a search with real intent behind it, so it gets its own page covering what you install, how the process works and what affects the price.',
         },
       ],
+      table: {
+        heading: 'How do electrician website options compare?',
+        intro: 'Electricians usually choose between four routes. The figures are typical market ranges for the US, so use them to sense-check a quote.',
+        headers: ['Option', 'Typical cost (US)', 'Best for', 'Watch out for'],
+        rows: [
+          ['DIY website builder', 'Roughly $15–$50 a month, plus your time', 'A first simple site while you are starting out', 'Hard to build a separate page for every electrical service'],
+          ['Freelancer', 'Roughly $500–$2,500 one-off', 'A custom look on a modest budget', 'Ask who owns the site and who fixes it later'],
+          ['Marketing agency', 'Roughly $2,000–$10,000 or more', 'Larger firms that want a full marketing package', 'Check the contract length and what gets reported'],
+          ['Devtimize', 'Websites from $1,000; Growth Package from $1,500', 'Electricians who want service pages, a tuned Google profile and local SEO in one project', 'A small studio, so capacity is limited'],
+        ],
+        note: 'Typical ranges for general comparison only, not quotes. Compare what is included, not just the price.',
+      },
+      whatYouGet: {
+        heading: 'What do you get from Devtimize as an electrician website design company?',
+        intro: 'The site is built around the jobs an electrician is searched for, not around a generic template.',
+        bullets: [
+          'A separate page for each service you want more of, such as panel upgrades, EV chargers, rewiring and emergency call-outs.',
+          'A tap-to-call button on every screen and a clear line for emergencies.',
+          'A trust block with your licence, insurance and any approvals you hold, where you hold them.',
+          'Google Business Profile optimization and local SEO in the Growth Package, so the site and the profile agree.',
+          'A written quote first, and working pages for you to approve before launch.',
+        ],
+      },
       cta: {
         heading: 'Find out what your site is costing you',
         text: 'Get a free website and Google profile audit. We will show you what electricians near you are doing better and what to fix first.',
@@ -290,13 +315,15 @@ export const electrician: Trade = {
 
     /* ------------------------------------------------------------ AI RECEPTIONIST */
     'ai-receptionist': {
-      metaTitle: 'AI Receptionist for Electricians | Never Miss a Call',
+      metaTitle:
+        'Electrician Answering Service: AI Receptionist | Devtimize',
       metaDescription:
         'An AI receptionist for electricians answers every call, takes job details and flags emergencies to your phone. Setup from $1,000. Hear a live demo.',
-      h1: 'AI Receptionist for Electricians: Answer Every Call',
+      h1:
+        'AI Receptionist for Electricians: A 24/7 Electrician Answering Service',
       kicker: 'Electrician answering service',
       answer:
-        'An AI receptionist for electricians answers your business line, finds out what the problem is and where, books a visit or takes a message, and alerts you right away if the call sounds urgent. It picks up when you are inside a panel, up a ladder or asleep, and it does not replace you on emergencies.',
+        'An AI receptionist for electricians is a 24/7 answering service that picks up your business line, finds out the problem and the address, books a visit or takes a message, and flags urgent calls to your mobile. Setup typically costs $1,000 to $3,000 plus $250 to $1,200 a month, depending on call volume.',
       sections: [
         {
           question: 'Can an AI receptionist answer calls for an electrician?',
@@ -373,6 +400,28 @@ export const electrician: Trade = {
           a: 'It can be, if you miss calls that would have become jobs. Count the calls you miss in a week and multiply by what an average job is worth, using our [missed-call revenue guide](/blog/how-much-revenue-does-a-missed-call-cost).',
         },
       ],
+      table: {
+        heading: 'How does an AI receptionist compare with voicemail and a human answering service?',
+        intro: 'When a customer is standing next to a dead panel, what happens in the first ten seconds of the call decides who gets the job.',
+        headers: ['Option', 'What it costs', 'What the caller gets', 'Where it falls short'],
+        rows: [
+          ['Voicemail', 'Usually free with your phone plan', 'A beep and a wait', 'A caller with an electrical problem rarely leaves a message'],
+          ['Human answering service', 'Typically a monthly plan plus per-call or per-minute charges, varying by provider', 'A person who takes a message, often around the clock', 'Cost rises with call volume, and knowledge of electrical jobs varies'],
+          ['AI receptionist (Devtimize)', '$1,000 to $3,000 setup, $250 to $1,200 a month', 'An immediate answer, questions about the problem and address, a booked visit or taken details', 'Not a replacement for emergency services, and it will not diagnose or quote a fault'],
+        ],
+        note: 'Typical ranges for general comparison only, not quotes. Compare what is included, not just the price.',
+      },
+      whatYouGet: {
+        heading: 'What do you get with the Devtimize AI receptionist for electricians?',
+        intro: 'We configure it around your services, your area and the way you handle urgent calls.',
+        bullets: [
+          'It answers every call in a natural voice, day and night.',
+          'It asks what the problem is, where it is and how soon the caller needs help.',
+          'It books appointments and takes the caller’s name, number, address and problem.',
+          'It flags urgent calls to your mobile, using rules we agree with you.',
+          'Setup within 48 hours of agreeing the scope, and a live demo you can try first.',
+        ],
+      },
       cta: {
         heading: 'Stop losing jobs to voicemail',
         text: 'Hear a live demo, then tell us your hours and services and we will quote a setup that fits your call volume.',
@@ -382,6 +431,12 @@ export const electrician: Trade = {
   },
 
   related: [
+    { label: 'Electrical Instincts: Harlow electrician website', href: '/projects/electrical-instincts-harlow' },
+    { label: 'Starlit Electrical: Birmingham electrician website', href: '/projects/starlit-electrical-birmingham' },
+    { label: 'Fix UK Electricians: 24-hour emergency website', href: '/projects/fix-uk-electricians' },
+    { label: 'Parker Electrical Solutions: project page', href: '/projects/parker-electrical-solutions' },
+    { label: 'Missed call cost calculator', href: '/missed-call-cost-calculator' },
+    { label: 'How much does an electrician website cost?', href: '/blog/how-much-does-an-electrician-website-cost' },
     { label: 'SEO case study: Parker Electrical Solutions', href: '/blog/parker-electrical-solutions-seo-case-study' },
     { label: 'Local SEO for electricians', href: '/blog/local-seo-for-electricians' },
     { label: 'Parker Electrical Solutions project', href: '/projects/parker-electrical-solutions' },

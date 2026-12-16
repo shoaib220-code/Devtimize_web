@@ -1,0 +1,248 @@
+import type { BlogPost } from './blog-data';
+import { lead, h2, p, ul, ol, a, cta, glance, table } from './blog-html';
+
+const AUTHOR = 'Shoaib Liaqat';
+const TODAY = '2026-12-16';
+
+/**
+ * Answer pages for real buyer questions from US home-service owners.
+ * Every price is either Devtimize's published price or labelled as a typical market range, not a quote.
+ */
+const posts: BlogPost[] = [
+  /* ------------------------------------------------------------------ HANDYMAN COST */
+  {
+    id: '24',
+    slug: 'how-much-does-a-handyman-website-cost',
+    title: 'How Much Does a Handyman Website Cost in 2026?',
+    seoTitle: 'How Much Does a Handyman Website Cost? (2026)',
+    excerpt: 'What a handyman website really costs in the US: DIY builder, freelancer, agency and Devtimize compared, what changes the price and what to get for the money.',
+    metaDescription: 'How much does a handyman website cost? Typical US price ranges for DIY, freelancer and agency builds, what changes the price, and our prices: from $1,000.',
+    content: [
+      lead('A professional handyman website typically costs between $1,000 and $5,000 in the US, depending on how many job pages it has. At Devtimize, website projects start from $1,000, and the Growth Package, which adds your Google Business Profile and local SEO, starts at $1,500. A do-it-yourself builder costs less in cash but more of your time.'),
+      glance([
+        ['Who it is for', 'Handymen and small repair businesses in the United States who want more calls from Google'],
+        ['What is included', 'A page for each job you do, click-to-call and text buttons, a quote form that takes photos, your service area and real photos of your work'],
+        ['Price', 'Website projects from $1,000. Growth Package (website, Google Business Profile optimization, local SEO) from $1,500, quoted in writing first'],
+        ['Timeline', 'Agreed in the written quote before work starts'],
+        ['How to start', 'Ask for a free website and Google profile audit on the ' + a('/contact', 'contact page') + ' or on WhatsApp'],
+      ]),
+      h2('How much does a handyman website cost with each option?'),
+      p('There are four common ways to get a handyman website, and each has a different cost in money and in time. The ranges below are typical market figures to help you compare. They are not quotes, and any provider may price differently.'),
+      table(
+        ['Option', 'Typical cost (US)', 'What you usually get', 'The catch'],
+        [
+          ['DIY website builder', 'Roughly $15–$50 a month, plus your time', 'A template site you build yourself', 'Weak local SEO, few job pages and a look that matches everyone else’s'],
+          ['Freelancer', 'Roughly $500–$2,500 one-off', 'A custom or template site, often five to ten pages', 'Quality varies widely; check who owns the site and what happens after launch'],
+          ['Marketing agency', 'Roughly $2,000–$10,000 or more, sometimes with a monthly fee', 'A larger site plus marketing services', 'Can be more than a small repair business needs; watch for long contracts'],
+          ['Devtimize', 'Websites from $1,000; Growth Package from $1,500', 'A page for each job, Google Business Profile and local SEO, quoted in writing', 'A small studio, so we take on a limited number of projects at a time'],
+        ],
+        'Typical ranges for general comparison only. Always compare what is included, not just the price.',
+      ),
+      h2('What changes the price of a handyman website?'),
+      p('The number of pages and the amount of real content change the price more than anything else. A site with ten job pages written properly takes far longer than a one-page template.'),
+      ul([
+        '<strong>Number of pages.</strong> One page per job (drywall repair, TV mounting, painting) and per main area is what helps you appear in local searches, but each page takes time to write well.',
+        '<strong>Content and photos.</strong> Real photos of your work and honest descriptions cost more effort than stock images and filler text, and they perform better.',
+        '<strong>Quote form and integrations.</strong> A form that emails you is simple. One that accepts photos, texts you or feeds a booking calendar takes more work.',
+        '<strong>Local SEO setup.</strong> Structured data, a clean site structure, a Google Business Profile that matches your site and Search Console set up.',
+        '<strong>Design and motion.</strong> A template looks like everyone else’s. A distinctive design is more work but helps you stand out.',
+      ]),
+      h2('What should a handyman website include for the money?'),
+      p('At a minimum it should load quickly on a phone and have a call or text button on every screen. If a quote leaves out any of these, ask why.'),
+      ul([
+        'A page for each main job and a section covering the areas you serve.',
+        'A quote form you actually receive, tested before launch.',
+        'Your real reviews and photos, not invented ones.',
+        'A starting price or range for the jobs you can price without seeing them.',
+        'Ownership: ask in writing who owns the domain and the site files.',
+      ]),
+      h2('What do you get with Devtimize?'),
+      p('We build for home-service businesses, so the site is designed around how people search for a handyman, not around a generic template.'),
+      ul([
+        '<strong>A page for every job you want more of,</strong> with a plain description, a price guide and photos.',
+        '<strong>Click-to-call and text buttons</strong> on every screen, and a quote form that accepts a photo.',
+        '<strong>Google Business Profile optimization and local SEO</strong> in the Growth Package, so the site, the profile and your service area agree with one another.',
+        '<strong>A written quote before work starts,</strong> and working pages to approve before anything goes live.',
+        '<strong>An optional AI receptionist</strong> for calls you cannot answer, priced separately at $1,000 to $3,000 setup and $250 to $1,200 a month.',
+      ]),
+      p('We have not published a handyman case study yet, so we do not claim a result. We built two demo sites to show the style: ' + a('/projects/handyman-alive-workshop', 'a scroll-driven concept') + ' and ' + a('/projects/handyman-sacramento-concept', 'a conversion-focused Sacramento concept') + '. They are demos, not client projects. For a result from the same method, read our ' + a('/blog/parker-electrical-solutions-seo-case-study', 'Parker Electrical Solutions case study') + ', a UK electrician.'),
+      h2('Are there ongoing costs for a handyman website?'),
+      p('Yes, usually modest ones. Domain names and hosting are typically a small yearly or monthly cost, and some owners pay a monthly fee for updates and support. We cover this under a ' + a('/services/maintenance', 'maintenance plan') + ' if you want one. Ask any provider what happens if you leave.'),
+      h2('How do you judge whether a handyman website is worth it?'),
+      p('Work out what one extra job a month is worth to you. If a site brings you one or two more good jobs a month, even a mid-range site pays for itself quickly. Nobody can guarantee a number of jobs, so be wary of anyone who does. For the wider picture, read our guide to the ' + a('/blog/how-much-does-a-small-business-website-cost', 'cost of a small business website') + '.'),
+      h2('Where can I learn more?'),
+      p('Read how we build for your trade on the ' + a('/handyman/website-design', 'handyman website design page') + ', how local SEO works on the ' + a('/handyman/seo', 'handyman SEO page') + ', and what to ask any agency in our guide to ' + a('/blog/how-to-choose-a-handyman-marketing-agency', 'choosing a handyman marketing agency') + '. The full overview is on the ' + a('/home-service-marketing', 'home service marketing page') + '.'),
+      cta('Want an exact price for your handyman website?', 'Tell us your jobs and the areas you cover and we will send a written quote, including what you do not need.', '/contact', 'Get a free audit and quote'),
+    ].join('\n'),
+    author: AUTHOR,
+    date: '2026-12-14',
+    updated: TODAY,
+    category: 'Handyman',
+    readTime: '6 min read',
+  },
+
+  /* -------------------------------------------------------------- ELECTRICIAN COST */
+  {
+    id: '29',
+    slug: 'how-much-does-an-electrician-website-cost',
+    title: 'How Much Does an Electrician Website Cost in 2026?',
+    seoTitle: 'How Much Does an Electrician Website Cost? (2026)',
+    excerpt: 'What an electrician website costs in the US: DIY, freelancer, agency and Devtimize compared, what changes the price and what a good one includes.',
+    metaDescription: 'How much does an electrician website cost? Typical US price ranges, what changes the price, what to include and our prices: websites from $1,000.',
+    content: [
+      lead('An electrician website typically costs between $1,000 and $5,000 in the US, depending on how many service pages it has and whether it includes local SEO. At Devtimize, website projects start from $1,000 and the Growth Package, which adds your Google Business Profile and local SEO, starts at $1,500. A DIY builder costs less in cash but rarely ranks for specific services.'),
+      glance([
+        ['Who it is for', 'Electricians and electrical contractors in the United States who want more calls and quote requests from Google'],
+        ['What is included', 'A page for each service (panel upgrades, EV chargers, rewiring, emergency call-outs), tap-to-call, a quote form, your service area and your licence and insurance details'],
+        ['Price', 'Website projects from $1,000. Growth Package (website, Google Business Profile optimization, local SEO) from $1,500, quoted in writing first'],
+        ['Timeline', 'Agreed in the written quote before work starts'],
+        ['How to start', 'Ask for a free website and Google profile audit on the ' + a('/contact', 'contact page') + ' or on WhatsApp'],
+      ]),
+      h2('How much does an electrician website cost with each option?'),
+      p('Electricians have the same four options as other trades, and the cost differences are mostly about how many service pages you get and who handles the SEO. These are typical market ranges for comparison, not quotes.'),
+      table(
+        ['Option', 'Typical cost (US)', 'What you usually get', 'The catch'],
+        [
+          ['DIY website builder', 'Roughly $15–$50 a month, plus your time', 'A template site you build yourself', 'Hard to build a page for each electrical service, and local SEO is mostly left to you'],
+          ['Freelancer', 'Roughly $500–$2,500 one-off', 'A custom or template site, often five to ten pages', 'Quality varies; ask who owns the site and who updates it'],
+          ['Marketing agency', 'Roughly $2,000–$10,000 or more, sometimes with a monthly fee', 'A larger site plus marketing services', 'Can be more than you need; check the contract length'],
+          ['Devtimize', 'Websites from $1,000; Growth Package from $1,500', 'A page per service, Google Business Profile and local SEO, quoted in writing', 'A small studio, so we take on a limited number of projects at a time'],
+        ],
+        'Typical ranges for general comparison only. Always compare what is included, not just the price.',
+      ),
+      h2('What changes the price of an electrician website?'),
+      p('Service pages and local SEO change the price most, because an electrician sells many distinct jobs and each one is a separate search.'),
+      ul([
+        '<strong>Number of service pages.</strong> Panel upgrades, EV charger installation, rewiring, lighting, generators and emergency call-outs each deserve their own page.',
+        '<strong>Area pages.</strong> Pages for towns you genuinely serve, each with real local detail, take more work than copy-and-paste ones, and they work better.',
+        '<strong>Trust content.</strong> Your licence, insurance, any approvals and real photos of your work.',
+        '<strong>Emergency handling.</strong> A prominent call button and clear out-of-hours information.',
+        '<strong>Local SEO setup.</strong> Google Business Profile, structured data, a clean site structure and tracking.',
+      ]),
+      h2('What should an electrician website include?'),
+      p('It should make it obvious what you do, where you work and how to reach you in one tap. Anything that slows that down costs you calls.'),
+      ul([
+        'A tap-to-call button on every screen, and a clear line on emergencies.',
+        'A page for each main service and a section covering your service area.',
+        'Your licence number, insurance and any approvals, where you hold them.',
+        'A quote form you actually receive, tested before launch.',
+        'Real reviews and photos of your own work.',
+      ]),
+      h2('What do you get with Devtimize?'),
+      p('We build for home-service businesses, so an electrician site is built around the jobs people search for, with a plain price guide and a phone number that is never more than a tap away.'),
+      ul([
+        '<strong>A page for each service you want more of,</strong> written for electricians, not copied from another trade.',
+        '<strong>Google Business Profile optimization and local SEO</strong> in the Growth Package.',
+        '<strong>A written quote before work starts,</strong> and working pages to approve before launch.',
+        '<strong>An optional AI receptionist</strong> that answers calls, takes the caller’s details, books appointments and flags urgent calls to your mobile. It is priced separately at $1,000 to $3,000 setup and $250 to $1,200 a month.',
+      ]),
+      p('Our proof point is Parker Electrical Solutions, a NICEIC-approved electrician serving Essex and London in the UK. After technical SEO fixes, dedicated service and town pages and buyer-focused content, the site reached page 1 on Google for several core local searches between May and July 2026. That is a UK result, so we do not promise the same in a US market. Read the ' + a('/blog/parker-electrical-solutions-seo-case-study', 'full case study') + '.'),
+      h2('Are there ongoing costs for an electrician website?'),
+      p('Usually modest ones: a domain and hosting, and optionally a monthly plan for updates. If you add local SEO as an ongoing service, ask exactly what is reported each month. Our ' + a('/blog/how-to-choose-a-handyman-marketing-agency', 'guide to choosing a marketing agency') + ' lists the questions to ask, and they apply to electricians too.'),
+      h2('Where can I learn more?'),
+      p('See how we build for your trade on the ' + a('/electrician/website-design', 'electrician website design page') + ', how local SEO works on the ' + a('/electrician/seo', 'electrician SEO page') + ' and the ' + a('/electrician/ai-receptionist', 'electrician AI receptionist') + '. The full overview is on the ' + a('/home-service-marketing', 'home service marketing page') + '.'),
+      cta('Want an exact price for your electrician website?', 'Tell us the services you offer and the areas you cover and we will send a written quote.', '/contact', 'Get a free audit and quote'),
+    ].join('\n'),
+    author: AUTHOR,
+    date: TODAY,
+    updated: TODAY,
+    category: 'Electrician',
+    readTime: '6 min read',
+  },
+
+  /* ------------------------------------------------------- HANDYMAN GOOGLE MAPS */
+  {
+    id: '30',
+    slug: 'how-do-handymen-get-more-calls-from-google-maps',
+    title: 'How Do Handymen Get More Calls From Google Maps?',
+    seoTitle: 'How Handymen Get More Calls From Google Maps',
+    excerpt: 'A practical guide for handymen: how to show up in the Google Maps results, what to fix on your Google Business Profile and how to turn views into calls.',
+    metaDescription: 'How do handymen get more calls from Google Maps? The profile fixes, reviews routine and website changes that help you show up and get the call.',
+    content: [
+      lead('Handymen get more calls from Google Maps by completing and tuning their Google Business Profile, being close to the person searching, collecting reviews that mention the jobs they do, and backing it all with a website that has a page for each job. It takes weeks to months, and nobody can guarantee a position.'),
+      glance([
+        ['Who it is for', 'Handymen and small repair businesses in the United States'],
+        ['What is involved', 'Profile categories and services, service area, photos, reviews, a matching website and consistent business details'],
+        ['Price', 'Free to do yourself. With Devtimize, the Growth Package (website, Google Business Profile optimization, local SEO) starts at $1,500'],
+        ['Timeline', 'Profile fixes can show within weeks; competitive searches take months. No position is guaranteed'],
+        ['How to start', 'Ask for a free website and Google profile audit on the ' + a('/contact', 'contact page') + ' or on WhatsApp'],
+      ]),
+      h2('How does Google decide which handymen to show in Maps?'),
+      p('Google weighs three things: relevance, distance and prominence. Relevance is how well your profile matches the search, distance is how close you are to the searcher, and prominence is how well known and trusted you look, mostly through reviews and your website. You can influence relevance and prominence, but not distance, which is why we aim you at the towns you can reach quickly.'),
+      h2('What should a handyman fix on their Google Business Profile first?'),
+      p('Start with the primary category, the services list and your service area, because they tell Google what to show you for. These take an afternoon and often move results fastest.'),
+      ol([
+        '<strong>Choose the primary category</strong> that matches the work most customers ask for, then add related categories.',
+        '<strong>List every job as a service,</strong> such as TV mounting, drywall repair and furniture assembly, with a short description and a price guide where you can.',
+        '<strong>Set your service area</strong> to the towns and ZIP codes you really cover. You can do this without publishing a home address.',
+        '<strong>Upload real photos</strong> of finished jobs and your van or tools, not stock images.',
+        '<strong>Keep your name, phone number and website identical</strong> everywhere they appear online.',
+        '<strong>Turn on messaging and add your hours,</strong> including evenings and weekends if you work them.',
+      ]),
+      p('Our ' + a('/blog/google-business-profile-checklist-local-business', 'Google Business Profile checklist') + ' walks through the profile in more detail.'),
+      h2('How many reviews does a handyman need to show up in Maps?'),
+      p('There is no magic number. What matters more is that reviews keep arriving and mention the actual job. A recent review that says “mounted our TV and hid the wires” helps you for that search more than ten that say “great guy”.'),
+      ul([
+        'Ask every happy customer at the end of the job, while you are still there.',
+        'Send a short text with a direct link to your review page.',
+        'Reply to every review, and use the reply to add a useful detail about the job.',
+        'Never buy reviews or offer rewards for them. It can get your profile suspended.',
+      ]),
+      h2('Why does my website matter for Google Maps?'),
+      p('Your website is part of how Google judges you. A site with a page for each job and each area, matching the services on your profile, tells Google you really do that work in that place. A weak or missing site makes it harder to compete, because the profile has less to back it up.'),
+      p('That is why we treat the site, the profile and the reviews as one project. See how on our ' + a('/handyman/seo', 'handyman SEO page') + ' and ' + a('/handyman/website-design', 'handyman website design page') + '.'),
+      h2('How do you turn Maps views into calls?'),
+      p('Make the profile and the website easy to act on. Most people searching for a handyman are on a phone and want a quick answer.'),
+      ul([
+        'Put your phone number and a messaging option where people can tap them immediately.',
+        'Show a starting price or range for common jobs so you are not assumed to be expensive.',
+        'Answer the phone. A call that goes to voicemail is usually a lost job, which is what an ' + a('/handyman/ai-receptionist', 'AI receptionist for a handyman business') + ' is for.',
+      ]),
+      h2('How long does it take to show up in Google Maps?'),
+      p('Small fixes such as a corrected category can change your results within weeks. Competitive searches in busy towns take months of steady work. We report what we changed and what has moved, using Search Console and private-window checks, and we do not promise a rank because nobody controls one.'),
+      h2('What do you get with Devtimize?'),
+      ul([
+        'A tuned Google Business Profile: categories, services, service area, photos and a review routine.',
+        'A website with a page for each job and each area you serve.',
+        'Local SEO and technical fixes, with tracking for calls and quote requests.',
+        'A written quote first. The Growth Package starts at $1,500.',
+      ]),
+      p('We have not published a handyman case study yet. The nearest proof is a UK electrician, described in our ' + a('/blog/parker-electrical-solutions-seo-case-study', 'Parker Electrical Solutions case study') + '. See what to ask any agency in our guide to ' + a('/blog/how-to-choose-a-handyman-marketing-agency', 'choosing a handyman marketing agency') + '.'),
+      cta('Want to see what your profile is missing?', 'Send us your Google Business Profile and website and we will tell you what to fix first.', '/contact', 'Get a free audit'),
+    ].join('\n'),
+    author: AUTHOR,
+    date: TODAY,
+    updated: TODAY,
+    category: 'Handyman',
+    readTime: '6 min read',
+  },
+];
+
+const FAQS: Record<string, { q: string; a: string }[]> = {
+  'how-much-does-a-handyman-website-cost': [
+    { q: 'How much does a handyman website cost?', a: 'A professional handyman website typically costs between $1,000 and $5,000 in the US. Devtimize website projects start from $1,000, and the Growth Package, which adds a Google Business Profile and local SEO, starts at $1,500.' },
+    { q: 'Can I build a handyman website myself?', a: 'Yes. A website builder lets you launch a basic site cheaply, but it takes your time and usually means weaker local SEO, fewer job pages and a template look.' },
+    { q: 'Are there ongoing costs for a handyman website?', a: 'Yes, usually modest: domain and hosting, and optionally a monthly plan for updates and support. Ask any provider what is included and what happens if you leave.' },
+    { q: 'How many pages does a handyman website need?', a: 'At minimum a home page, a page for each main job, an areas-served section, a contact or quote page and reviews. A page for each job helps you appear for specific local searches.' },
+    { q: 'Will a handyman website really bring more jobs?', a: 'It can, especially with clear job pages, a tap-to-call button and real reviews. Results depend on your area and competition, and no one can guarantee a number of jobs.' },
+    { q: 'What is the difference between a website and the Growth Package?', a: 'The website is the pages themselves. The Growth Package, from $1,500, also covers your Google Business Profile and local SEO for your service area, so the pages and the profile work together.' },
+  ],
+  'how-much-does-an-electrician-website-cost': [
+    { q: 'How much does an electrician website cost?', a: 'An electrician website typically costs between $1,000 and $5,000 in the US. Devtimize website projects start from $1,000, and the Growth Package, with a Google Business Profile and local SEO, starts at $1,500.' },
+    { q: 'How many pages should an electrician website have?', a: 'A home page, a page for each main service such as panel upgrades, EV chargers and emergency call-outs, an areas-served section, reviews and a contact or quote page.' },
+    { q: 'Should an electrician show prices on the website?', a: 'Showing a starting price or range for jobs you can price without a visit helps, because it tells visitors you are within their budget. Jobs that need a look can say “send a photo for a quote”.' },
+    { q: 'Does an electrician website need local SEO?', a: 'Yes, because most customers search for an electrician near them. A tuned Google Business Profile and a page for each service and area are what help you appear.' },
+    { q: 'Do you have a result for an electrician?', a: 'Our proof point is Parker Electrical Solutions, a UK electrician that reached page 1 for several local searches between May and July 2026. It is a UK result, so we do not promise the same in the US.' },
+    { q: 'Can an electrician add an AI receptionist to the website?', a: 'Yes. The AI receptionist answers calls, takes details, books appointments and flags urgent calls to your mobile. It is priced separately at $1,000 to $3,000 setup and $250 to $1,200 a month.' },
+  ],
+  'how-do-handymen-get-more-calls-from-google-maps': [
+    { q: 'How do handymen show up in Google Maps?', a: 'By completing their Google Business Profile with the right categories, services and service area, being close to the searcher, and collecting reviews that mention the jobs they do.' },
+    { q: 'How many reviews does a handyman need?', a: 'There is no set number. Steady, recent reviews that mention the actual job matter more than a large total.' },
+    { q: 'Can I use Google Maps without a storefront?', a: 'Yes. You can set up a service-area business and list the towns and ZIP codes you serve without showing a home address.' },
+    { q: 'Does my website affect my Google Maps ranking?', a: 'Yes. A website with a page for each job and area, matching your profile, gives Google more reason to trust that you do that work in that place.' },
+    { q: 'How long does it take to show up in Google Maps?', a: 'Small profile fixes can show within weeks. Competitive searches take months, and nobody can guarantee a position.' },
+    { q: 'Should I pay for Google Ads as well?', a: 'Ads can bring calls faster while your profile and site build up, but you pay for every click. Many handymen use both for a while.' },
+  ],
+};
+
+export const homeServicePosts: BlogPost[] = posts.map((post) => ({ ...post, faqs: FAQS[post.slug] }));

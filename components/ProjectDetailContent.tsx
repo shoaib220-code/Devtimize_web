@@ -10,8 +10,13 @@ import { ArrowLeft, ExternalLink, CheckCircle2, ArrowRight } from 'lucide-react'
 import { notFound } from 'next/navigation';
 import { trackProjectView, trackCTAClick } from '@/utils/analytics';
 import { getProjectContent } from '@/lib/project-content';
+import { getProjectExtra } from '@/lib/project-extra';
+
+// Result placeholders are only drawn while developing; on the live site an unfilled slot renders nothing.
+const SHOW_PLACEHOLDERS = process.env.NODE_ENV === 'development';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RecentWork } from '@/components/seo/RecentWork';
+import { RichText } from '@/components/seo/RichText';
 import { getGroupForProject, relatedProjects } from '@/lib/related-work';
 
 interface ProjectDetailContentProps {
@@ -22,6 +27,7 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
   const [showPreviewMessage, setShowPreviewMessage] = useState(false);
   const project = projects.find(p => p.slug === slug);
   const content = project ? getProjectContent(project.slug) : undefined;
+  const extra = project ? getProjectExtra(project.slug) : undefined;
   const group = project ? getGroupForProject(project.slug) : undefined;
 
   React.useEffect(() => {
@@ -68,7 +74,7 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
             Case Study — {project.category}
           </span>
           <h1 className="font-display text-5xl md:text-7xl font-bold text-text-primary mb-8">
-            {project.name}
+            {extra?.h1 ?? project.name}
           </h1>
           <div className="flex flex-wrap gap-3">
             {project.stack.map((tech, i) => (
@@ -80,7 +86,7 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
         </div>
 
         <div className="relative aspect-video rounded-3xl overflow-hidden border border-bg-stroke mb-24 shadow-2xl">
-          <Image src={project.image} alt={`Screenshot of the ${project.name} project built by Devtimize: ${project.desc}`} fill sizes="100vw" className="object-cover" priority />
+          <Image src={project.image} alt={extra?.imageAlt ?? `Screenshot of the ${project.name} project built by Devtimize: ${project.desc}`} fill sizes="100vw" className="object-cover" priority />
         </div>
 
         <div className="grid lg:grid-cols-3 gap-16 mb-24">
@@ -104,6 +110,17 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
               </div>
             )}
 
+            {extra && (
+              <div>
+                <h2 className="font-display text-3xl font-bold text-text-primary mb-6">About the business</h2>
+                <div className="space-y-5 text-xl text-text-secondary leading-relaxed">
+                  {extra.context.map((t) => (
+                    <p key={t}>{t}</p>
+                  ))}
+                </div>
+              </div>
+            )}
+
             {content && (
               <div>
                 <h2 className="font-display text-3xl font-bold text-text-primary mb-6">The problem</h2>
@@ -113,8 +130,18 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
 
             {content && (
               <div>
-                <h2 className="font-display text-3xl font-bold text-text-primary mb-6">What we built</h2>
+                <h2 className="font-display text-3xl font-bold text-text-primary mb-6">What we built and why</h2>
                 <p className="text-xl text-text-secondary leading-relaxed">{content.approach}</p>
+                {extra && (
+                  <div className="mt-8 space-y-6">
+                    {extra.decisions.map((d) => (
+                      <div key={d.title}>
+                        <h3 className="font-display text-xl font-bold text-text-primary mb-2">{d.title}</h3>
+                        <p className="text-lg text-text-secondary leading-relaxed">{d.text}</p>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
             )}
 
@@ -131,7 +158,10 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
                 {project.features.map((feature, i) => (
                   <div key={i} className="flex items-start gap-3 text-text-secondary">
                     <CheckCircle2 size={20} className="text-jade shrink-0 mt-1" />
-                    <span>{feature}</span>
+                    <span>
+                      <strong className="text-text-primary">{feature}</strong>
+                      {extra?.featureNotes[i] && <span className="block mt-1">{extra.featureNotes[i]}</span>}
+                    </span>
                   </div>
                 ))}
               </div>
@@ -148,6 +178,12 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
               ) : (
                 <p className="text-lg text-text-secondary leading-relaxed">{project.outcome}</p>
               )}
+              {extra && <p className="mt-4 text-lg text-text-secondary leading-relaxed"><RichText text={extra.outcomeNote} /></p>}
+              {SHOW_PLACEHOLDERS && (
+                <p className="mt-4 rounded-xl border-2 border-dashed border-signal/60 bg-signal/5 p-4 text-sm text-text-secondary">
+                  Placeholder, not shown on the live site: <code className="font-mono">{'{{PROJECT_RESULT_' + project.slug + '}}'}</code>
+                </p>
+              )}
               {/* TODO(Shoaib): add verified results (traffic, enquiries, time saved) to lib/project-content.ts */}
             </div>
 
@@ -156,6 +192,7 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
               <p className="text-lg text-text-secondary leading-relaxed">
                 {project.name} was built with {project.stack.join(', ')}.
               </p>
+              {extra && <p className="mt-4 text-lg text-text-secondary leading-relaxed"><RichText text={extra.stackNote} /></p>}
               {/* TODO(Shoaib): add 1-2 more screenshots per project (with descriptive alt text) and a short note on why this stack was chosen. */}
             </div>
 

@@ -141,10 +141,17 @@ const INDUSTRY_WORK: Record<string, { note?: string; slugs: string[] }> = {
 
 /** Recent work shown on each service page. Slugs are the /services/<slug> segment. */
 const SERVICE_WORK: Record<string, string[]> = {
-  'web-development': ['parker-electrical-solutions', 'defence-cooling-centre', 'electrical-instincts-harlow', 'restaurant-site'],
+  'web-development': [
+    'parker-electrical-solutions', 'electrical-instincts-harlow', 'defence-cooling-centre', 'restaurant-site',
+    'adil-art-studio', 'apna-laptop', 'craving-corner-cafe', 'farm-house-restaurant', 'shawarma-channel-lahore',
+    'gym-membership-portal', 'maha-fragrances', 'skardu-treks-tours',
+  ],
   'mobile-desktop': ['aneel-dental-clinic', 'inventory-billing', 'event-push-app', 'emotion-detector'],
-  'ai-automation': ['chatbot-rag', 'trading-bot', 'emotion-detector', 'defence-cooling-centre'],
-  'apis-integrations': ['vendor-portal', 'inventory-billing', 'ecommerce-platform', 'trading-bot'],
+  'ai-automation': [
+    'chatbot-rag', 'trading-bot', 'emotion-detector', 'adil-art-studio', 'apna-laptop', 'skardu-treks-tours',
+    'dream-beauty-saloon', 'hector-the-barber', 'mbc-friseur-berlin', 'fatima-cooling-repairing', 'defence-cooling-centre',
+  ],
+  'apis-integrations': ['vendor-portal', 'inventory-billing', 'ecommerce-platform', 'trading-bot', 'gym-membership-portal', 'parker-electrical-solutions'],
   'cloud-devops': ['vendor-portal', 'ecommerce-platform', 'chatbot-rag'],
   maintenance: ['parker-electrical-solutions', 'defence-cooling-centre', 'electrical-instincts-harlow'],
 };

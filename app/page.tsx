@@ -9,6 +9,7 @@ import { BeforeAfter } from '@/components/home/BeforeAfter';
 import { Spiral } from '@/components/home/Spiral';
 import { Accordion } from '@/components/home/Accordion';
 import { Receptionist } from '@/components/home/Receptionist';
+import { FeaturedWork } from '@/components/home/FeaturedWork';
 import { ParticlePortrait } from '@/components/home/ParticlePortrait';
 import { DitherExplosion } from '@/components/home/DitherExplosion';
 import { Markets } from '@/components/home/Markets';
@@ -17,28 +18,28 @@ import { Faq } from '@/components/home/Faq';
 import { Parallax3D } from '@/components/home/Parallax3D';
 
 export const metadata: Metadata = {
-  title: { absolute: 'Devtimize — Web Development, SEO & AI Receptionist Agency' },
+  title: { absolute: 'Devtimize | Websites & AI Receptionists for Home Services' },
   description:
-    'Devtimize builds fast websites, runs SEO and sets up AI receptionists for businesses in Kuwait and the UK. Custom code, clear pricing. Free quote in 24 hours.',
+    'Websites, Google Business Profile and local SEO, plus an AI receptionist, for US handymen, electricians and other home-service businesses. Growth Package from $1,500.',
   alternates: {
     canonical: canonicalUrl('/'),
   },
   openGraph: {
-    title: { absolute: 'Devtimize — Web Development, SEO & AI Receptionist Agency' },
+    title: { absolute: 'Devtimize | Websites & AI Receptionists for Home Services' },
     description:
-      'Devtimize builds fast websites, runs SEO and sets up AI receptionists for businesses in Kuwait and the UK. Custom code, clear pricing. Free quote in 24 hours.',
+      'Websites, Google Business Profile and local SEO, plus an AI receptionist, for US handymen, electricians and other home-service businesses. Growth Package from $1,500.',
     url: canonicalUrl('/'),
     siteName: 'Devtimize',
     locale: 'en_US',
     type: 'website',
-    images: ogImage('Web · Mobile · Desktop · AI Development Studio'),
+    images: ogImage('Websites · Google · AI Receptionists for Home Services'),
   },
   twitter: {
     card: 'summary_large_image',
-    title: { absolute: 'Devtimize — Web Development, SEO & AI Receptionist Agency' },
+    title: { absolute: 'Devtimize | Websites & AI Receptionists for Home Services' },
     description:
-      'Devtimize builds fast websites, runs SEO and sets up AI receptionists for businesses in Kuwait and the UK. Custom code, clear pricing. Free quote in 24 hours.',
-    images: ogImage('Web · Mobile · Desktop · AI Development Studio'),
+      'Websites, Google Business Profile and local SEO, plus an AI receptionist, for US handymen, electricians and other home-service businesses. Growth Package from $1,500.',
+    images: ogImage('Websites · Google · AI Receptionists for Home Services'),
   },
 };
 
@@ -52,6 +53,7 @@ export default function Home() {
       <Spiral />
       <Accordion />
       <Receptionist />
+      <FeaturedWork />
       <ParticlePortrait />
       <DitherExplosion />
       <Markets />

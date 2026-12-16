@@ -7,20 +7,20 @@ import { ArrowUpRight } from 'lucide-react';
 import { canonicalUrl } from '@/lib/seo';
 
 const DESCRIPTION =
-  'Devtimize is a founder-led web development, SEO and AI automation studio in Pakistan serving Kuwait and UK businesses. Meet Shoaib Liaqat and see how we work.';
+  'Devtimize is a founder-led studio that builds websites, Google Business Profile and local SEO, and AI receptionists for US home-service businesses, plus custom software. Meet Shoaib Liaqat.';
 
 export const metadata: Metadata = {
-  title: { absolute: 'About Devtimize — Founder-Led Web, SEO & AI Studio' },
+  title: { absolute: 'About Devtimize: Websites & AI Receptionists for Home Services' },
   description: DESCRIPTION,
   alternates: { canonical: canonicalUrl('/about') },
   openGraph: {
-    title: 'About Devtimize — Founder-Led Web, SEO & AI Studio',
+    title: 'About Devtimize: Websites & AI Receptionists for Home Services',
     description: DESCRIPTION,
     url: canonicalUrl('/about'),
     siteName: 'Devtimize',
     locale: 'en_US',
     type: 'website',
-    images: ogImage('About Devtimize', 'Founder-led web, SEO & AI studio'),
+    images: ogImage('About Devtimize', 'Founder-led studio for home-service marketing'),
   },
 };
 

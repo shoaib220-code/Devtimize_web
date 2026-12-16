@@ -14,6 +14,7 @@ import { AutoReveal } from '@/components/AutoReveal';
 import { DevBot } from '@/components/DevBot';
 import { WhatsAppButton } from '@/components/WhatsAppButton';
 import { ogImage } from '@/lib/og';
+import { CORE_DESCRIPTION, KNOWS_ABOUT } from '@/lib/seo';
 
 const bricolage = Bricolage_Grotesque({ subsets: ['latin'], variable: '--font-bricolage', display: 'swap' });
 const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
@@ -27,7 +28,8 @@ const ORGANIZATION_SCHEMA = {
   "url": "https://www.devtimize.com",
   "foundingDate": "2024",
   "description":
-    "Devtimize is a product engineering studio building web apps, mobile & desktop apps, AI automation, and an AI Receptionist product for local businesses.",
+    CORE_DESCRIPTION,
+  "knowsAbout": KNOWS_ABOUT,
   "founder": {
     "@type": "Person",
     "name": "Shoaib Liaqat",
@@ -72,9 +74,9 @@ const ORGANIZATION_SCHEMA = {
 
 export const metadata: Metadata = {
   metadataBase: new URL('https://www.devtimize.com'),
-  title: 'Devtimize | Product engineering studio | USA, UK, Canada, Europe & Kuwait',
+  title: 'Devtimize | Websites, SEO & AI Receptionists for Home Service Businesses',
   description:
-    'Product engineering studio serving USA, UK, Canada, Europe, Australia, and Kuwait with web apps, mobile apps, AI automation, and an AI receptionist for local businesses.',
+    CORE_DESCRIPTION,
   icons: {
     icon: '/favicon.ico',
     shortcut: '/favicon.ico',
@@ -95,20 +97,20 @@ export const metadata: Metadata = {
     },
   },
   openGraph: {
-    title: 'Devtimize | Web & AI Development Agency | USA, UK, Canada, Europe & Kuwait',
+    title: 'Devtimize | Websites, SEO & AI Receptionists for Home Service Businesses',
     description:
-      'Custom web apps, mobile apps, and AI automation for clients in the USA, UK, Canada, Europe, Australia, and Kuwait.',
+      CORE_DESCRIPTION,
     url: 'https://www.devtimize.com',
     siteName: 'Devtimize',
     type: 'website',
-    images: ogImage('Product Engineering Studio'),
+    images: ogImage('Websites, Google & AI Receptionists for Home Service Businesses'),
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Devtimize | Web & AI Development Agency | USA, UK, Canada, Europe & Kuwait',
+    title: 'Devtimize | Websites, SEO & AI Receptionists for Home Service Businesses',
     description:
-      'Custom web apps, mobile apps, and AI automation for clients in the USA, UK, Canada, Europe, Australia, and Kuwait.',
-    images: ogImage('Product Engineering Studio'),
+      CORE_DESCRIPTION,
+    images: ogImage('Websites, Google & AI Receptionists for Home Service Businesses'),
   },
 };
 

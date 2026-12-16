@@ -5,7 +5,7 @@ export const runtime = 'edge';
 
 export async function GET(req: NextRequest) {
   const { searchParams } = new URL(req.url);
-  const title = searchParams.get('title') || 'Product Engineering Studio';
+  const title = searchParams.get('title') || 'Websites & AI Receptionists for Home Services';
   const subtitle =
     searchParams.get('subtitle') || 'Web · Mobile · AI Automation · AI Receptionist';
 

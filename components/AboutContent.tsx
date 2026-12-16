@@ -23,10 +23,10 @@ export const AboutContent = () => {
               Our Story
             </span>
             <h1 className="font-display text-3xl sm:text-5xl md:text-7xl font-bold text-text-primary mb-8">
-              Engineering <span className="gradient-text">Excellence.</span>
+              Built for <span className="gradient-text">home services.</span>
             </h1>
             <p className="text-xl text-text-secondary leading-relaxed mb-8">
-              Devtimize was founded by Shoaib Liaqat, a computer science graduate with a clear vision: to bridge the gap between complex technology and practical business solutions. We don't just write code; we build digital assets that drive growth.
+              Devtimize builds websites, Google Business Profile and local SEO, and AI receptionists for US home-service businesses such as handymen and electricians, so they get found on Google and stop missing calls. We also build custom web apps, automation and AI tools. The studio was founded in 2024 by Shoaib Liaqat, a computer science graduate, who still plans and builds every project.
             </p>
             <div className="grid grid-cols-2 gap-8">
               <div>

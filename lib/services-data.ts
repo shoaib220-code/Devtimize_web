@@ -25,7 +25,7 @@ export const services: Service[] = [
     desc: 'High-performance, scalable web applications using modern frameworks.',
     longDesc: 'We specialize in building production-grade web applications that are fast, secure, and scalable. Our approach combines cutting-edge frontend technologies with robust backend architectures to deliver seamless user experiences. We work with clinics, law firms, and small businesses in the United States, United Kingdom, Canada, Europe, Australia, and Kuwait.',
     metaDescription: 'Custom web apps, dashboards, portals and e-commerce built with React, MERN, Laravel, Flask, ASP.NET Core. Fast delivery. Free quote — devtimize@gmail.com',
-    minPrice: '150',
+    minPrice: '1000',
     maxPrice: '5000',
     features: [
       'Custom Enterprise Portals',

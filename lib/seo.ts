@@ -15,6 +15,19 @@ export const LOGO_URL = `${SITE_URL}/favicon.ico`;
 
 // Real, confirmed profiles only. Add GBP / Clutch URLs here once they exist.
 // TODO(Shoaib): add Google Business Profile + Clutch/other directory URLs.
+/** The one entity description used for schema, meta and llms.txt. Keep the meaning identical everywhere. */
+export const CORE_DESCRIPTION =
+  'Devtimize builds websites, Google Business Profile and local SEO, and AI receptionists for US home-service businesses such as handymen and electricians, so they get found on Google and stop missing calls. Also builds custom web apps, automation and AI tools.';
+
+export const KNOWS_ABOUT = [
+  'handyman website design',
+  'electrician website design',
+  'local SEO for contractors',
+  'Google Business Profile optimization',
+  'AI receptionist for home service businesses',
+  'Custom web development',
+];
+
 export const SAME_AS = [
   FOUNDER_LINKEDIN,
   'https://www.instagram.com/devtimize/',
@@ -92,20 +105,16 @@ export function professionalServiceSchema(): Json {
     logo: LOGO_URL,
     image: `${SITE_URL}/api/og?title=${encodeURIComponent('Devtimize')}`,
     description:
-      'Devtimize is a product engineering studio building websites, AI receptionists, automation and SEO for businesses in Kuwait and the United Kingdom.',
+      CORE_DESCRIPTION,
     email: 'devtimize@gmail.com',
     telephone: '+92-310-4745649',
     founder: { '@type': 'Person', name: FOUNDER_NAME, sameAs: [FOUNDER_LINKEDIN] },
     areaServed: [
-      { '@type': 'Country', name: 'Kuwait' },
+      { '@type': 'Country', name: 'United States' },
       { '@type': 'Country', name: 'United Kingdom' },
+      { '@type': 'Country', name: 'Kuwait' },
     ],
-    knowsAbout: [
-      'Web development',
-      'Search engine optimization',
-      'AI receptionist',
-      'Business automation',
-    ],
+    knowsAbout: KNOWS_ABOUT,
     sameAs: SAME_AS,
   };
 }

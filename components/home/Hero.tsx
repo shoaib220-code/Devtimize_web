@@ -9,7 +9,7 @@ import { waLink } from '@/lib/site';
 
 const HeroCanvas = dynamic(() => import('@/components/webgl/HeroCanvas'), { ssr: false });
 
-const WORDS = ['WEBSITES', 'MOBILE APPS', 'AI RECEPTIONISTS', 'AUTOMATION', 'CHATBOTS', 'DASHBOARDS'];
+const WORDS = ['WEBSITES', 'GOOGLE MAPS', 'AI RECEPTIONISTS', 'LOCAL SEO', 'HANDYMEN', 'ELECTRICIANS'];
 
 export function Hero() {
   return (
@@ -21,23 +21,23 @@ export function Hero() {
       <div className="container-x relative flex min-h-[100svh] flex-col justify-center pb-28 pt-28">
         <p className="mb-6 inline-flex w-fit items-center gap-2 rounded-full border border-white/20 bg-black/20 px-4 py-1.5 text-xs font-medium text-paper/90 backdrop-blur">
           <span className="relative flex h-2 w-2"><span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-signal opacity-75" /><span className="relative inline-flex h-2 w-2 rounded-full bg-signal" /></span>
-          Product engineering studio · Est. 2024 · Taking new projects
+          For US home-service businesses · Taking new projects
         </p>
 
-        <h1 className="font-display max-w-[16ch] text-[3.1rem] font-bold leading-[0.95] sm:text-7xl lg:max-w-[12ch] lg:text-[7rem]">
-          <SplitWords text="Websites that" delay={0.2} />
+        <h1 className="font-display max-w-[16ch] text-[3.1rem] font-bold leading-[0.95] sm:text-7xl lg:max-w-[14ch] lg:text-[5.75rem]">
+          <SplitWords text="Get found on Google." delay={0.2} />
           <br />
-          <span className="shimmer-text"><SplitWords text="feel alive." delay={0.45} /></span>
+          <span className="shimmer-text"><SplitWords text="Never miss a call." delay={0.45} /></span>
         </h1>
 
-        <p className="mt-7 max-w-md text-lg leading-relaxed text-paper/80">
-          Fast websites, mobile apps and AI automation for local businesses and growing teams, built by one accountable founder.
+        <p className="mt-7 max-w-xl text-lg leading-relaxed text-paper/80">
+          Devtimize builds websites, Google Business Profile and local SEO, and AI receptionists for US home-service businesses such as handymen and electricians, so they get found on Google and stop missing calls. We also build custom web apps, automation and AI tools.
         </p>
 
         <div className="mt-9 flex flex-wrap items-center gap-4">
           <Magnetic>
-            <Link href="/projects" className="inline-flex items-center gap-2 rounded-full bg-signal px-7 py-4 font-semibold text-white shadow-[0_10px_40px_-8px_rgba(255,90,31,0.8)] transition-colors hover:bg-signal-deep">
-              See our work <ArrowRight size={18} />
+            <Link href="/home-service-marketing" className="inline-flex items-center gap-2 rounded-full bg-signal px-7 py-4 font-semibold text-white shadow-[0_10px_40px_-8px_rgba(255,90,31,0.8)] transition-colors hover:bg-signal-deep">
+              See how it works <ArrowRight size={18} />
             </Link>
           </Magnetic>
           <Magnetic>
@@ -48,7 +48,7 @@ export function Hero() {
         </div>
 
         <dl className="mt-12 grid max-w-lg grid-cols-3 gap-6 border-t border-white/15 pt-6">
-          {[['30+', 'Projects shipped'], ['UK · KW', 'Focus markets'], ['24h', 'Reply time']].map(([n, l]) => (
+          {[['$1,500', 'Growth Package from'], ['48h', 'AI receptionist setup'], ['24h', 'Reply time']].map(([n, l]) => (
             <div key={l}><dt className="font-display text-2xl font-bold text-paper md:text-3xl">{n}</dt><dd className="text-xs text-paper/60 md:text-sm">{l}</dd></div>
           ))}
         </dl>

@@ -22,7 +22,7 @@ export const Hero = () => {
           </div>
 
           <p className="font-mono text-[11px] text-acid-cyan tracking-[0.2em] uppercase mb-4">
-            Product Engineering Studio · Est. 2024
+            Websites · Google · AI receptionists for home services
           </p>
 
           <h1 className="font-display text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-bold leading-[1.05] text-text-primary mb-6">

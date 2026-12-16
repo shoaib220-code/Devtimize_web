@@ -128,7 +128,7 @@ export function Footer() {
 
       {/* 5. Bottom bar */}
       <div className="container-x relative flex flex-col gap-3 border-t border-white/10 py-6 text-xs text-paper/50 md:flex-row md:items-center md:justify-between">
-        <p>© 2026 Devtimize · Websites, apps and AI for the UK and Kuwait</p>
+        <p>© 2026 Devtimize · Websites, Google and AI receptionists for home service businesses</p>
         <div className="flex flex-wrap items-center gap-5">
           <a href={SITE.social.instagram} className="hover:text-paper">Instagram</a>
           <a href={SITE.social.facebook} className="hover:text-paper">Facebook</a>

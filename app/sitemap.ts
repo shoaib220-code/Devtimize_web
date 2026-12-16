@@ -2,10 +2,15 @@ import { MetadataRoute } from 'next';
 import { services } from '@/lib/services-data';
 import { projects } from '@/lib/projects-data';
 import { trades, SERVICE_SLUGS } from '@/lib/trades';
+import { TRADES_LAST_UPDATED } from '@/components/trades/AtAGlance';
 import { blogPosts } from '@/lib/blog-data';
 import { landingPages } from '@/lib/landing-pages-data';
 import { canonicalUrl } from '@/lib/seo';
+import { getIndustryPage } from '@/lib/industry-content';
 import { getProjectContent } from '@/lib/project-content';
+import { getProjectExtra } from '@/lib/project-extra';
+
+const BATCH_DATE = new Date('2026-12-16');
 
 const INDUSTRY_SLUGS = [
   'hvac-websites',
@@ -33,15 +38,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   const staticPages: MetadataRoute.Sitemap = [
-    page('/', 1.0, 'weekly'),
+    { ...page('/', 1.0, 'weekly'), lastModified: BATCH_DATE },
     page('/ai-receptionist', 0.9, 'weekly'),
-    page('/demo', 0.7, 'monthly'),
+    { ...page('/demo', 0.7, 'monthly'), lastModified: BATCH_DATE },
     page('/services', 0.8, 'monthly'),
-    page('/projects', 0.7, 'monthly'),
+    { ...page('/projects', 0.7, 'monthly'), lastModified: BATCH_DATE },
     page('/blog', 0.7, 'weekly'),
     page('/testimonials', 0.6, 'monthly'),
     page('/about', 0.6, 'monthly'),
     page('/contact', 0.8, 'monthly'),
+    { ...page('/missed-call-cost-calculator', 0.7, 'monthly'), lastModified: new Date('2026-12-16') },
   ];
 
   const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
@@ -54,12 +60,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((project) => getProjectContent(project.slug)?.indexable !== false)
     .map((project) => ({
       url: canonicalUrl(`/projects/${project.slug}`),
+      ...(getProjectExtra(project.slug) ? { lastModified: BATCH_DATE } : {}),
       priority: 0.6,
       changeFrequency: 'monthly',
     }));
 
   const industryPages: MetadataRoute.Sitemap = INDUSTRY_SLUGS.map((slug) => ({
     url: canonicalUrl(`/industries/${slug}`),
+    ...(getIndustryPage(slug).updated ? { lastModified: new Date(getIndustryPage(slug).updated!) } : {}),
     priority: 0.7,
     changeFrequency: 'monthly',
   }));
@@ -75,6 +83,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const landingPagesSitemap: MetadataRoute.Sitemap = landingPages.map((p) => ({
     url: canonicalUrl(`/${p.slug}`),
+    ...(p.updated ? { lastModified: new Date(p.updated) } : {}),
     priority: 0.8,
     changeFrequency: 'monthly',
   }));
@@ -83,6 +92,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const tradePaths = ['/home-service-marketing', ...trades.flatMap((t) => [`/${t.slug}`, ...SERVICE_SLUGS.map((s) => `/${t.slug}/${s}`)])];
   const tradePages: MetadataRoute.Sitemap = tradePaths.map((path) => ({
     url: canonicalUrl(path),
+    lastModified: new Date(TRADES_LAST_UPDATED),
     priority: path === '/home-service-marketing' ? 0.9 : 0.8,
     changeFrequency: 'monthly',
   }));

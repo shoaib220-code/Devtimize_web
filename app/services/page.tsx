@@ -9,9 +9,9 @@ import { services } from '@/lib/services-data';
 import { KUWAIT_LINKS, UK_LINKS, EXTRA_SERVICE_LINKS } from '@/lib/related-links';
 import { canonicalUrl, faqSchema } from '@/lib/seo';
 
-const TITLE = 'Web, Mobile, AI & SEO Services | Devtimize Studio';
+const TITLE = 'Websites, SEO & AI Receptionists for Trades | Devtimize';
 const DESCRIPTION =
-  'Web development, mobile and desktop apps, AI automation, APIs, cloud and SEO from Devtimize. For Kuwait, the UK and beyond. See pricing ranges and get a quote.';
+  'Websites, Google Business Profile and local SEO, and AI receptionists for handymen, electricians and other trades. Also custom apps, automation and AI. See pricing.';
 
 export const metadata: Metadata = {
   title: { absolute: TITLE },
@@ -58,6 +58,25 @@ export default function ServicesPage() {
                   <span className="mt-2 flex-1 text-sm leading-relaxed text-ink/70">{c.desc}</span>
                   <span className="mt-5 inline-flex items-center gap-1 text-sm font-semibold text-signal-deep">Learn more <ArrowUpRight size={16} className="transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" /></span>
                 </Link>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h2 className="font-display text-3xl font-bold md:text-5xl">For home-service businesses</h2>
+            <p className="mt-3 max-w-2xl text-ink/70">Websites, Google Business Profile and local SEO, and an AI receptionist for handymen and electricians.</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              {[
+                { label: 'Home-service marketing overview', href: '/home-service-marketing' },
+                { label: 'Handyman websites', href: '/handyman/website-design' },
+                { label: 'Handyman SEO', href: '/handyman/seo' },
+                { label: 'Handyman AI receptionist', href: '/handyman/ai-receptionist' },
+                { label: 'Electrician websites', href: '/electrician/website-design' },
+                { label: 'Electrician SEO', href: '/electrician/seo' },
+                { label: 'Electrician AI receptionist', href: '/electrician/ai-receptionist' },
+                { label: 'Missed call cost calculator', href: '/missed-call-cost-calculator' },
+              ].map((l) => (
+                <Link key={l.href} href={l.href} className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-signal hover:text-signal-deep">{l.label}</Link>
               ))}
             </div>
           </div>

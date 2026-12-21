@@ -9,9 +9,19 @@ type Override = Partial<LandingPageData>;
  * stats or reviews. Items needing real data carry a TODO(Shoaib) comment.
  */
 export const seoKuwait: Override = {
-  metaTitle: 'SEO Services in Kuwait — SEO Company for Local Growth',
+  metaTitle: 'SEO Services in Kuwait: Arabic & English Local SEO',
   metaDescription:
-    'SEO services in Kuwait for local businesses: technical audit, Arabic and English keywords, content and local SEO. Book a free audit and get a clear quote.',
+    'SEO services in Kuwait: free audit, technical fixes, Arabic and English keywords, local SEO and content, with a written quote. See what is included and a case study.',
+  answer:
+    'SEO services in Kuwait fix what stops Google finding your site, then build Arabic and English pages and local signals so you show up for Kuwait searches. Devtimize starts with a free audit and a written quote. Websites start from about ' + kwd(WEB_USD.low) + '; ongoing SEO is a month-to-month retainer scoped after the audit.',
+  glance: [
+    ['Who it is for', 'Kuwait clinics, law firms, real estate agencies, restaurants and other local businesses that want to be found on Google'],
+    ['What is included', 'Technical audit and fixes, Arabic and English keyword planning, on-page rewrites, schema, local SEO and Search Console reporting'],
+    ['Price', 'Free audit first, then a written quote. Our simplest websites start from about ' + kwd(WEB_USD.low) + '. Ongoing SEO is a month-to-month retainer, scoped after the audit'],
+    ['Timeline', 'Technical fixes are usually re-crawled within a few weeks; competitive rankings commonly take two to six months'],
+    ['How to start', 'Book a call on the contact page or message us on WhatsApp for the free audit'],
+  ],
+  updated: '2026-12-22',
   breadcrumbLabel: 'SEO Services in Kuwait',
   ogTitle: 'SEO Services in Kuwait',
   ogSubtitle: 'SEO company for local growth — Arabic & English',
@@ -71,6 +81,19 @@ export const seoKuwait: Override = {
       ],
     },
     {
+      heading: 'Which kind of SEO does your Kuwait business need?',
+      paragraphs: ['The right option depends on where your site is today. None of these figures are quotes; we give those in writing after the free audit.'],
+      table: {
+        headers: ['', 'One-off audit and fix', 'Monthly retainer', 'New website with SEO built in'],
+        rows: [
+          ['Best for', 'A site with clear technical faults', 'Competing for many services or areas, in Arabic and English', 'Sites too slow or rigid to optimise'],
+          ['What changes', 'Canonicals, sitemap, indexing, titles, schema', 'New pages, content, reviews and reporting each month', 'Structure, speed and Arabic pages from day one'],
+          ['How long', 'Weeks to fix; rankings take months', 'Two to six months to see competitive gains', 'Launch, then rankings build'],
+          ['How it is priced with us', 'Quoted after the free audit', 'Month-to-month, quoted after the audit', 'From about ' + kwd(WEB_USD.low) + ', quoted in writing'],
+        ],
+      },
+    },
+    {
       heading: 'Industries we work with in Kuwait',
       paragraphs: [
         'SEO works differently for a clinic than for a law firm or a property agency. We tailor the keywords, page types and local signals to the business:',
@@ -113,6 +136,8 @@ export const seoKuwait: Override = {
     'SEO is priced after the audit because it depends on what is broken and how competitive your market is. Book a call for a free audit and an exact quote.',
   faqs: [
     { q: 'How much do SEO services in Kuwait cost?', a: 'It depends on the size of your site and what is wrong with it. A one-off technical fix is a small project; ongoing SEO is a monthly retainer. We do the audit for free, then send a written scope and price. For context, our simplest web projects start from about ' + kwd(WEB_USD.low) + '.' },
+    { q: 'What does local SEO include for a clinic, law firm or agency in Kuwait?', a: 'Pages for each service and area you cover, consistent business details, a tuned Google Business Profile, structured data and a review routine, in Arabic and English where it pays off. See our [AI receptionist for dental clinics in Kuwait](/ai-receptionist-dental-clinics-kuwait) and [law firm website design](/industries/lawyer-websites) pages for sector detail.' },
+    { q: 'How will I know the SEO is working?', a: 'We report indexed pages, impressions, clicks and average position from Google Search Console in plain language, so you can check the numbers yourself.' },
     { q: 'How long does SEO take to work in Kuwait?', a: 'Technical fixes are usually re-crawled and re-indexed within a few weeks. Ranking improvements for competitive keywords commonly take two to six months, and longer in crowded markets. Anyone promising page-one results in days is not being honest.' },
     { q: 'Do you do Arabic SEO?', a: 'Yes. We research keywords in Arabic and English, and where an Arabic page is worth having we build it properly with right-to-left layout and translated copy. We will tell you honestly which pages need it.' },
     { q: 'Is SEO better than Google Ads for my business?', a: 'They do different jobs. Ads bring traffic immediately but stop when you stop paying; SEO takes longer but compounds. Many Kuwait businesses use ads for quick leads while SEO builds in the background. We can advise on the mix after seeing your site.' },

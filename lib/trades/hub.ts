@@ -63,7 +63,7 @@ export const hub = {
       question: 'How is each trade different?',
       paragraphs: [
         'Each trade has its own customers, searches and rhythm, so we do not use one template with the name swapped. An electrician balances emergencies against planned installs. A handyman sells a long menu of small jobs to price-conscious homeowners. The pages we build, the searches we target and the way we set up the phone differ accordingly.',
-        'We have dedicated pages for electricians and handymen, shown below. We also build for HVAC, plumbing and roofing businesses, and you can read our current pages on [HVAC websites](/industries/hvac-websites), [plumber websites](/industries/plumber-websites) and [roofing websites](/industries/roofing-websites).',
+        'We have dedicated pages for electricians, handymen and HVAC contractors, shown below. We also build for plumbing and roofing businesses, and you can read our current pages on [plumber websites](/industries/plumber-websites) and [roofing websites](/industries/roofing-websites).',
       ],
     },
     {

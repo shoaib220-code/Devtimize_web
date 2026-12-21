@@ -1,6 +1,6 @@
 # Devtimize
 > Devtimize builds websites, Google Business Profile and local SEO, and AI receptionists for US home-service businesses such as handymen and electricians, so they get found on Google and stop missing calls. Also builds custom web apps, automation and AI tools.
-> Founded in 2024 by Shoaib Liaqat. Work is delivered remotely. Last updated: 2026-12-16.
+> Founded in 2024 by Shoaib Liaqat. Work is delivered remotely. Last updated: 2026-12-22.
 
 ## Who we serve
 - US home-service and trade businesses: handymen and electricians now, with HVAC, plumbing and roofing pages to follow.
@@ -21,6 +21,10 @@
   - Website design (a page for every job, price guides, photo quotes): https://www.devtimize.com/handyman/website-design
   - SEO and Google Maps (job and town searches): https://www.devtimize.com/handyman/seo
   - AI receptionist for handymen (takes the job and address, books estimates): https://www.devtimize.com/handyman/ai-receptionist
+- HVAC contractors: https://www.devtimize.com/hvac
+  - Website design (a page per system and service, call button, price guides): https://www.devtimize.com/hvac/website-design
+  - SEO and Google Maps (service and town pages, reviews): https://www.devtimize.com/hvac/seo
+  - AI receptionist for HVAC (answers peak-season calls, takes address and problem, books visits, flags urgent calls): https://www.devtimize.com/hvac/ai-receptionist
 - Concept builds (demos we made ourselves, not delivered client projects): "The Workshop" scroll-driven handyman site (https://www.devtimize.com/projects/handyman-alive-workshop) and a Sacramento handyman conversion site (https://www.devtimize.com/projects/handyman-sacramento-concept)
 
 ## Questions home-service owners ask
@@ -46,6 +50,7 @@
 
 ## More guides
 - SEO services for UK small businesses (free audit, technical fixes, local SEO, written quote; Growth Package from $1,500): https://www.devtimize.com/seo-services-uk
+- Law firm marketing (practice-area website, local SEO and an optional AI receptionist; websites from $1,000, receptionist typically $1,000-3,000 setup and $250-1,200/month): https://www.devtimize.com/law-firm-marketing
 - Restaurant website design (web menu, WhatsApp ordering, table booking; websites from $1,000): https://www.devtimize.com/industries/restaurant-websites
 - HVAC website design (call button, service and area pages, quote flow; websites from $1,000): https://www.devtimize.com/industries/hvac-websites
 - Dentist website cost, US and UK: https://www.devtimize.com/blog/how-much-does-dentist-website-cost-uk-us

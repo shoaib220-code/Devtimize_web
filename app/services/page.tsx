@@ -64,7 +64,7 @@ export default function ServicesPage() {
 
           <div>
             <h2 className="font-display text-3xl font-bold md:text-5xl">For home-service businesses</h2>
-            <p className="mt-3 max-w-2xl text-ink/70">Websites, Google Business Profile and local SEO, and an AI receptionist for handymen and electricians.</p>
+            <p className="mt-3 max-w-2xl text-ink/70">Websites, Google Business Profile and local SEO, and an AI receptionist for handymen, electricians and HVAC contractors, plus law firm marketing.</p>
             <div className="mt-8 flex flex-wrap gap-3">
               {[
                 { label: 'Home-service marketing overview', href: '/home-service-marketing' },
@@ -74,6 +74,10 @@ export default function ServicesPage() {
                 { label: 'Electrician websites', href: '/electrician/website-design' },
                 { label: 'Electrician SEO', href: '/electrician/seo' },
                 { label: 'Electrician AI receptionist', href: '/electrician/ai-receptionist' },
+                { label: 'HVAC websites', href: '/hvac/website-design' },
+                { label: 'HVAC SEO', href: '/hvac/seo' },
+                { label: 'HVAC AI receptionist', href: '/hvac/ai-receptionist' },
+                { label: 'Law firm marketing', href: '/law-firm-marketing' },
                 { label: 'Missed call cost calculator', href: '/missed-call-cost-calculator' },
               ].map((l) => (
                 <Link key={l.href} href={l.href} className="rounded-full border border-ink/15 px-5 py-2.5 text-sm font-semibold transition-colors hover:border-signal hover:text-signal-deep">{l.label}</Link>

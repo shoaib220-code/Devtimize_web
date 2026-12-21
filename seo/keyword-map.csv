@@ -1,0 +1,24 @@
+keyword,market,volume_mo,kd,cpc_usd,target_page,page_status,priority,note
+law firm marketing company,US,1300,10,67,/law-firm-marketing,NEW,1,Website + SEO + AI receptionist package; lowest KD on the list
+after hours answering service,US,3600,13,50,/after-hours-answering-service,NEW,1,Be explicit it is an AI receptionist not human operators
+answering service for small business,US,2900,18,65,/answering-service-small-business,NEW,2,AI receptionist angle; link calculator
+digital marketing for law firms,US,1600,24,60,/law-firm-marketing,NEW,2,Same page as law firm marketing company
+legal answering service,US,4400,42,87,/legal-answering-service,NEW,2,Link /ai-receptionist-law-firms-uk and /industries/lawyer-websites
+law firm marketing agency,US,2900,34,79,/law-firm-marketing,NEW,3,Same page
+law firm internet marketing,US,1600,54,80,/law-firm-marketing,NEW,4,Same page; high KD
+answering service,US,6600,29,68,/answering-service-small-business,NEW,4,Broad head term
+hvac marketing companies,US,1000,7,37,/hvac,NEW (trade),1,Add HVAC to the trade system; reuse /industries/hvac-websites proof
+hvac marketing agency,US,2900,17,23,/hvac,NEW (trade),1,Same trade home page
+hvac digital marketing agency,US,1300,20,33,/hvac/seo,NEW (trade),2,
+dental marketing companies,US,1900,18,40,/industries/dentist-websites,EXISTING,3,Cost vs booking split already set; add marketing angle only if it does not cannibalise
+digital marketing for contractors,US,1900,15,13,/home-service-marketing,EXISTING,2,Hub page
+best marketing for contractors,US,880,16,19,/home-service-marketing,EXISTING,3,Hub page
+roofing contractor marketing,US,880,17,22,/roofing,NEW (trade),3,
+roofing lead generation companies,US,590,19,29,/roofing/seo,NEW (trade),3,
+med spa marketing agency,US,1300,27,20,/industries/medspa-websites,EXISTING,3,
+best virtual receptionist UK,UK,210,9,48,/ai-receptionist-law-firms-uk,EXISTING,2,Add a UK overview section or new /ai-receptionist-uk
+ai receptionist for hvac,US,,13 avg,,/hvac/ai-receptionist,NEW (trade),2,"ai receptionist for X" long tail averages KD 13
+ai receptionist for plumbers,US,,13 avg,,/plumber/ai-receptionist,NEW (trade),2,
+ai receptionist for property management,US,,13 avg,,/ai-receptionist-property-management,NEW,3,
+ai receptionist for medical office,US,,13 avg,,/ai-receptionist-medical-office,NEW,3,
+ai receptionist (head term),US,27000,67,,/ai-receptionist,EXISTING,5,Do not chase; SaaS competitors

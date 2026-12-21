@@ -3,6 +3,7 @@ import { services } from '@/lib/services-data';
 import type { ContentSection } from '@/lib/content-types';
 import { seoKuwait, webKuwait } from '@/lib/landing-content/kuwait';
 import { seoUk, webUk, lawFirmsUk } from '@/lib/landing-content/uk';
+import { lawFirmMarketing } from '@/lib/landing-content/law-marketing';
 import {
   seoTroubleshooting,
   dentalUk,
@@ -517,4 +518,5 @@ const CONTENT_OVERRIDES: Record<string, Partial<LandingPageData>> = {
 export const landingPages: LandingPageData[] = [
   ...baseLandingPages.map((p) => ({ ...p, ...(CONTENT_OVERRIDES[p.slug] ?? {}) })),
   seoTroubleshooting,
+  lawFirmMarketing,
 ];

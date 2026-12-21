@@ -10,7 +10,7 @@ import { FaqSection } from '@/components/seo/FaqSection';
 import { MissedCallCalculator } from '@/components/MissedCallCalculator';
 
 const PATH = '/missed-call-cost-calculator';
-const TITLE = 'Missed Call Cost Calculator: What Unanswered Calls Cost You';
+const TITLE = 'Missed Call Cost Calculator for Contractors, HVAC & Plumbers';
 const H1 = 'Missed Call Cost Calculator for Local Service Businesses';
 const DESCRIPTION =
   'Free missed call cost calculator: enter your missed calls and average job value to see what unanswered calls cost each month, plus the formula behind it.';

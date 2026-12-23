@@ -54,7 +54,7 @@ export const industryPages: IndustryPage[] = [
       ['Timeline', 'Typically one to four weeks, depending on the treatment pages and the booking integration'],
       ['How to start', 'Book a free call on the contact page or on WhatsApp'],
     ],
-    updated: '2026-12-16',
+    updated: '2026-12-23',
     ogTitle: 'Dental Website Design',
     ogSubtitle: 'With booking-system integration',
     breadcrumbLabel: 'Dental Website Design',
@@ -99,7 +99,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'How do dental website design companies compare?',
         paragraphs: [
-          'Practices usually choose between four kinds of provider. These are typical market ranges for general comparison, not quotes, and any provider may differ.',
+          'Practices usually choose between four kinds of provider. These are typical market ranges for general comparison, not quotes, and any provider may differ. For add-ons and running costs, see [what a dental website costs](/blog/how-much-does-dentist-website-cost-uk-us).',
         ],
         table: {
           headers: ['Provider', 'Typical cost', 'Strength', 'Watch out for'],

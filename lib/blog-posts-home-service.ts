@@ -71,7 +71,7 @@ const posts: BlogPost[] = [
       h2('How do you judge whether a handyman website is worth it?'),
       p('Work out what one extra job a month is worth to you. If a site brings you one or two more good jobs a month, even a mid-range site pays for itself quickly. Nobody can guarantee a number of jobs, so be wary of anyone who does. For the wider picture, read our guide to the ' + a('/blog/how-much-does-a-small-business-website-cost', 'cost of a small business website') + '.'),
       h2('Where can I learn more?'),
-      p('Read how we build for your trade on the ' + a('/handyman/website-design', 'handyman website design page') + ', how local SEO works on the ' + a('/handyman/seo', 'handyman SEO page') + ', and what to ask any agency in our guide to ' + a('/blog/how-to-choose-a-handyman-marketing-agency', 'choosing a handyman marketing agency') + '. The full overview is on the ' + a('/home-service-marketing', 'home service marketing page') + '.'),
+      p('Read how we build for your trade on the ' + a('/handyman/website-design', 'handyman website design page') + ', how local SEO works on the ' + a('/handyman/seo', 'our handyman search service') + ', and what to ask any agency in our guide to ' + a('/blog/how-to-choose-a-handyman-marketing-agency', 'choosing a handyman marketing agency') + '. The full overview is on the ' + a('/home-service-marketing', 'home service marketing page') + '.'),
       cta('Want an exact price for your handyman website?', 'Tell us your jobs and the areas you cover and we will send a written quote, including what you do not need.', '/contact', 'Get a free audit and quote'),
     ].join('\n'),
     author: AUTHOR,

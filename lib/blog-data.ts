@@ -521,6 +521,10 @@ The AI integrates with your existing booking software. Whether you use Fresha, P
 Setup takes 24 to 48 hours. We train it on your specific services, pricing, and FAQs. You test it before it goes live.
 </p>
 
+<p class="text-text-secondary mb-8 leading-relaxed">
+Running a dental clinic and reviewing your website as well? See <a href="/blog/how-much-does-dentist-website-cost-uk-us" class="text-acid-cyan underline underline-offset-4">dental website pricing in the US and UK</a>.
+</p>
+
 <div class="bg-acid-cyan/5 border border-acid-cyan/20 p-8 rounded-2xl my-16">
 <h3 class="font-display text-2xl font-bold text-text-primary mb-4">Free 2-Week Trial for Clinics</h3>
 <p class="text-text-secondary mb-6 leading-relaxed">
@@ -538,6 +542,7 @@ Every missed call in a clinic is a missed patient. At £80 — £150 per appoint
 `,
     author: 'Shoaib Liaqat',
     date: '2026-04-20',
+    updated: '2026-12-23',
     category: 'AI & Automation',
     readTime: '6 min read',
   },

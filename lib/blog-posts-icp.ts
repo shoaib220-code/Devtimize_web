@@ -638,6 +638,7 @@ const posts: BlogPost[] = [
         'How will I know it is working, and when do I get the first report?',
       ]),
       p(`You can put these questions to us as well: here is ${a('/handyman', 'what we offer handymen')}.`),
+      p(`If ranking on Google is the part you want help with, compare any agency answer with how we describe ${a('/handyman/seo', 'SEO for handyman services')}.`),
       cta('Want these questions answered for your business?', 'Get a free website and Google profile audit and a written quote, so you can compare us against anyone else.', '/handyman/website-design', 'See handyman website design'),
     ].join('\n'),
     author: AUTHOR,

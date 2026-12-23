@@ -1,4 +1,5 @@
 import { JsonLd } from '@/components/JsonLd';
+import { RichText } from '@/components/seo/RichText';
 import { faqSchema } from '@/lib/seo';
 
 /** Server-rendered FAQ (native <details>, answers are in the HTML) + FAQPage JSON-LD. */
@@ -22,7 +23,7 @@ export function FaqSection({
               <h3 className="text-base font-bold">{f.q}</h3>
               <span aria-hidden="true" className="text-acid-cyan font-mono group-open:rotate-45 transition-transform">+</span>
             </summary>
-            <p className="px-5 pb-5 text-text-secondary leading-relaxed">{f.a}</p>
+            <p className="px-5 pb-5 text-text-secondary leading-relaxed"><RichText text={f.a} /></p>
           </details>
         ))}
       </div>

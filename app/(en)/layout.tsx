@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from 'next';
-import Script from 'next/script';
-import './globals.css';
+import '../globals.css';
+import { Analytics } from '@/components/Analytics';
 import { Bricolage_Grotesque, Inter, IBM_Plex_Mono, Caveat } from 'next/font/google';
 import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
@@ -137,31 +137,7 @@ export default function RootLayout({
           src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-7725996941805456"
           crossOrigin="anonymous"
         />
-        <Script
-          async
-          src="https://www.googletagmanager.com/gtag/js?id=G-PV0DEWF85F"
-          strategy="afterInteractive"
-        />
-        <Script
-          id="google-analytics"
-          strategy="afterInteractive"
-          dangerouslySetInnerHTML={{
-            __html: `
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              // Visiting with ?internal=1 marks this browser as our own traffic; ?internal=0 clears it.
-              var internal = false;
-              try {
-                var flag = new URLSearchParams(window.location.search).get('internal');
-                if (flag === '1') window.localStorage.setItem('dtz-internal', '1');
-                if (flag === '0') window.localStorage.removeItem('dtz-internal');
-                internal = window.localStorage.getItem('dtz-internal') === '1';
-              } catch (e) {}
-              gtag('js', new Date());
-              gtag('config', 'G-PV0DEWF85F', internal ? { traffic_type: 'internal' } : {});
-            `,
-          }}
-        />
+        <Analytics />
       </head>
       <body>
         <SmoothScroll />

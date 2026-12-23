@@ -19,17 +19,19 @@ export const trackEvent = (
 export const trackCTAClick = (buttonLabel: string, page: string) =>
   trackEvent('cta_click', { button_label: buttonLabel, page_location: page });
 
-export const trackWhatsAppClick = (page: string) =>
-  trackEvent('whatsapp_click', { page_location: page });
-
 export const trackChatbotOpen = () =>
   trackEvent('chatbot_open', { engagement_type: 'devbot' });
 
 export const trackChatbotLead = () =>
   trackEvent('chatbot_lead', { conversion: true });
 
-export const trackFormSubmit = (formName: string) =>
-  trackEvent('generate_lead', { form_name: formName, method: 'contact_form' });
+/** Call only after a lead has actually been saved. Never pass names, emails, phone numbers or message text. */
+export const trackLead = (source: 'contact_form' | 'devbot', projectType?: string) =>
+  trackEvent('generate_lead', {
+    lead_source: source,
+    ...(projectType ? { project_type: projectType } : {}),
+    page_path: window.location.pathname,
+  });
 
 export const trackProjectView = (projectName: string) =>
   trackEvent('project_view', { project_name: projectName });

@@ -3,7 +3,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion } from 'motion/react';
 import { Mail, Phone, Instagram, Facebook, Send, Calendar, ArrowRight } from 'lucide-react';
-import { trackFormSubmit, trackWhatsAppClick } from '../utils/analytics';
+import { trackLead } from '../utils/analytics';
 import { TurnstileWidget } from './TurnstileWidget';
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
@@ -88,7 +88,7 @@ export const Contact = () => {
       }
 
       console.log('✅ Email sent successfully:', responseData);
-      trackFormSubmit('home_contact_form');
+      trackLead('contact_form', projectType);
       setStatusMessage('Thank you! Quote request sent successfully. Check your email for confirmation.');
       setName('');
       setEmail('');
@@ -293,7 +293,7 @@ export const Contact = () => {
                 href="https://wa.me/923104745649?text=Hi%20Shoaib%2C%20I%20would%20like%20to%20book%20a%2015-minute%20call%20about%20an%20AI%20receptionist%20package."
                 target="_blank"
                 rel="noreferrer noopener"
-                onClick={() => trackWhatsAppClick('home_contact_section')}
+                data-link-location="contact_arrange_call"
                 className="inline-flex items-center gap-2 text-acid-cyan font-bold hover:gap-4 transition-all"
               >
                 Schedule Now <ArrowRight size={20} />

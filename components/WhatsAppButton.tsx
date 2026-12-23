@@ -11,6 +11,7 @@ export const WhatsAppButton = () => {
       href="https://wa.me/923104745649"
       target="_blank"
       rel="noopener noreferrer"
+      data-link-location="floating_button"
       onClick={() => trackCTAClick('WhatsApp', 'floating_button')}
       initial={{ opacity: 0, scale: 0.5 }}
       animate={{ opacity: 1, scale: 1 }}

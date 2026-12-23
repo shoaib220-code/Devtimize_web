@@ -83,7 +83,7 @@ export function Navbar() {
               <Link href="/contact" onClick={() => setOpen(false)} className="rounded-full bg-signal px-6 py-4 text-center font-semibold text-white">
                 Get a quote
               </Link>
-              <a href={waLink()} className="rounded-full border border-line-dark px-6 py-4 text-center font-semibold text-paper">
+              <a href={waLink()} data-link-location="mobile_menu" className="rounded-full border border-line-dark px-6 py-4 text-center font-semibold text-paper">
                 WhatsApp
               </a>
             </div>

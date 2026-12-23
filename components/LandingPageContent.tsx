@@ -4,7 +4,7 @@ import React, { useState } from 'react';
 import { HeroArt } from '@/components/ui/HeroArt';
 import Link from 'next/link';
 import { CheckCircle2, ArrowRight, ChevronDown, ChevronUp, Quote, MessageCircle } from 'lucide-react';
-import { trackCTAClick, trackWhatsAppClick } from '@/utils/analytics';
+import { trackCTAClick } from '@/utils/analytics';
 import type { LandingPageData } from '@/lib/landing-pages-data';
 import { PAGE_RELATED } from '@/lib/related-links';
 import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
@@ -54,7 +54,7 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
             </Link>
             <a
               href={`https://wa.me/${WHATSAPP_NUMBER}?text=${waText}`}
-              onClick={() => trackWhatsAppClick(`landing_${data.slug}`)}
+              data-link-location={`landing_${data.slug}`}
               className="inline-flex items-center gap-3 px-8 py-4 border border-bg-stroke text-text-primary font-bold rounded-xl hover:border-acid-cyan/60 transition-colors"
             >
               <MessageCircle size={18} aria-hidden="true" />

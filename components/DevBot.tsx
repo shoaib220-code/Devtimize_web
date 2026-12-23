@@ -4,7 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { MessageSquare, X, Send, GripVertical, Briefcase, DollarSign, Zap, Phone, Mic, AudioLines } from 'lucide-react';
 import ReactMarkdown from 'react-markdown';
-import { trackCTAClick, trackChatbotLead } from '../utils/analytics';
+import { trackCTAClick, trackChatbotLead, trackLead } from '../utils/analytics';
 import { useVoiceChat } from '@/lib/use-voice-chat';
 import { defaultVoiceLanguage, greetingFor, VOICE_LANGUAGES } from '@/lib/voice';
 import { VoicePanel } from './VoicePanel';
@@ -117,6 +117,7 @@ export const DevBot = () => {
 
       if (data.leadCaptured) {
         trackChatbotLead();
+        trackLead('devbot');
       }
 
       setMessages(prev => [...prev, { role: 'bot', content: reply }]);

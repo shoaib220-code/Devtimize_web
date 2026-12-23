@@ -129,9 +129,10 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Hub, then each live trade: trade home plus its three service pages.
   const tradePaths = ['/home-service-marketing', ...trades.flatMap((t) => [`/${t.slug}`, ...SERVICE_SLUGS.map((s) => `/${t.slug}/${s}`)])];
+  const servicePageUpdated = (path: string) => trades.flatMap((t) => SERVICE_SLUGS.map((s) => ({ path: `/${t.slug}/${s}`, updated: t.services[s].updated }))).find((x) => x.path === path)?.updated;
   const tradePages: MetadataRoute.Sitemap = tradePaths.map((path) => ({
     url: canonicalUrl(path),
-    lastModified: new Date(TRADES_LAST_UPDATED),
+    lastModified: new Date(servicePageUpdated(path) ?? TRADES_LAST_UPDATED),
     priority: path === '/home-service-marketing' ? 0.9 : 0.8,
     changeFrequency: 'monthly',
   }));

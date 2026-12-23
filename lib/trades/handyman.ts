@@ -197,10 +197,11 @@ export const handyman: Trade = {
 
     /* --------------------------------------------------------------------- SEO */
     seo: {
-      metaTitle: 'Handyman SEO: Show Up for “Handyman Near Me”',
+      updated: '2026-12-23',
+      metaTitle: 'SEO for Handyman Services: Google Maps & Page 1 | Devtimize',
       metaDescription:
-        'Handyman SEO that gets you into the Google map results and onto page 1 for the jobs you do: profile tuning, job pages, reviews and fixes.',
-      h1: 'Handyman SEO and Marketing That Fills Your Calendar',
+        'Handyman SEO for US businesses: Google Business Profile, job pages, reviews and local fixes. From $1,500 with a website, quoted in writing first.',
+      h1: 'SEO for Handyman Services That Brings in Local Calls',
       kicker: 'Handyman SEO',
       answer:
         'Handyman SEO is the work that gets you to show up when someone nearby searches for a handyman or for a specific job such as TV mounting. It means a well-built Google profile, a page for each job and area, a steady flow of reviews and a site free of technical problems. It takes months, and no one can promise a rank.',
@@ -240,6 +241,18 @@ export const handyman: Trade = {
           ],
         },
         {
+          question: 'What we do in the first 30 days',
+          paragraphs: [
+            'The first month goes on foundations, in this order. The number of pages depends on the written quote, and 30 days is not long enough to expect competitive rankings.',
+          ],
+          steps: [
+            { title: 'Week 1: audit and plan', text: 'We check your site, your Google profile and who ranks for your jobs, then agree which jobs and towns come first.' },
+            { title: 'Week 2: profile and technical fixes', text: 'We tune categories, services, service area and photos, and fix redirects, competing duplicate pages, internal links and indexing problems.' },
+            { title: 'Week 3: job and area pages', text: 'We draft pages for the agreed jobs, and for towns you actually serve, for you to check.' },
+            { title: 'Week 4: publish and set up reviews', text: 'Approved pages go live, you get a review message with a direct link, and we tell you what changed.' },
+          ],
+        },
+        {
           question: 'Has this worked for a handyman?',
           paragraphs: [
             'We have not published a handyman SEO result yet, so we will not claim one. The closest proof is Parker Electrical Solutions, a UK electrician whose page-1 results between May and July 2026 came from the same method: technical fixes, dedicated service and town pages, and content that answers buyer questions. Read the [full case study](/blog/parker-electrical-solutions-seo-case-study).',
@@ -260,9 +273,27 @@ export const handyman: Trade = {
           ],
         },
         {
-          question: 'What does handyman marketing cost?',
+          question: 'Handyman SEO checklist you can do yourself',
           paragraphs: [
-            'The Growth Package starts at $1,500 and includes the website, the Google Business Profile and local SEO for your service area. If you already have a site, begin with the free audit and we will quote only the fixes that matter.',
+            'You can do these ten steps without hiring anyone. They take time more than skill.',
+          ],
+          steps: [
+            { title: 'Pick the right primary category', text: 'Choose the one that matches what most customers ask you for, often “Handyman”.' },
+            { title: 'List every job as a service', text: 'Drywall repair, TV mounting, furniture assembly and the rest, each named the way customers say it.' },
+            { title: 'Set your real service areas', text: 'Add only the towns and ZIP codes you will actually drive to.' },
+            { title: 'Match your details everywhere', text: 'Use the same business name, phone number and website on every listing.' },
+            { title: 'Add job photos regularly', text: 'Use your own before-and-after shots, taken on the job.' },
+            { title: 'Ask for a review after each job', text: 'Send a short text with your direct review link while the customer is still pleased.' },
+            { title: 'Reply to every review', text: 'Thank them and mention the job naturally.' },
+            { title: 'Make one page for each main job', text: 'Say what you do, where, roughly what it costs and how to book.' },
+            { title: 'Test your site on a phone', text: 'Check that it loads quickly and that call and text buttons work with one tap.' },
+            { title: 'Set up Google Search Console', text: 'Once a month, look at which searches you appear for and which pages are not indexed.' },
+          ],
+        },
+        {
+          question: 'Handyman SEO pricing: what does it cost?',
+          paragraphs: [
+            'Handyman SEO pricing with us starts at $1,500 for the Growth Package, which includes the website, the Google Business Profile and local SEO for your service area. If you already have a site, begin with the free audit and we will quote only the fixes that matter.',
           ],
         },
       ],

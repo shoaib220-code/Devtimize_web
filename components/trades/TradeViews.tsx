@@ -133,9 +133,9 @@ export function TradeServiceView({ trade, service }: { trade: Trade; service: Tr
       </PageIntro>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 pb-24">
-        <AtAGlance glance={serviceGlance(trade, service)} />
+        <AtAGlance glance={serviceGlance(trade, service)} updated={page.updated} />
         {page.sections.map((s) => (
-          <Section key={s.question} section={{ heading: s.question, paragraphs: s.paragraphs, bullets: s.bullets }} />
+          <Section key={s.question} section={{ heading: s.question, paragraphs: s.paragraphs, bullets: s.bullets, steps: s.steps }} />
         ))}
 
         {page.table && (

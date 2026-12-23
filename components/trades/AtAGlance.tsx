@@ -11,10 +11,10 @@ export interface Glance {
 }
 
 /** Trade-page summary box: the shared GlanceBox with the trade fields and contact details. */
-export function AtAGlance({ glance }: { glance: Glance }) {
+export function AtAGlance({ glance, updated = TRADES_LAST_UPDATED }: { glance: Glance; updated?: string }) {
   return (
     <GlanceBox
-      updated={TRADES_LAST_UPDATED}
+      updated={updated}
       rows={[
         ['Who it is for', glance.forWhom],
         ['What is included', glance.included],

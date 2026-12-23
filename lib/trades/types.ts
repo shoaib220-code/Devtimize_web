@@ -30,9 +30,13 @@ export interface TradeSection {
   /** The first sentence of the first paragraph must answer `question` directly. Markdown links allowed. */
   paragraphs: string[];
   bullets?: string[];
+  /** Numbered list, e.g. a plan or checklist. */
+  steps?: { title: string; text: string }[];
 }
 
 export interface TradeServicePage {
+  /** Date the page copy last changed; defaults to the shared trade date. */
+  updated?: string;
   /** 60 characters or fewer. */
   metaTitle: string;
   /** 155 characters or fewer. */

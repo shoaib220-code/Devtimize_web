@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
 import { Plus } from 'lucide-react';
 import faqs from '@/content/data/faqs.json';
 import { Reveal } from '@/components/Reveal';
@@ -28,13 +27,16 @@ export function Faq({ items = faqs.home, heading = 'Straight answers before you 
                   <Plus className={`shrink-0 transition-transform duration-300 ${open === i ? 'rotate-45 text-signal' : ''}`} />
                 </button>
               </h3>
-              <AnimatePresence initial={false}>
-                {open === i && (
-                  <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: 'auto', opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                    <p className="pb-6 pr-10 leading-relaxed text-muted">{f.a}</p>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {/* Always rendered so every answer is in the server HTML; closed panels are collapsed and inert. */}
+              <div
+                className="grid transition-[grid-template-rows,opacity] duration-300 ease-in-out"
+                style={{ gridTemplateRows: open === i ? '1fr' : '0fr', opacity: open === i ? 1 : 0 }}
+                inert={open !== i}
+              >
+                <div className="overflow-hidden">
+                  <p className="pb-6 pr-10 leading-relaxed text-muted">{f.a}</p>
+                </div>
+              </div>
             </div>
           ))}
         </div>

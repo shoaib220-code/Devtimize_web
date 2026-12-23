@@ -23,6 +23,45 @@ const INDUSTRY_SLUGS = [
   'real-estate-websites',
 ];
 
+/** Last content change (from git history) for pages whose data carries no date. Bump when a page's copy changes. */
+const CONTENT_DATES: Record<string, string> = {
+  '/ai-receptionist': '2026-12-08',
+  '/services': '2026-12-22',
+  '/testimonials': '2026-12-07',
+  '/about': '2026-12-16',
+  '/contact': '2026-12-23',
+  '/services/web-development': '2026-12-16',
+  '/services/mobile-desktop': '2026-12-07',
+  '/services/ai-automation': '2026-12-07',
+  '/services/apis-integrations': '2026-12-02',
+  '/services/cloud-devops': '2026-12-02',
+  '/services/maintenance': '2026-12-02',
+  '/projects/trading-bot': '2026-12-07',
+  '/projects/chatbot-rag': '2026-12-07',
+  '/projects/event-push-app': '2026-12-07',
+  '/projects/restaurant-site': '2026-12-02',
+  '/projects/ecommerce-platform': '2026-12-02',
+  '/projects/emotion-detector': '2026-12-02',
+  '/projects/vendor-portal': '2026-12-02',
+  '/projects/inventory-billing': '2026-12-02',
+  '/projects/pizza-mahal': '2026-12-02',
+  '/projects/stay-strong-gym': '2026-12-02',
+  '/projects/rising-star-of-islam': '2026-12-02',
+  '/projects/handyman-alive-workshop': '2026-12-14',
+  '/projects/handyman-sacramento-concept': '2026-12-14',
+  '/industries/lawyer-websites': '2026-12-21',
+  '/industries/medspa-websites': '2026-12-14',
+  '/industries/roofing-websites': '2026-12-14',
+  '/industries/plumber-websites': '2026-12-14',
+  '/industries/real-estate-websites': '2026-12-14',
+  '/ai-receptionist-dental-clinics-kuwait': '2026-12-02',
+  '/ai-receptionist-real-estate-kuwait': '2026-12-02',
+  '/ai-receptionist-dental-clinics-uk': '2026-12-02',
+  '/web-development-kuwait': '2026-12-02',
+  '/web-development-uk': '2026-12-02',
+  '/ai-automation-services': '2026-12-21',
+};
+
 type Entry = MetadataRoute.Sitemap[number];
 
 /**
@@ -97,5 +136,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: 'monthly',
   }));
 
-  return [...staticPages, ...tradePages, ...servicePages, ...projectPages, ...industryPages, ...blogPages, ...landingPagesSitemap];
+  // The blog index changes whenever its newest post does.
+  const newestPost = blogPages.reduce((max, p) => (p.lastModified! > max ? (p.lastModified as Date) : max), new Date(0));
+
+  return [...staticPages, ...tradePages, ...servicePages, ...projectPages, ...industryPages, ...blogPages, ...landingPagesSitemap].map((entry) => {
+    if (entry.lastModified) return entry;
+    const path = new URL(entry.url).pathname;
+    if (path === '/blog') return { ...entry, lastModified: newestPost };
+    return CONTENT_DATES[path] ? { ...entry, lastModified: new Date(CONTENT_DATES[path]) } : entry;
+  });
 }

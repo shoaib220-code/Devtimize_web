@@ -213,7 +213,7 @@ const posts: BlogPost[] = [
     ].join('\n'),
     author: AUTHOR,
     date: TODAY,
-    updated: TODAY,
+    updated: '2026-12-23',
     category: 'Handyman',
     readTime: '6 min read',
   },

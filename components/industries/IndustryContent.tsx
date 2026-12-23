@@ -10,6 +10,7 @@ import { FaqSection } from '@/components/seo/FaqSection';
 import { RecentWork } from '@/components/seo/RecentWork';
 import { industryWork } from '@/lib/related-work';
 import { industryGuides } from '@/lib/related-links';
+import { contactHref } from '@/lib/contact-options';
 
 /** Server-rendered, data-driven industry page. Content lives in lib/industry-content.ts. */
 export function IndustryContent({ page }: { page: IndustryPage }) {
@@ -30,7 +31,7 @@ export function IndustryContent({ page }: { page: IndustryPage }) {
             <RichText text={page.lead} />
           </p>
           <div className="flex flex-wrap gap-4">
-            <Link href="/contact" className="inline-flex items-center gap-3 px-8 py-4 bg-acid-cyan text-ink font-bold rounded-xl hover:gap-5 transition-all">
+            <Link href={contactHref('website')} className="inline-flex items-center gap-3 px-8 py-4 bg-acid-cyan text-ink font-bold rounded-xl hover:gap-5 transition-all">
               Get Your Free Growth Audit
             </Link>
             <a
@@ -110,7 +111,7 @@ export function IndustryContent({ page }: { page: IndustryPage }) {
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-6">{page.ctaHeading}</h2>
           <p className="text-white/80 mb-8 max-w-2xl mx-auto">{page.ctaText}</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
+            <Link href={contactHref('website')} className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
               Book a Free Call
               <ArrowRight size={20} aria-hidden="true" />
             </Link>

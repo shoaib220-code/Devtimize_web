@@ -9,8 +9,8 @@ import { Magnetic } from '@/components/Magnetic';
 
 const ZONES = [
   { city: 'United Kingdom', tz: 'Europe/London' },
+  { city: 'Kuwait', tz: 'Asia/Kuwait' },
   { city: 'USA (New York)', tz: 'America/New_York' },
-  { city: 'Canada (Toronto)', tz: 'America/Toronto' },
 ];
 
 function hourIn(tz: string, d: Date) {

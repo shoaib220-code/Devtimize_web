@@ -5,6 +5,7 @@ import { motion } from 'motion/react';
 import { Mail, Phone, Instagram, Facebook, Send, Calendar, ArrowRight } from 'lucide-react';
 import { trackLead } from '../utils/analytics';
 import { TurnstileWidget } from './TurnstileWidget';
+import { CONTACT_SERVICES, contactLabelFor } from '@/lib/contact-options';
 
 const TURNSTILE_SITE_KEY = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY;
 
@@ -12,7 +13,7 @@ export const Contact = () => {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
   const [phone, setPhone] = useState('');
-  const [projectType, setProjectType] = useState('Web App');
+  const [projectType, setProjectType] = useState('');
   const [description, setDescription] = useState('');
   const [selectedPackage, setSelectedPackage] = useState('');
   const [statusMessage, setStatusMessage] = useState('');
@@ -26,6 +27,8 @@ export const Contact = () => {
 
     const params = new URLSearchParams(window.location.search);
     const packageParam = params.get('package');
+    const preselected = contactLabelFor(params.get('service'));
+    if (preselected) setProjectType(preselected);
 
     if (packageParam) {
       setSelectedPackage(packageParam);
@@ -41,8 +44,8 @@ export const Contact = () => {
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    if (!name.trim() || !email.trim() || !description.trim()) {
-      setStatusMessage('Please fill in required fields: Name, Email, Project Description.');
+    if (!name.trim() || !email.trim() || !projectType) {
+      setStatusMessage('Please fill in required fields: Name, Email, Project Type.');
       return;
     }
 
@@ -93,7 +96,7 @@ export const Contact = () => {
       setName('');
       setEmail('');
       setPhone('');
-      setProjectType('Web App');
+      setProjectType('');
       setSelectedPackage('');
       setDescription('');
     } catch (error) {
@@ -185,18 +188,17 @@ export const Contact = () => {
                   />
                 </div>
                 <div className="space-y-2">
-                  <label className="text-xs font-mono text-text-muted uppercase tracking-widest">Project Type</label>
+                  <label className="text-xs font-mono text-text-muted uppercase tracking-widest">Project Type *</label>
                   <select
+                    required
                     value={projectType}
                     onChange={(e) => setProjectType(e.target.value)}
                     className="w-full bg-bg-surface border border-bg-stroke rounded-xl px-5 py-4 text-text-primary outline-none focus:border-acid-cyan transition-all appearance-none"
                   >
-                    <option>Web App</option>
-                    <option>Mobile App</option>
-                    <option>Desktop Software</option>
-                    <option>AI / Chatbot</option>
-                    <option>Trading Bot</option>
-                    <option>Other</option>
+                    <option value="" disabled>Choose one</option>
+                    {CONTACT_SERVICES.map((s) => (
+                      <option key={s.slug}>{s.label}</option>
+                    ))}
                   </select>
                 </div>
               </div>
@@ -207,14 +209,13 @@ export const Contact = () => {
                 </div>
               )}
               <div className="space-y-2">
-                <label className="text-xs font-mono text-text-muted uppercase tracking-widest">Project Description *</label>
+                <label className="text-xs font-mono text-text-muted uppercase tracking-widest">Project Description (optional)</label>
                 <textarea
                   rows={4}
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
                   className="w-full bg-bg-surface border border-bg-stroke rounded-xl px-5 py-4 text-text-primary outline-none focus:border-acid-cyan transition-all resize-none"
                   placeholder="Tell us about your project..."
-                  required
                 />
               </div>
 
@@ -288,15 +289,15 @@ export const Contact = () => {
                 <Calendar size={80} />
               </div>
               <h4 className="font-display text-2xl font-bold text-text-primary mb-2">Book a Free Call</h4>
-              <p className="text-text-secondary text-sm mb-6 max-w-[240px]">Schedule a 15-min discovery call to discuss your project requirements.</p>
+              <p className="text-text-secondary text-sm mb-6 max-w-[240px]">Message us to arrange a 15-minute call about your project.</p>
               <a 
-                href="https://wa.me/923104745649?text=Hi%20Shoaib%2C%20I%20would%20like%20to%20book%20a%2015-minute%20call%20about%20an%20AI%20receptionist%20package."
+                href="https://wa.me/923104745649?text=Hi%20Shoaib%2C%20I%20would%20like%20to%20book%20a%2015-minute%20call%20about%20my%20project."
                 target="_blank"
                 rel="noreferrer noopener"
                 data-link-location="contact_arrange_call"
                 className="inline-flex items-center gap-2 text-acid-cyan font-bold hover:gap-4 transition-all"
               >
-                Schedule Now <ArrowRight size={20} />
+                Arrange a call on WhatsApp <ArrowRight size={20} />
               </a>
             </div>
 

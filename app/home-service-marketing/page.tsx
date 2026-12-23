@@ -38,7 +38,7 @@ export default function HomeServiceMarketingPage() {
       <PageIntro kicker={hub.kicker} h1={hub.h1} trail={[{ name: 'Home service marketing', path: PATH }]}>
         <p>{hub.answer}</p>
         <div className="flex flex-wrap gap-4 pt-2">
-          <Link href="/contact" className="inline-flex items-center gap-3 px-7 py-3.5 bg-signal text-white font-bold rounded-xl hover:gap-4 transition-all">
+          <Link href="/contact?service=website-seo" className="inline-flex items-center gap-3 px-7 py-3.5 bg-signal text-white font-bold rounded-xl hover:gap-4 transition-all">
             {hub.cta.label}
           </Link>
           <a href={wa} className="inline-flex items-center gap-3 px-7 py-3.5 border border-white/30 text-paper font-bold rounded-xl hover:border-signal transition-colors">
@@ -89,7 +89,7 @@ export default function HomeServiceMarketingPage() {
         <div className="bg-grad-brand rounded-3xl p-10 md:p-12 text-center">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-5">{hub.cta.heading}</h2>
           <p className="text-white/80 mb-8 max-w-2xl mx-auto">{hub.cta.text}</p>
-          <Link href="/contact" className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
+          <Link href="/contact?service=website-seo" className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
             {hub.cta.label} <ArrowRight size={20} aria-hidden="true" />
           </Link>
         </div>

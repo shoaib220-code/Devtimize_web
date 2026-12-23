@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { ArrowRight } from 'lucide-react';
 import { trackCTAClick } from '@/utils/analytics';
+import { contactHref } from '@/lib/contact-options';
 
 const YOUTUBE_VIDEO_ID = 'Cxcse8fAWek';
 
@@ -40,7 +41,7 @@ export const DemoContent = () => {
             Book a call and we'll show you exactly how it would work for your specific business — no obligation.
           </p>
           <Link
-            href="/contact"
+            href={contactHref('ai-receptionist')}
             onClick={() => trackCTAClick('Book a Call', 'demo_page')}
             className="inline-flex items-center gap-3 px-8 py-4 bg-acid-cyan text-ink font-bold rounded-xl hover:gap-5 transition-all"
           >

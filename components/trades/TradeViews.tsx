@@ -8,6 +8,7 @@ import { JsonLd } from '@/components/JsonLd';
 import { serviceSchema } from '@/lib/seo';
 import type { Trade, TradeServiceSlug } from '@/lib/trades/types';
 import { AtAGlance, type Glance } from '@/components/trades/AtAGlance';
+import { contactHref, type ContactServiceSlug } from '@/lib/contact-options';
 
 export const HUB_PATH = '/home-service-marketing';
 export const SERVICE_LABEL: Record<TradeServiceSlug, string> = {
@@ -18,6 +19,8 @@ export const SERVICE_LABEL: Record<TradeServiceSlug, string> = {
 const GROWTH = 'Growth Package from $1,500 (website, Google Business Profile and local SEO), quoted in writing first';
 const AI_PRICE = '$1,000 to $3,000 setup and $250 to $1,200 a month, depending on call volume and what it connects to';
 const AI_INCLUDED = 'Answers calls in a natural voice, books appointments, takes the caller’s name, number, address and problem, and flags urgent calls to your mobile';
+
+const CONTACT_FOR: Record<TradeServiceSlug, ContactServiceSlug> = { 'website-design': 'website', seo: 'seo', 'ai-receptionist': 'ai-receptionist' };
 
 export function serviceGlance(trade: Trade, service: TradeServiceSlug): Glance {
   const forWhom = `${trade.plural} in the United States who want more calls from Google`;
@@ -73,13 +76,13 @@ function Proof({ trade }: { trade: Trade }) {
   );
 }
 
-function CtaBlock({ heading, text, label, wa: waText }: { heading: string; text: string; label: string; wa: string }) {
+function CtaBlock({ heading, text, label, wa: waText, contact }: { heading: string; text: string; label: string; wa: string; contact: ContactServiceSlug }) {
   return (
     <div className="bg-grad-brand rounded-3xl p-10 md:p-12 text-center">
       <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-5">{heading}</h2>
       <p className="text-white/80 mb-8 max-w-2xl mx-auto">{text}</p>
       <div className="flex flex-wrap justify-center gap-4">
-        <Link href="/contact" className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
+        <Link href={contactHref(contact)} className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
           {label} <ArrowRight size={20} aria-hidden="true" />
         </Link>
         <a href={wa(waText)} className="inline-flex items-center gap-3 px-8 py-4 border border-white/60 text-white font-bold rounded-xl hover:bg-white/10 transition-colors">
@@ -120,7 +123,7 @@ export function TradeServiceView({ trade, service }: { trade: Trade; service: Tr
       >
         <p>{page.answer}</p>
         <div className="flex flex-wrap gap-4 pt-2">
-          <Link href="/contact" className="inline-flex items-center gap-3 px-7 py-3.5 bg-signal text-white font-bold rounded-xl hover:gap-4 transition-all">
+          <Link href={contactHref(CONTACT_FOR[service])} className="inline-flex items-center gap-3 px-7 py-3.5 bg-signal text-white font-bold rounded-xl hover:gap-4 transition-all">
             {page.cta.label}
           </Link>
           <a href={wa(`Hi, I saw your ${trade.name.toLowerCase()} ${SERVICE_LABEL[service].toLowerCase()} page and would like a quote.`)} className="inline-flex items-center gap-3 px-7 py-3.5 border border-white/30 text-paper font-bold rounded-xl hover:border-signal transition-colors">
@@ -174,7 +177,7 @@ export function TradeServiceView({ trade, service }: { trade: Trade; service: Tr
           </div>
         </div>
 
-        <CtaBlock {...page.cta} wa={`Hi, I saw your ${trade.name.toLowerCase()} page and would like a quote.`} />
+        <CtaBlock {...page.cta} contact={CONTACT_FOR[service]} wa={`Hi, I saw your ${trade.name.toLowerCase()} page and would like a quote.`} />
       </div>
     </>
   );
@@ -262,6 +265,7 @@ export function TradeHomeView({ trade }: { trade: Trade }) {
         </div>
 
         <CtaBlock
+          contact="website-seo"
           heading={`Get more ${trade.name.toLowerCase()} jobs`}
           text="Get a free website and Google profile audit. We will show you what is holding your business back and what to fix first."
           label="Get a free website & Google profile audit"

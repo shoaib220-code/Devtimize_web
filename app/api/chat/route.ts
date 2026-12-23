@@ -165,7 +165,7 @@ const BOT_TOOLS = {
           phone: { type: 'STRING', description: "Visitor's phone or WhatsApp number, if provided" },
           projectType: {
             type: 'STRING',
-            description: 'Type of project: Web App, Mobile App, Desktop Software, AI/Chatbot, AI Receptionist, Trading Bot, or Other',
+            description: 'Type of project: AI Receptionist, Website, SEO / Google Business Profile, Website + SEO package, Automation / Chatbot, App or custom software, or Other',
           },
           description: { type: 'STRING', description: 'Summary of what the visitor needs' },
           confirmationMessage: CONFIRMATION_PARAM,

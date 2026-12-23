@@ -27,8 +27,8 @@ export async function POST(req: Request) {
       return Response.json({ error: 'Valid email is required' }, { status: 400 });
     }
 
-    if (!description?.trim()) {
-      return Response.json({ error: 'Project description is required' }, { status: 400 });
+    if (typeof projectType !== 'string' || !projectType.trim()) {
+      return Response.json({ error: 'Project type is required' }, { status: 400 });
     }
 
     if (isTurnstileConfigured()) {
@@ -47,9 +47,9 @@ export async function POST(req: Request) {
         name: name.trim(),
         email: email.trim(),
         phone: phone?.trim(),
-        projectType,
+        projectType: projectType.trim().slice(0, 60),
         selectedPackage,
-        description: description.trim(),
+        description: (typeof description === 'string' && description.trim()) || 'Not provided',
         source: 'Contact Form',
       });
     } catch (err) {

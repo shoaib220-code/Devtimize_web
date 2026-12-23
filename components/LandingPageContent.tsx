@@ -11,6 +11,7 @@ import { Breadcrumbs } from '@/components/seo/Breadcrumbs';
 import { RichText } from '@/components/seo/RichText';
 import { DataTable, Section } from '@/components/seo/Sections';
 import { GlanceBox, Byline } from '@/components/seo/GlanceBox';
+import { contactHref, serviceForLandingPage } from '@/lib/contact-options';
 
 // TODO(Shoaib): replace with a dedicated Kuwait WhatsApp number if you get one.
 const WHATSAPP_NUMBER = '923104745649';
@@ -46,7 +47,7 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
           <p className={`text-text-secondary max-w-3xl leading-relaxed mb-10 ${data.answer ? 'text-lg' : 'text-xl'}`}>{data.painParagraph}</p>
           <div className="flex flex-wrap gap-4">
             <Link
-              href="/contact"
+              href={contactHref(serviceForLandingPage(data.slug))}
               onClick={() => trackCTAClick(data.ctaLabel, `landing_${data.slug}`)}
               className="inline-flex items-center gap-3 px-8 py-4 bg-acid-cyan text-ink font-bold rounded-xl hover:gap-5 transition-all"
             >
@@ -148,7 +149,7 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
               {data.riskReversal}
             </div>
             <Link
-              href="/contact"
+              href={contactHref(serviceForLandingPage(data.slug))}
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-acid-cyan text-ink font-bold rounded-xl hover:gap-4 transition-all"
               onClick={() => trackCTAClick(data.ctaLabel, `landing_${data.slug}_pricing`)}
             >
@@ -241,7 +242,7 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
         <div className="bg-grad-brand rounded-3xl p-12 text-center">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-white mb-6">Ready to Stop Losing Business to This?</h2>
           <div className="flex flex-wrap justify-center gap-4">
-            <Link href="/contact" className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
+            <Link href={contactHref(serviceForLandingPage(data.slug))} className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
               {data.ctaLabel}
               <ArrowRight size={20} aria-hidden="true" />
             </Link>

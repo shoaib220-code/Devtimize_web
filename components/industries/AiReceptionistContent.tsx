@@ -7,6 +7,7 @@ import { CheckCircle2, ArrowRight, ChevronDown, ChevronUp, Quote } from 'lucide-
 import { trackCTAClick } from '@/utils/analytics';
 import { faqs, PUBLIC_PRICING_RANGE } from '@/lib/ai-receptionist-data';
 import { MissedCallCalculator } from '@/components/MissedCallCalculator';
+import { contactHref } from '@/lib/contact-options';
 
 export const AiReceptionistContent = () => {
   const [expandedFaq, setExpandedFaq] = useState<number | null>(null);
@@ -78,7 +79,7 @@ export const AiReceptionistContent = () => {
           <p className="text-xl text-text-secondary max-w-2xl leading-relaxed mb-10">
             Your competitors are open 24/7 — not because they never sleep, but because they have an AI receptionist. We build AI that answers calls, books appointments, and qualifies leads while you focus on the work.
           </p>
-          <a href="/contact" className="inline-flex items-center gap-3 px-8 py-4 bg-acid-cyan text-ink font-bold rounded-xl hover:gap-5 transition-all">
+          <a href={contactHref('ai-receptionist')} className="inline-flex items-center gap-3 px-8 py-4 bg-acid-cyan text-ink font-bold rounded-xl hover:gap-5 transition-all">
             Book a Free Demo
           </a>
         </div>
@@ -231,7 +232,7 @@ export const AiReceptionistContent = () => {
               Month-to-month, no long-term lock-in
             </div>
             <Link
-              href="/contact"
+              href={contactHref('ai-receptionist')}
               className="inline-flex items-center justify-center gap-2 px-8 py-4 bg-acid-cyan text-ink font-bold rounded-xl hover:gap-4 transition-all"
               onClick={() => trackCTAClick('Book a Call for Quote', 'ai_receptionist_page')}
             >
@@ -299,7 +300,7 @@ export const AiReceptionistContent = () => {
           <p className="text-white/80 mb-8 max-w-2xl mx-auto">
             Setup takes 48 hours. The first missed call it catches pays for months of service.
           </p>
-          <a href="/contact" className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
+          <a href={contactHref('ai-receptionist')} className="inline-flex items-center gap-3 px-8 py-4 bg-white text-ink font-bold rounded-xl hover:gap-5 transition-all">
             Book Your Free Demo
             <ArrowRight size={20} />
           </a>

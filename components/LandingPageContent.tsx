@@ -40,11 +40,26 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
           <h1 className="font-display text-4xl sm:text-5xl md:text-6xl font-bold text-text-primary mb-6 max-w-5xl">
             {data.h1}
           </h1>
-          {data.subheading && (
+          {data.subheading && !data.heroDemoLink && (
             <p className="font-display text-xl md:text-2xl text-acid-cyan mb-6 max-w-3xl">{data.subheading}</p>
           )}
           {data.answer && <p className="text-xl text-text-primary max-w-3xl leading-relaxed mb-6">{data.answer}</p>}
+          {data.heroDemoLink && (
+            <div className="flex flex-wrap items-center gap-6 mb-8">
+              <Link
+                href={contactHref(serviceForLandingPage(data.slug))}
+                onClick={() => trackCTAClick(data.ctaLabel, `landing_${data.slug}`)}
+                className="inline-flex items-center gap-3 px-8 py-4 bg-acid-cyan text-ink font-bold rounded-xl hover:gap-5 transition-all"
+              >
+                {data.ctaLabel}
+              </Link>
+              <Link href="/demo" className="font-bold text-text-primary underline underline-offset-4 hover:text-acid-cyan transition-colors">
+                Hear the live demo
+              </Link>
+            </div>
+          )}
           <p className={`text-text-secondary max-w-3xl leading-relaxed mb-10 ${data.answer ? 'text-lg' : 'text-xl'}`}>{data.painParagraph}</p>
+          {!data.heroDemoLink && (
           <div className="flex flex-wrap gap-4">
             <Link
               href={contactHref(serviceForLandingPage(data.slug))}
@@ -62,6 +77,7 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
               Chat on WhatsApp
             </a>
           </div>
+          )}
         </div>
 
         {data.glance && <GlanceBox rows={data.glance} updated={data.updated} />}
@@ -110,6 +126,7 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
         </div>
 
         {/* COST OF INACTION */}
+        {!data.hideBlocks?.includes('costOfInaction') && (
         <div className="mb-20">
           <h2 className="font-display text-3xl font-bold text-text-primary mb-4 text-center">
             What This Is Already Costing You
@@ -118,6 +135,7 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
             {data.costOfInaction}
           </p>
         </div>
+        )}
 
         {/* VALUE STACK */}
         <div className="mb-20">
@@ -133,10 +151,12 @@ export const LandingPageContent = ({ data }: { data: LandingPageData }) => {
         </div>
 
         {/* COMPARISON TABLE */}
+        {!data.hideBlocks?.includes('comparison') && (
         <div className="mb-20">
           <h2 className="font-display text-4xl font-bold text-text-primary mb-12 text-center">How This Compares</h2>
           <DataTable table={data.comparisonTable} />
         </div>
+        )}
 
         {/* INVESTMENT */}
         <div id="pricing" className="mb-20">

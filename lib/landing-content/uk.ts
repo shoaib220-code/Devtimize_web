@@ -1,5 +1,5 @@
 import type { LandingPageData } from '@/lib/landing-pages-data';
-import { gbp, receptionistGbp, webGbp, WEB_USD } from './pricing';
+import { gbp, webGbp, WEB_USD } from './pricing';
 
 type Override = Partial<LandingPageData>;
 
@@ -235,7 +235,7 @@ export const webUk: Override = {
 const LAW_TABLE = {
   headers: ['', 'AI receptionist', 'Human answering service', 'Voicemail'],
   rows: [
-    ['Typical monthly cost', `About ${receptionistGbp.monthly} plus a one-off setup (approximate; exact quote on a call)`, 'Usually per minute or per call, so the bill rises with call volume — get written quotes', 'Free'],
+    ['Typical monthly cost', 'About £200 to £950 ($250 to $1,200), plus a one-off setup of about £800 to £2,350 ($1,000 to $3,000). Approximate; exact quote on a call', 'Usually per minute or per call, so the bill rises with call volume — get written quotes', 'Free'],
     ['Hours covered', '24/7, including evenings, weekends and bank holidays', 'Depends on the plan; out-of-hours cover often costs more', '24/7, but nobody answers'],
     ['Intake quality', 'Asks the same structured questions every time and records a transcript of each call', 'Depends on the agent and the script; may not know your practice areas', 'An unstructured message, if the caller leaves one'],
     ['Booking a consultation', 'Books directly into your calendar and sends a confirmation', 'Usually takes a message for you to follow up', 'No'],
@@ -245,25 +245,28 @@ const LAW_TABLE = {
 };
 
 export const lawFirmsUk: Override = {
-  metaTitle: 'AI Receptionist for UK Law Firms: Virtual Receptionist',
+  metaTitle: 'AI Answering Service & Virtual Receptionist for UK Law Firms',
   metaDescription:
-    'A virtual receptionist for lawyers and UK law firms: AI answers every call 24/7, triages urgent matters and books consultations. See pricing and how it works.',
+    'An AI virtual receptionist for UK solicitors. Answers calls 24/7, takes intake details, flags urgent matters and books consultations. See pricing and a live demo.',
   breadcrumbLabel: 'Virtual Receptionist for Lawyers (UK)',
   ogTitle: 'Virtual Receptionist for Lawyers',
   ogSubtitle: 'UK law firms — answer every call, 24/7',
   kicker: 'Virtual Receptionist · Law Firms · UK',
-  h1: 'AI Receptionist for UK Law Firms: A Virtual Receptionist for Lawyers',
+  h1: 'AI Answering Service and Virtual Receptionist for UK Law Firms',
+  heroDemoLink: true,
+  // The comparison table and the pricing section already cover both of these on this page.
+  hideBlocks: ['costOfInaction', 'comparison'],
   subheading: 'A missed call is a client calling the next law firm.',
   answer:
-    'An AI receptionist for a UK law firm is a virtual receptionist for lawyers that answers every call in a natural voice, asks the intake questions, flags urgent matters and books consultations into your calendar, 24/7. Setup typically costs $1,000 to $3,000 plus $250 to $1,200 a month, depending on call volume and integrations.',
+    'An AI receptionist for a UK law firm is a virtual receptionist for lawyers that answers every call in a natural voice, asks the intake questions, flags urgent matters and books consultations into your calendar, 24/7. Setup typically costs about £800 to £2,350 ($1,000 to $3,000), then £200 to £950 ($250 to $1,200) a month.',
   glance: [
     ['Who it is for', 'Solo practitioners and multi-partner UK law firms that miss intake calls while in meetings or out of hours'],
     ['What is included', 'Natural-voice call answering, intake questions, urgent-matter escalation, consultation booking, a transcript and summary of every call'],
-    ['Price', 'Typically $1,000 to $3,000 setup and $250 to $1,200 a month (about ' + receptionistGbp.setup + ' setup and ' + receptionistGbp.monthly + ' a month), depending on call volume, lines and integrations'],
+    ['Price', 'Setup about £800 to £2,350 ($1,000 to $3,000); monthly about £200 to £950 ($250 to $1,200). Depends on call volume, lines and integrations'],
     ['Timeline', 'Set up within about 48 hours of agreeing the scope'],
     ['How to start', 'Book a call on the contact page or on WhatsApp, or try the live demo first'],
   ],
-  updated: '2026-12-16',
+  updated: '2026-12-23',
   intro: [
     'Devtimize provides an AI virtual receptionist for lawyers and UK law firms. It answers every inbound call in a natural voice, asks the right intake questions, flags urgent matters for immediate attention and books initial consultations straight into your calendar — including evenings, weekends and while you are in court or with another client.',
     'A prospective client who reaches voicemail rarely leaves a message; they call the next firm on the list. This service is built so that does not happen. It works for solo practitioners and multi-partner firms alike.',
@@ -274,6 +277,14 @@ export const lawFirmsUk: Override = {
       paragraphs: [
         'A virtual receptionist for lawyers is a service that answers your firm’s calls without a person sitting at your front desk. Traditionally that meant an outsourced human answering service that took messages. A modern virtual receptionist uses AI to hold a real conversation: it greets the caller as your firm, finds out what the matter is about, collects contact details, checks how urgent it is, and books a consultation.',
         'The difference from voicemail is that the caller gets a live answer, and the difference from a basic message-taking service is that the call ends with a booked appointment and a written summary for your team rather than a note to chase. It does not give legal advice — it is configured to capture the enquiry and hand it to you.',
+      ],
+    },
+    {
+      heading: 'AI answering service or live virtual receptionist: which suits your firm?',
+      paragraphs: [
+        'It depends mostly on who rings you and what they need in the first two minutes. An AI answering service suits firms whose missed calls are largely new enquiries, out-of-hours calls and overflow, where the job is to answer at once, take the details and arrange a consultation.',
+        'A live human receptionist or answering service is the better choice when many callers are distressed, for example after an arrest, a bereavement or a family breakdown, when conversations are complex or wander, or when your clients expect to speak to a person. A person can judge tone, reassure and use discretion in a way an automated assistant should not be relied on to do.',
+        'Some firms use both: their own staff or a human service for sensitive work in office hours, and AI for overflow, evenings and weekends, with urgent calls passed straight to a solicitor. If you are unsure, listen to the [demo](/demo) and imagine your most difficult caller on the line.',
       ],
     },
     {
@@ -309,7 +320,7 @@ export const lawFirmsUk: Override = {
     {
       heading: 'What it costs',
       paragraphs: [
-        'Systems typically range from ' + receptionistGbp.setup + ' one-off setup and ' + receptionistGbp.monthly + ' per month depending on call volume, number of lines or locations and integrations. These GBP figures are approximate conversions of our published USD range, and we give you an exact written quote on a call. It is month-to-month with no long-term lock-in.',
+        'Setup is about £800 to £2,350 ($1,000 to $3,000) and the monthly fee is about £200 to £950 ($250 to $1,200), depending on call volume, number of lines or locations and integrations. The pound figures are approximate conversions of our published US dollar range, and we give you an exact written quote on a call. It is month-to-month with no long-term lock-in.',
         'For perspective, a single new client engagement is often worth thousands of pounds; missing even one or two intake calls a month can cost more than the service.',
       ],
     },
@@ -338,9 +349,9 @@ export const lawFirmsUk: Override = {
     'Full call transcripts and summaries for every enquiry',
     'Confidential message handling for sensitive calls',
   ],
-  investmentHeadline: `About ${receptionistGbp.setup} setup · ${receptionistGbp.monthly}/month`,
+  investmentHeadline: 'Setup about £800 to £2,350 · £200 to £950 a month',
   investmentNote:
-    'Approximate GBP, depending on call volume, lines and integrations — converted from our published USD range. Book a call for your exact quote.',
+    'In US dollars: $1,000 to $3,000 setup and $250 to $1,200 a month. Pound figures are approximate and depend on call volume, lines and integrations. Book a call for your exact quote.',
   faqs: [
     { q: 'What is a virtual receptionist for lawyers?', a: 'A service that answers your firm’s calls without a person at the front desk. Ours uses AI to hold a natural conversation, collect intake details, triage urgency and book consultations into your calendar, then sends you a transcript and summary.' },
     { q: 'Does the AI give legal advice?', a: 'No. It is configured to capture the enquiry and pass it to your team, not to advise. Professional responsibility stays with your solicitors.' },

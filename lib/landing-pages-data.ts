@@ -66,6 +66,10 @@ export interface LandingPageData {
   glance?: [string, string][];
   /** ISO date of the last substantive edit; shown with the author byline when set. */
   updated?: string;
+  /** Show one primary button plus a demo link directly under the answer, so both sit above the fold. */
+  heroDemoLink?: boolean;
+  /** Template blocks to leave out where the page's own sections already cover them. */
+  hideBlocks?: ('costOfInaction' | 'comparison')[];
   /** Pre-filled WhatsApp message for the CTA. */
   whatsappText?: string;
 }

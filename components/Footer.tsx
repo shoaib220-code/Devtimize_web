@@ -88,7 +88,7 @@ export function Footer() {
 
       {/* 3. Link directory */}
       <div className="container-x relative py-16 md:py-20">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-4">
+        <div className="grid grid-cols-2 gap-x-6 gap-y-10 md:grid-cols-3 lg:grid-cols-5">
           {groups.map((g) => (
             <div key={g.heading}>
               <h4 className="mb-4 text-xs font-semibold uppercase tracking-widest text-signal">{g.heading}</h4>

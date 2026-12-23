@@ -127,6 +127,39 @@
   "footer": {
     "groups": [
       {
+        "heading": "Who we help",
+        "links": [
+          {
+            "text": "Handymen",
+            "href": "/handyman"
+          },
+          {
+            "text": "Electricians",
+            "href": "/electrician"
+          },
+          {
+            "text": "HVAC contractors",
+            "href": "/hvac"
+          },
+          {
+            "text": "UK law firms",
+            "href": "/ai-receptionist-law-firms-uk"
+          },
+          {
+            "text": "Law firm marketing",
+            "href": "/law-firm-marketing"
+          },
+          {
+            "text": "SEO in Kuwait",
+            "href": "/seo-services-kuwait"
+          },
+          {
+            "text": "Websites in Kuwait",
+            "href": "/web-development-kuwait"
+          }
+        ]
+      },
+      {
         "heading": "Services",
         "links": [
           {
@@ -175,20 +208,12 @@
             "href": "/industries/lawyer-websites"
           },
           {
-            "text": "Medspas",
-            "href": "/industries/medspa-websites"
-          },
-          {
             "text": "Roofing",
             "href": "/industries/roofing-websites"
           },
           {
             "text": "Plumbers",
             "href": "/industries/plumber-websites"
-          },
-          {
-            "text": "Restaurants",
-            "href": "/industries/restaurant-websites"
           },
           {
             "text": "Real Estate",
@@ -200,24 +225,12 @@
         "heading": "Locations",
         "links": [
           {
-            "text": "SEO Kuwait",
-            "href": "/seo-services-kuwait"
-          },
-          {
-            "text": "Web Development Kuwait",
-            "href": "/web-development-kuwait"
-          },
-          {
             "text": "SEO UK",
             "href": "/seo-services-uk"
           },
           {
             "text": "Web Development UK",
             "href": "/web-development-uk"
-          },
-          {
-            "text": "Law Firm Receptionist (UK)",
-            "href": "/ai-receptionist-law-firms-uk"
           },
           {
             "text": "Law Firm Receptionist (Kuwait)",

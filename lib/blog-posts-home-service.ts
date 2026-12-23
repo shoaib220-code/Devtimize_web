@@ -208,6 +208,7 @@ const posts: BlogPost[] = [
         'A written quote first. The Growth Package starts at $1,500.',
       ]),
       p('We have not published a handyman case study yet. The nearest proof is a UK electrician, described in our ' + a('/blog/parker-electrical-solutions-seo-case-study', 'Parker Electrical Solutions case study') + '. See what to ask any agency in our guide to ' + a('/blog/how-to-choose-a-handyman-marketing-agency', 'choosing a handyman marketing agency') + '.'),
+      p(`If you would rather have it done for you, see ${a('/handyman/seo', 'local SEO for handyman businesses')} and the wider ${a('/handyman', 'handyman marketing package')}.`),
       cta('Want to see what your profile is missing?', 'Send us your Google Business Profile and website and we will tell you what to fix first.', '/contact', 'Get a free audit'),
     ].join('\n'),
     author: AUTHOR,

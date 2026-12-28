@@ -9,6 +9,7 @@ import type { Trade } from './types';
  */
 export const hvac: Trade = {
   slug: 'hvac',
+  updated: '2026-12-21',
   name: 'HVAC contractor',
   plural: 'HVAC contractors',
 

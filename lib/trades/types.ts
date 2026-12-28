@@ -66,6 +66,8 @@ export interface TradeProof {
 }
 
 export interface Trade {
+  /** Date this trade's copy was written or last changed; defaults to the shared trade date. */
+  updated?: string;
   slug: string;
   /** Singular, for headings: "Electrician". */
   name: string;

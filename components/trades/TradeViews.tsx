@@ -133,7 +133,7 @@ export function TradeServiceView({ trade, service }: { trade: Trade; service: Tr
       </PageIntro>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 pb-24">
-        <AtAGlance glance={serviceGlance(trade, service)} updated={page.updated} />
+        <AtAGlance glance={serviceGlance(trade, service)} updated={page.updated ?? trade.updated} />
         {page.sections.map((s) => (
           <Section key={s.question} section={{ heading: s.question, paragraphs: s.paragraphs, bullets: s.bullets, steps: s.steps }} />
         ))}
@@ -209,7 +209,7 @@ export function TradeHomeView({ trade }: { trade: Trade }) {
       </PageIntro>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 pt-16 pb-24">
-        <AtAGlance glance={homeGlance(trade)} />
+        <AtAGlance glance={homeGlance(trade)} updated={trade.updated} />
         <section className="mb-20">
           <h2 className="font-display text-3xl md:text-4xl font-bold text-text-primary mb-10">What costs {trade.plural.toLowerCase()} jobs online?</h2>
           <div className="grid md:grid-cols-2 gap-6">

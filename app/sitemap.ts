@@ -2,15 +2,13 @@ import { MetadataRoute } from 'next';
 import { services } from '@/lib/services-data';
 import { projects } from '@/lib/projects-data';
 import { trades, SERVICE_SLUGS } from '@/lib/trades';
-import { TRADES_LAST_UPDATED } from '@/components/trades/AtAGlance';
+import { HUB_LAST_UPDATED, TRADES_LAST_UPDATED } from '@/components/trades/AtAGlance';
 import { blogPosts } from '@/lib/blog-data';
 import { landingPages } from '@/lib/landing-pages-data';
 import { canonicalUrl } from '@/lib/seo';
 import { getIndustryPage } from '@/lib/industry-content';
 import { getProjectContent } from '@/lib/project-content';
 import { getProjectExtra } from '@/lib/project-extra';
-
-const BATCH_DATE = new Date('2026-12-16');
 
 const INDUSTRY_SLUGS = [
   'hvac-websites',
@@ -25,7 +23,11 @@ const INDUSTRY_SLUGS = [
 
 /** Last content change (from git history) for pages whose data carries no date. Bump when a page's copy changes. */
 const CONTENT_DATES: Record<string, string> = {
-  '/ai-receptionist': '2026-12-08',
+  '/': '2026-12-28',
+  '/demo': '2026-12-16',
+  '/projects': '2026-12-16',
+  '/missed-call-cost-calculator': '2026-12-22',
+  '/ai-receptionist': '2026-12-28',
   '/services': '2026-12-22',
   '/testimonials': '2026-12-07',
   '/about': '2026-12-16',
@@ -62,6 +64,9 @@ const CONTENT_DATES: Record<string, string> = {
   '/ai-automation-services': '2026-12-21',
 };
 
+/** When the long-form project case studies (lib/project-extra.ts) were written. */
+const CASE_STUDIES_DATE = '2026-12-16';
+
 type Entry = MetadataRoute.Sitemap[number];
 
 /**
@@ -77,16 +82,16 @@ export default function sitemap(): MetadataRoute.Sitemap {
   });
 
   const staticPages: MetadataRoute.Sitemap = [
-    { ...page('/', 1.0, 'weekly'), lastModified: BATCH_DATE },
+    page('/', 1.0, 'weekly'),
     page('/ai-receptionist', 0.9, 'weekly'),
-    { ...page('/demo', 0.7, 'monthly'), lastModified: BATCH_DATE },
+    page('/demo', 0.7, 'monthly'),
     page('/services', 0.8, 'monthly'),
-    { ...page('/projects', 0.7, 'monthly'), lastModified: BATCH_DATE },
+    page('/projects', 0.7, 'monthly'),
     page('/blog', 0.7, 'weekly'),
     page('/testimonials', 0.6, 'monthly'),
     page('/about', 0.6, 'monthly'),
     page('/contact', 0.8, 'monthly'),
-    { ...page('/missed-call-cost-calculator', 0.7, 'monthly'), lastModified: new Date('2026-12-16') },
+    page('/missed-call-cost-calculator', 0.7, 'monthly'),
   ];
 
   const servicePages: MetadataRoute.Sitemap = services.map((service) => ({
@@ -99,7 +104,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     .filter((project) => getProjectContent(project.slug)?.indexable !== false)
     .map((project) => ({
       url: canonicalUrl(`/projects/${project.slug}`),
-      ...(getProjectExtra(project.slug) ? { lastModified: BATCH_DATE } : {}),
+      ...(getProjectExtra(project.slug) ? { lastModified: new Date(CASE_STUDIES_DATE) } : {}),
       priority: 0.6,
       changeFrequency: 'monthly',
     }));
@@ -129,10 +134,14 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Hub, then each live trade: trade home plus its three service pages.
   const tradePaths = ['/home-service-marketing', ...trades.flatMap((t) => [`/${t.slug}`, ...SERVICE_SLUGS.map((s) => `/${t.slug}/${s}`)])];
-  const servicePageUpdated = (path: string) => trades.flatMap((t) => SERVICE_SLUGS.map((s) => ({ path: `/${t.slug}/${s}`, updated: t.services[s].updated }))).find((x) => x.path === path)?.updated;
+  const tradeDates: Record<string, string | undefined> = { '/home-service-marketing': HUB_LAST_UPDATED };
+  for (const t of trades) {
+    tradeDates[`/${t.slug}`] = t.updated;
+    for (const s of SERVICE_SLUGS) tradeDates[`/${t.slug}/${s}`] = t.services[s].updated ?? t.updated;
+  }
   const tradePages: MetadataRoute.Sitemap = tradePaths.map((path) => ({
     url: canonicalUrl(path),
-    lastModified: new Date(servicePageUpdated(path) ?? TRADES_LAST_UPDATED),
+    lastModified: new Date(tradeDates[path] ?? TRADES_LAST_UPDATED),
     priority: path === '/home-service-marketing' ? 0.9 : 0.8,
     changeFrequency: 'monthly',
   }));

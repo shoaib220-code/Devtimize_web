@@ -2,6 +2,8 @@ import { SITE } from '@/lib/site';
 import { GlanceBox } from '@/components/seo/GlanceBox';
 
 export const TRADES_LAST_UPDATED = '2026-12-16';
+/** /home-service-marketing changed when HVAC was added. */
+export const HUB_LAST_UPDATED = '2026-12-21';
 
 export interface Glance {
   forWhom: string;

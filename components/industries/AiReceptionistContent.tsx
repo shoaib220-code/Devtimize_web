@@ -282,6 +282,8 @@ export const AiReceptionistContent = () => {
           <h2 className="font-display text-2xl font-bold text-text-primary mb-6">Guides before you decide</h2>
           <div className="flex flex-wrap gap-4">
             {[
+              { label: 'What is an AI receptionist?', href: '/blog/what-is-an-ai-receptionist' },
+              { label: 'AI receptionist for handyman calls', href: '/handyman/ai-receptionist' },
               { label: 'How much does an AI receptionist cost?', href: '/blog/how-much-does-an-ai-receptionist-cost' },
               { label: 'AI receptionist vs answering service vs hiring', href: '/blog/ai-receptionist-vs-answering-service-vs-hiring' },
               { label: 'What a missed call costs your business', href: '/blog/how-much-revenue-does-a-missed-call-cost' },

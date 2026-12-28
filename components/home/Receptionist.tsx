@@ -76,6 +76,11 @@ export function Receptionist() {
           <p className="mt-8 text-paper/65">
             Typically ${p.setupLow.toLocaleString()}–{p.setupHigh.toLocaleString()} setup and ${p.monthlyLow}–{p.monthlyHigh.toLocaleString()}/month, depending on scope. <span className="text-paper">Book a call for your exact quote.</span>
           </p>
+          <p className="mt-4 max-w-xl text-paper/65">
+            New to this? Start with <Link href="/blog/what-is-an-ai-receptionist" className="text-paper underline underline-offset-4 hover:text-signal">what an AI receptionist is</Link>, or compare{' '}
+            <Link href="/blog/ai-receptionist-vs-answering-service-vs-hiring" className="text-paper underline underline-offset-4 hover:text-signal">an AI receptionist with an answering service or a new hire</Link>. Handymen can see how the{' '}
+            <Link href="/handyman/ai-receptionist" className="text-paper underline underline-offset-4 hover:text-signal">AI receptionist for a handyman business</Link> takes job calls.
+          </p>
           <div className="mt-9 flex flex-wrap gap-4">
             <button type="button" onClick={() => window.dispatchEvent(new CustomEvent('devbot:call'))} className="inline-flex items-center gap-2 rounded-full bg-signal px-7 py-4 font-semibold text-white shadow-[0_10px_40px_-8px_rgba(255,90,31,0.7)] transition-colors hover:bg-signal-deep"><Mic size={18} /> Talk to our receptionist</button>
             <Link href="/demo" className="rounded-full border border-white/20 px-7 py-4 font-semibold transition-colors hover:border-paper">Hear a demo call</Link>

@@ -19,6 +19,16 @@ import { RecentWork } from '@/components/seo/RecentWork';
 import { RichText } from '@/components/seo/RichText';
 import { getGroupForProject, relatedProjects } from '@/lib/related-work';
 
+/** These project images are drawn mockups, so their alt text must not call them screenshots. */
+const ILLUSTRATIONS = new Set(['emotion-detector', 'event-push-app', 'inventory-billing', 'restaurant-site', 'vendor-portal', 'ecommerce-platform', 'chatbot-rag', 'trading-bot']);
+
+/** Alt text describing what the real screenshots show. */
+const SCREENSHOT_ALT: Record<string, string> = {
+  'stay-strong-gym': 'Stay Strong Gym homepage with the gym name, the line “Stay Strong, Stay Healthy” and a Book Your Free Session button',
+  'rising-star-of-islam': 'The Rising Star of Islam homepage headed “Excellence in Islamic Education”, with Apply Now and Learn More buttons',
+  'pizza-mahal': 'Pizza Mahal homepage headed “Royal Taste, Majestic Experience”, with a pizza photo, an Order Now button and menu categories',
+};
+
 interface ProjectDetailContentProps {
   slug: string;
 }
@@ -86,7 +96,7 @@ export const ProjectDetailContent = ({ slug }: ProjectDetailContentProps) => {
         </div>
 
         <div className="relative aspect-video rounded-3xl overflow-hidden border border-bg-stroke mb-24 shadow-2xl">
-          <Image src={project.image} alt={extra?.imageAlt ?? `Screenshot of the ${project.name} project built by Devtimize: ${project.desc}`} fill sizes="100vw" className="object-cover" priority />
+          <Image src={project.image} alt={extra?.imageAlt ?? SCREENSHOT_ALT[project.slug] ?? (ILLUSTRATIONS.has(project.slug) ? `Illustrative mockup for the ${project.name} project, not a screenshot` : `The ${project.name} project built by Devtimize`)} fill sizes="100vw" className="object-cover" priority />
         </div>
 
         <div className="grid lg:grid-cols-3 gap-16 mb-24">

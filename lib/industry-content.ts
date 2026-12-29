@@ -478,7 +478,7 @@ export const industryPages: IndustryPage[] = [
       ['Timeline', 'Agreed in the written quote before work starts'],
       ['How to start', 'Book a free call on the contact page or message us on WhatsApp'],
     ],
-    updated: '2026-12-16',
+    updated: '2026-12-29',
     subheading: 'When the heating or AC fails, customers call the first contractor they can reach.',
     lead:
       'HVAC enquiries are urgent and seasonal: a boiler fails in January, an air-conditioner stops in July. People pick whoever shows up on the map and answers. We build HVAC contractor websites for that moment — big click-to-call buttons, clear service areas and quote forms that work from a phone in a basement.',
@@ -543,7 +543,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Never miss an emergency call: the AI receptionist',
         paragraphs: [
-          'The calls that matter most arrive when your team is busy. Our [AI receptionist](/ai-receptionist) answers every call, collects the fault and address, flags emergencies to your mobile and books a visit. Read [how HVAC companies are using AI receptionists to stop missing emergency calls](/blog/ai-receptionist-for-hvac-companies).',
+          'The calls that matter most arrive when your team is busy. Our [AI receptionist](/ai-receptionist) answers every call, collects the fault and address, flags emergencies to your mobile and books a visit. See [how it compares with an answering service or hiring](/blog/ai-receptionist-vs-answering-service-vs-hiring), or read [how HVAC companies are using AI receptionists to stop missing emergency calls](/blog/ai-receptionist-for-hvac-companies).',
         ],
       },
       {
@@ -570,6 +570,7 @@ export const industryPages: IndustryPage[] = [
   /* ----------------------------------------------------------------- PLUMBER */
   {
     slug: 'plumber-websites',
+    updated: '2026-12-29',
     metaTitle: 'Plumber Website Design — Emergency Calls & Local SEO',
     metaDescription:
       'Plumber website design built for emergency call-outs: tap-to-call, service-area pages, trust badges and local SEO that puts you on the map. Free quote.',
@@ -613,7 +614,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Do not lose the call you cannot answer',
         paragraphs: [
-          'You cannot answer the phone with your head under a sink. The [AI receptionist](/ai-receptionist) answers every call, captures the problem and address, flags true emergencies to your mobile and books a visit — so a missed call does not become a lost job.',
+          'You cannot answer the phone with your head under a sink. The [AI receptionist](/ai-receptionist) answers every call, captures the problem and address, flags true emergencies to your mobile and books a visit — so a missed call does not become a lost job. Compare [an AI receptionist with an answering service or hiring](/blog/ai-receptionist-vs-answering-service-vs-hiring). If you take handyman jobs too, see the [AI receptionist for handyman businesses](/handyman/ai-receptionist).',
         ],
       },
       {
@@ -644,6 +645,7 @@ export const industryPages: IndustryPage[] = [
   /* ----------------------------------------------------------------- ROOFING */
   {
     slug: 'roofing-websites',
+    updated: '2026-12-29',
     metaTitle: 'Roofing Website Design That Wins Quotes & Repair Jobs',
     metaDescription:
       'Roofing website design with project galleries, storm-damage enquiry forms, photo quotes and local SEO to win more roof repair and replacement jobs. Free quote.',
@@ -694,7 +696,7 @@ export const industryPages: IndustryPage[] = [
       {
         heading: 'Answer the call on the roof',
         paragraphs: [
-          'You cannot take calls while on a roof. The [AI receptionist](/ai-receptionist) answers, collects the details and books surveys, so a missed call does not become a lost job.',
+          'You cannot take calls while on a roof. The [AI receptionist](/ai-receptionist) answers, collects the details and books surveys, so a missed call does not become a lost job. Read [what an AI receptionist is](/blog/what-is-an-ai-receptionist).',
         ],
       },
       {

@@ -212,13 +212,14 @@ export const electrician: Trade = {
 
     /* --------------------------------------------------------------------- SEO */
     seo: {
-      metaTitle: 'Electrician SEO: Rank for “Electrician Near Me”',
+      updated: '2026-12-29',
+      metaTitle: 'SEO for Electricians: Google Maps & Local Rankings | Devtimize',
       metaDescription:
-        'Electrician SEO that puts you on Google Maps and page 1: profile optimization, service and town pages, reviews and technical fixes. See the case study.',
+        'SEO for electricians: Google Business Profile, service and town pages, reviews and technical fixes, with a UK case study. No position is guaranteed.',
       h1: 'Electrician SEO That Puts You in Front of Local Searches',
       kicker: 'Electrician SEO',
       answer:
-        'Electrician SEO is the work that makes your business show up when someone nearby searches for an electrician. It combines a complete Google Business Profile, a separate page for each service and town, steady reviews and a technically clean site. It is slow, honest work, and nobody can guarantee a position.',
+        'SEO for electricians is the work that makes your business show up when someone nearby searches for an electrician. It combines a complete Google Business Profile, a separate page for each service and town, steady reviews and a technically clean site. It is slow, honest work, and nobody can guarantee a position.',
       sections: [
         {
           question: 'How do electricians show up in Google Maps?',
@@ -235,7 +236,7 @@ export const electrician: Trade = {
           ],
         },
         {
-          question: 'What does electrician SEO actually include?',
+          question: 'What does SEO for electricians include?',
           paragraphs: [
             'It includes five pieces of work that fit together. None of them is a trick, and skipping one weakens the others.',
           ],

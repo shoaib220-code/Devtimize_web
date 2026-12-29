@@ -29,7 +29,7 @@ export function Markets() {
           ))}
         </div>
         <p className="mt-8 max-w-3xl text-muted">
-          Run a trade or local business in Britain? See our <Link href="/seo-services-uk" className="font-medium text-ink underline underline-offset-4 hover:text-signal-deep">SEO services for UK small businesses</Link>. Handymen can start with{' '}
+          Run a trade or local business in Britain? See our <Link href="/seo-services-uk" className="font-medium text-ink underline underline-offset-4 hover:text-signal-deep">SEO services for UK small businesses</Link>. Electricians can see how we handle <Link href="/electrician/seo" className="font-medium text-ink underline underline-offset-4 hover:text-signal-deep">SEO for electricians</Link>, and handymen can start with{' '}
           <Link href="/blog/how-do-handymen-get-more-calls-from-google-maps" className="font-medium text-ink underline underline-offset-4 hover:text-signal-deep">how to get more calls from Google Maps</Link>.
         </p>
       </div>

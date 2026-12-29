@@ -23,7 +23,7 @@ const INDUSTRY_SLUGS = [
 
 /** Last content change (from git history) for pages whose data carries no date. Bump when a page's copy changes. */
 const CONTENT_DATES: Record<string, string> = {
-  '/': '2026-12-28',
+  '/': '2026-12-29',
   '/demo': '2026-12-16',
   '/projects': '2026-12-16',
   '/missed-call-cost-calculator': '2026-12-22',

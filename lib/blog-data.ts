@@ -595,6 +595,9 @@ Every missed call in a clinic is a missed patient. At £80 — £150 per appoint
       <p class="text-text-secondary mb-8 leading-relaxed">
         This is an ongoing project — we're continuing to build on this foundation rather than treating it as a one-time fix.
       </p>
+      <p class="text-text-secondary mb-8 leading-relaxed">
+        Run an electrical business yourself? See how we approach <a href="/electrician/seo" class="text-acid-cyan underline underline-offset-4">SEO for electricians</a>.
+      </p>
 
       <div class="bg-acid-cyan/5 border border-acid-cyan/20 p-8 rounded-2xl my-16">
         <h3 class="font-display text-2xl font-bold text-text-primary mb-4">Want Results Like This for Your Business?</h3>
@@ -608,6 +611,7 @@ Every missed call in a clinic is a missed patient. At £80 — £150 per appoint
     `,
     author: 'Shoaib Liaqat',
     date: '2026-07-12',
+    updated: '2026-12-29',
     category: 'Case Study',
     readTime: '5 min read',
   },
